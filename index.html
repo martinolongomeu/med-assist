@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172c3a">
+<title>MED ASSIST</title>
+<style>
+:root{--bg:#f3f6f8;--panel:#fff;--ink:#172c3a;--muted:#687985;--line:#e4eaee;--accent:#176b87;--soft:#eaf3f6;--warn:#fff4dc;--danger:#ffebe8;--green:#e8f5ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px max(18px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:.08em}.sub{color:#c6d4dc;font-size:13px;margin-top:3px}
+main{max-width:1180px;margin:22px auto;padding:0 16px 40px;display:grid;grid-template-columns:220px 1fr;gap:18px}
+nav,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+nav{padding:10px;height:max-content;position:sticky;top:14px}
+nav button{display:flex;width:100%;border:0;background:transparent;padding:12px;border-radius:10px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;gap:10px}
+nav button.active,nav button:hover{background:var(--soft);color:var(--accent);font-weight:700}
+.content{min-width:0}.hero{background:linear-gradient(120deg,#172c3a,#24566a);color:white;border-radius:18px;padding:24px;margin-bottom:16px}
+.hero h1{font-size:clamp(25px,4vw,36px);margin:5px 0}.hero p{margin:0;color:#d4e1e7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#ffffff18;padding:12px;border-radius:12px}.stat b{font-size:26px;display:block}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{padding:17px;margin-bottom:14px}.panel h2{font-size:17px;margin:0 0 13px}.muted{color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.stack{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;gap:10px;align-items:flex-start}
+.item input[type=checkbox]{margin-top:4px;width:17px;height:17px;accent-color:var(--accent)}
+.item .body{flex:1;min-width:0}.item strong{display:block;overflow-wrap:anywhere}.item.done strong{text-decoration:line-through;color:var(--muted)}
+.pill{font-size:11px;padding:3px 8px;border-radius:30px;background:var(--soft);color:var(--accent);white-space:nowrap}.pill.high{background:var(--warn);color:#8a5a00}.pill.urgent{background:var(--danger);color:#a5362a}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;background:var(--accent);color:white;font:inherit;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button.secondary,.btn.secondary{background:var(--soft);color:var(--accent)}button.ghost{background:transparent;color:var(--muted);padding:5px 8px}
+input,select,textarea{width:100%;border:1px solid #d5dfe5;border-radius:10px;padding:10px;font:inherit;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:650;margin:9px 0 5px}
+form{display:grid;gap:8px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick a{padding:13px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700}.quick small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+.section{display:none}.section.active{display:block}
+.notice{padding:12px;border-radius:12px;background:var(--warn);font-size:13px;color:#73500d}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:760px){main{grid-template-columns:1fr;margin-top:12px}nav{position:static;display:flex;overflow:auto;gap:3px}nav button{width:auto;white-space:nowrap}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.hero{padding:19px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">✚ MED ASSIST</div><div class="sub">La tua centrale operativa personale</div></div><div id="today" class="sub"></div></header>
+<main>
+<nav aria-label="Navigazione">
+<button class="active" data-tab="home">⌂ Oggi</button>
+<button data-tab="tasks">☑ Attività</button>
+<button data-tab="agenda">▦ Agenda e turni</button>
+<button data-tab="mail">✉ Email</button>
+<button data-tab="tools">⚕ Strumenti PS</button>
+<button data-tab="settings">⚙ Impostazioni</button>
+</nav>
+<div class="content">
+<section id="home" class="section active">
+<div class="hero"><div class="sub">IL TUO BRIEFING</div><h1 id="greeting">Buongiorno.</h1><p>Un posto solo per capire cosa conta oggi.</p>
+<div class="stats"><div class="stat"><b id="openCount">0</b><span class="sub">Attività aperte</span></div><div class="stat"><b id="priorityCount">0</b><span class="sub">Priorità alte</span></div><div class="stat"><b id="shiftCount">0</b><span class="sub">Prossimi turni</span></div></div></div>
+<div class="grid"><div>
+<div class="panel"><div class="row between"><h2>Le 3 priorità</h2><button class="secondary" onclick="showTab('tasks')">Gestisci</button></div><div id="topTasks" class="stack"></div></div>
+<div class="panel"><div class="row between"><h2>Prossimi impegni</h2><button class="secondary" onclick="showTab('agenda')">Apri agenda</button></div><div id="todayEvents" class="stack"></div></div>
+</div><div>
+<div class="panel"><h2>Da non dimenticare</h2><div id="dueTasks" class="stack"></div></div>
+<div class="panel"><h2>Accesso rapido</h2><div class="quick">
+<a href="https://dversari.github.io/Emergenze/" target="_blank" rel="noopener">⚕ Emergenze<small>Strumenti emergenza-urgenza</small></a>
+<a href="https://mediately.co/it" target="_blank" rel="noopener">▣ Mediately<small>Farmaci e strumenti clinici</small></a>
+<a href="https://www.msdmanuals.com/it/professionale/multimedia/clinical-calculator/velocit%C3%A0-di-infusione-per-la-correzione-delliponatriemia" target="_blank" rel="noopener">∑ MSD<small>Calcolo infusione iponatriemia</small></a>
+<a href="https://calendar.google.com/" target="_blank" rel="noopener">▦ Google Calendar<small>Apri il calendario</small></a>
+</div></div></div></div>
+</section>
+<section id="tasks" class="section">
+<div class="panel"><h2>Nuova attività</h2><form id="taskForm"><input id="taskTitle" placeholder="Cosa devi fare?" required maxlength="140"><div class="formgrid"><div><label for="taskDate">Scadenza</label><input id="taskDate" type="date"></div><div><label for="taskPriority">Priorità</label><select id="taskPriority"><option value="normal">Normale</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></div></div><button>Aggiungi attività</button></form></div>
+<div class="panel"><div class="row between"><h2>Tutte le attività</h2><span class="muted" id="taskTotal"></span></div><div id="allTasks" class="stack"></div></div>
+</section>
+<section id="agenda" class="section">
+<div class="panel"><h2>Aggiungi impegno o turno</h2><form id="eventForm"><input id="eventTitle" placeholder="Es. Turno diurno in PS" required maxlength="140"><div class="formgrid"><div><label for="eventDate">Data</label><input id="eventDate" type="date" required></div><div><label for="eventTime">Ora</label><input id="eventTime" type="time"></div></div><div class="formgrid"><div><label for="eventType">Tipo</label><select id="eventType"><option>Turno</option><option>Lavoro</option><option>Personale</option><option>Scadenza</option></select></div><div><label for="eventNote">Nota (facoltativa)</label><input id="eventNote" placeholder="Luogo o dettaglio"></div></div><button>Aggiungi in agenda</button></form></div>
+<div class="panel"><div class="row between"><h2>Agenda personale</h2><a class="btn secondary" href="https://calendar.google.com/" target="_blank" rel="noopener">Apri Google Calendar ↗</a></div><div class="notice">Questa prima versione non legge ancora Google Calendar in automatico. Gli impegni inseriti qui restano salvati in questo browser. L'integrazione Google verrà configurata nel passaggio successivo.</div><div id="allEvents" class="stack" style="margin-top:12px"></div></div>
+</section>
+<section id="mail" class="section">
+<div class="panel"><h2>Inbox intelligente – versione iniziale</h2><div class="notice">La casella Zimbra non è collegata. L'inoltro verso Gmail va usato soltanto per messaggi che la policy aziendale autorizza a trasferire su un account personale. Non inserire qui dati di pazienti, informazioni sanitarie identificabili o comunicazioni riservate.</div><p class="muted">Per ora puoi trasformare manualmente un messaggio autorizzato in un promemoria, senza copiare il contenuto riservato.</p><form id="mailForm"><input id="mailTitle" placeholder="Oggetto sintetico / promemoria" required maxlength="140"><div class="formgrid"><div><label for="mailDue">Scadenza</label><input id="mailDue" type="date"></div><div><label for="mailPriority">Priorità</label><select id="mailPriority"><option value="normal">Normale</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></div></div><button>Aggiungi ai promemoria</button></form><div class="actions"><a class="btn secondary" href="https://mail.google.com/" target="_blank" rel="noopener">Apri Gmail ↗</a><a class="btn secondary" href="https://webmail.sanita.toscana.it/" target="_blank" rel="noopener">Apri Zimbra ↗</a></div></div>
+</section>
+<section id="tools" class="section">
+<div class="panel"><h2>Strumenti professionali</h2><p class="muted">Collegamenti esterni: i calcoli e le decisioni cliniche restano da verificare sulle fonti originali e secondo i protocolli applicabili.</p><div class="quick">
+<a href="https://dversari.github.io/Emergenze/" target="_blank" rel="noopener">⚕ Emergenze<small>dversari.github.io/Emergenze</small></a>
+<a href="https://mediately.co/it" target="_blank" rel="noopener">▣ Mediately<small>mediately.co</small></a>
+<a href="https://www.msdmanuals.com/it/professionale/multimedia/clinical-calculator/velocit%C3%A0-di-infusione-per-la-correzione-delliponatriemia" target="_blank" rel="noopener">∑ MSD – Iponatriemia<small>Calcolatore velocità di infusione</small></a>
+</div></div>
+</section>
+<section id="settings" class="section">
+<div class="panel"><h2>Impostazioni e stato integrazioni</h2><div class="item"><div class="body"><strong>Google Calendar</strong><span class="muted">Non collegato – collegamento OAuth da configurare</span></div><span class="pill">In attesa</span></div><div class="item"><div class="body"><strong>Gmail</strong><span class="muted">Non collegato – lettura automatica da configurare</span></div><span class="pill">In attesa</span></div><div class="item"><div class="body"><strong>Zimbra aziendale</strong><span class="muted">Nessun accesso diretto. Solo flussi autorizzati.</span></div><span class="pill">Protetto</span></div><div class="item"><div class="body"><strong>Salvataggio</strong><span class="muted">Dati conservati localmente in questo browser.</span></div><span class="pill">Attivo</span></div><div class="notice" style="margin-top:12px">Non usare questa versione per dati clinici o informazioni aziendali riservate. Per ora i dati non sono sincronizzati tra dispositivi: la sincronizzazione cloud richiederà autenticazione e database.</div><div class="actions"><button class="secondary" onclick="exportData()">Esporta backup JSON</button><button class="secondary" onclick="importPicker.click()">Importa backup</button><input id="importPicker" type="file" accept="application/json" hidden></div></div>
+</section>
+<footer>MED ASSIST · Prototipo personale v1 · Dati dimostrativi assenti · Salvataggio locale</footer>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const todayISO=()=>new Date().toISOString().slice(0,10);
+let tasks=JSON.parse(localStorage.getItem('medassist_tasks')||'[]');
+let events=JSON.parse(localStorage.getItem('medassist_events')||'[]');
+function save(){localStorage.setItem('medassist_tasks',JSON.stringify(tasks));localStorage.setItem('medassist_events',JSON.stringify(events));render()}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function dateLabel(d){if(!d)return 'Senza scadenza';return new Date(d+'T12:00:00').toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})}
+function taskNode(t){let el=document.createElement('div');el.className='item'+(t.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.addEventListener('change',()=>{t.done=cb.checked;save()});let body=document.createElement('div');body.className='body';let strong=document.createElement('strong');strong.textContent=t.title;let meta=document.createElement('div');meta.className='muted';meta.textContent=dateLabel(t.date);body.append(strong,meta);let pill=document.createElement('span');pill.className='pill '+(t.priority==='urgent'?'urgent':t.priority==='high'?'high':'');pill.textContent=t.priority==='urgent'?'Urgente':t.priority==='high'?'Alta':'Normale';let del=document.createElement('button');del.className='ghost';del.textContent='✕';del.title='Elimina';del.addEventListener('click',()=>{tasks=tasks.filter(x=>x.id!==t.id);save()});el.append(cb,body,pill,del);return el}
+function eventNode(e){let el=document.createElement('div');el.className='item';let body=document.createElement('div');body.className='body';let strong=document.createElement('strong');strong.textContent=e.title;let meta=document.createElement('div');meta.className='muted';meta.textContent=dateLabel(e.date)+(e.time?' · '+e.time:'')+' · '+e.type+(e.note?' · '+e.note:'');body.append(strong,meta);let del=document.createElement('button');del.className='ghost';del.textContent='✕';del.addEventListener('click',()=>{events=events.filter(x=>x.id!==e.id);save()});el.append(body,del);return el}
+function fill(id,items,nodeFn,empty){let box=$(id);box.replaceChildren();if(!items.length){let e=document.createElement('div');e.className='empty';e.textContent=empty;box.append(e)}else items.forEach(x=>box.append(nodeFn(x)))}
+function render(){
+let open=tasks.filter(t=>!t.done), priority=open.filter(t=>t.priority!=='normal');$('openCount').textContent=open.length;$('priorityCount').textContent=priority.length;
+let upcoming=events.filter(e=>e.type==='Turno'&&e.date>=todayISO());$('shiftCount').textContent=upcoming.length;
+let sorted=[...open].sort((a,b)=>({urgent:0,high:1,normal:2}[a.priority]-{urgent:0,high:1,normal:2}[b.priority])||(a.date||'9999').localeCompare(b.date||'9999'));
+fill('topTasks',sorted.slice(0,3),taskNode,'Nessuna priorità aperta. Aggiungi un’attività.');
+fill('dueTasks',sorted.filter(t=>t.date&&t.date<=todayISO()).slice(0,5),taskNode,'Nessuna attività in scadenza oggi.');
+let todays=events.filter(e=>e.date===todayISO()).sort((a,b)=>(a.time||'').localeCompare(b.time||''));fill('todayEvents',todays,eventNode,'Nessun impegno inserito per oggi.');
+fill('allTasks',sorted.concat(tasks.filter(t=>t.done)),taskNode,'Nessuna attività.');$('taskTotal').textContent=tasks.length+' totali';
+fill('allEvents',[...events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),eventNode,'Nessun impegno inserito.');
+}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();tasks.push({id:crypto.randomUUID(),title:$('taskTitle').value.trim(),date:$('taskDate').value,priority:$('taskPriority').value,done:false});e.target.reset();save()});
+$('eventForm').addEventListener('submit',e=>{e.preventDefault();events.push({id:crypto.randomUUID(),title:$('eventTitle').value.trim(),date:$('eventDate').value,time:$('eventTime').value,type:$('eventType').value,note:$('eventNote').value.trim()});e.target.reset();save()});
+$('mailForm').addEventListener('submit',e=>{e.preventDefault();tasks.push({id:crypto.randomUUID(),title:'Email: '+$('mailTitle').value.trim(),date:$('mailDue').value,priority:$('mailPriority').value,done:false});e.target.reset();save();showTab('tasks')});
+function exportData(){let blob=new Blob([JSON.stringify({tasks,events},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='med-assist-backup.json';a.click();URL.revokeObjectURL(a.href)}
+$('importPicker').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(Array.isArray(d.tasks)&&Array.isArray(d.events)){tasks=d.tasks;events=d.events;save();alert('Backup importato.')}else alert('File non valido.')}catch{alert('Impossibile leggere il backup.')}e.target.value=''});
+let h=new Date().getHours();$('greeting').textContent=h<12?'Buongiorno.':h<18?'Buon pomeriggio.':'Buonasera.';
+$('today').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+$('eventDate').value=todayISO();render();
+</script>
+</body></html>
