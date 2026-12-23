@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172c3a">
+<title>MED ASSIST</title>
+<style>
+:root{--bg:#f3f6f8;--panel:#fff;--ink:#172c3a;--muted:#687985;--line:#e4eaee;--accent:#176b87;--soft:#eaf3f6;--warn:#fff4dc;--danger:#ffebe8;--green:#e8f5ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px max(18px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:.08em}.sub{color:#c6d4dc;font-size:13px;margin-top:3px}
+main{max-width:1180px;margin:22px auto;padding:0 16px 40px;display:grid;grid-template-columns:220px 1fr;gap:18px}
+nav,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+nav{padding:10px;height:max-content;position:sticky;top:14px}
+nav button{display:flex;width:100%;border:0;background:transparent;padding:12px;border-radius:10px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;gap:10px}
+nav button.active,nav button:hover{background:var(--soft);color:var(--accent);font-weight:700}
+.content{min-width:0}.hero{background:linear-gradient(120deg,#172c3a,#24566a);color:white;border-radius:18px;padding:24px;margin-bottom:16px}
+.hero h1{font-size:clamp(25px,4vw,36px);margin:5px 0}.hero p{margin:0;color:#d4e1e7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#ffffff18;padding:12px;border-radius:12px}.stat b{font-size:26px;display:block}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{padding:17px;margin-bottom:14px}.panel h2{font-size:17px;margin:0 0 13px}.muted{color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.stack{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;gap:10px;align-items:flex-start}
+.item input[type=checkbox]{margin-top:4px;width:17px;height:17px;accent-color:var(--accent)}
+.item .body{flex:1;min-width:0}.item strong{display:block;overflow-wrap:anywhere}.item.done strong{text-decoration:line-through;color:var(--muted)}
+.pill{font-size:11px;padding:3px 8px;border-radius:30px;background:var(--soft);color:var(--accent);white-space:nowrap}.pill.high{background:var(--warn);color:#8a5a00}.pill.urgent{background:var(--danger);color:#a5362a}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;background:var(--accent);color:white;font:inherit;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button.secondary,.btn.secondary{background:var(--soft);color:var(--accent)}button.ghost{background:transparent;color:var(--muted);padding:5px 8px}
+input,select,textarea{width:100%;border:1px solid #d5dfe5;border-radius:10px;padding:10px;font:inherit;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:650;margin:9px 0 5px}
+form{display:grid;gap:8px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.task-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.task-actions button{font-size:11px;padding:5px 8px;border-radius:8px}.task-actions button:disabled{opacity:.45;cursor:not-allowed}.task-overdue{color:#a5362a;font-weight:700}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick a{padding:13px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700}.quick small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+.section{display:none}.section.active{display:block}
+.notice{padding:12px;border-radius:12px;background:var(--warn);font-size:13px;color:#73500d}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:760px){main{grid-template-columns:1fr;margin-top:12px}nav{position:static;display:flex;overflow:auto;gap:3px}nav button{width:auto;white-space:nowrap}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.hero{padding:19px}.formgrid{grid-template-columns:1fr}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal span{text-align:center;font-size:12px;color:var(--muted)}.cal button{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:6px 0;min-height:52px;display:block;font-weight:500}.cal button.shift{background:var(--soft)}.cal button.now{border:2px solid var(--accent);font-weight:800}.cal button.sel{background:var(--accent);color:#fff}.cal small{display:block;font-size:10px}.brief p{margin:6px 0}.brief h3{font-size:14px;margin:12px 0 2px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><div><div class="brand">✚ MED ASSIST</div><div class="sub">La tua centrale operativa personale</div></div><div id="today" class="sub"></div></header>
+<main>
+<nav aria-label="Navigazione">
+<button class="active" data-tab="home">⌂ Oggi</button>
+<button data-tab="tasks">☑ Attività</button>
+<button data-tab="agenda">▦ Agenda e turni</button>
+<button data-tab="mail">✉ Email</button>
+<button data-tab="tools">⚕ Strumenti PS</button>
+<button data-tab="settings">⚙ Impostazioni</button>
+</nav>
+<div class="content">
+<div class="panel" id="authPanel">
+  <div class="row between"><h2>Account e sincronizzazione</h2><span class="pill" id="cloudStatus">Non collegato</span></div>
+  <p class="muted" id="authMessage" aria-live="polite">Accedi con il tuo indirizzo email per sincronizzare attività e agenda tra i dispositivi.</p>
+  <div class="notice" style="margin-bottom:10px">Per mantenere l’accesso, usa Safari normale. La navigazione privata può cancellare la sessione quando chiudi tutte le schede private: è una protezione di Safari e non può essere disattivata da MED ASSIST.</div>
+  <form id="loginForm"><label for="loginEmail">La tua email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="nome@esempio.it" required><button id="loginButton">Invia link di accesso</button></form>
+  <div class="actions" id="logoutActions" hidden><button type="button" class="secondary" id="logoutButton">Esci dall’account</button></div>
+  <p class="muted">Il link di accesso è personale. Non inserire dati clinici o informazioni aziendali riservate. In assenza di connessione, i dati restano disponibili localmente.</p>
+</div>
+<section id="home" class="section active">
+<div class="hero"><div class="sub">IL TUO BRIEFING</div><h1 id="greeting">Buongiorno.</h1><p id="briefingSubtitle">Un posto solo per capire cosa conta oggi.</p><div class="actions" style="margin-top:14px"><button type="button" id="recoveryToggle" class="secondary" style="background:#ffffff;color:#172c3a">☾ Oggi recupero</button></div><div id="recoveryBanner" class="notice" style="display:none;margin-top:12px;background:#e8f5ee;color:#24563c">Modalità recupero attiva: in evidenza solo urgenze, scadenze arretrate e impegni. Le attività non urgenti possono aspettare.</div>
+<div class="stats"><div class="stat"><b id="openCount">0</b><span class="sub">Attività aperte</span></div><div class="stat"><b id="priorityCount">0</b><span class="sub">Priorità alte</span></div><div class="stat"><b id="shiftCount">0</b><span class="sub">Prossimi turni</span></div></div></div>
+<div class="panel brief"><div class="row between"><h2 id="briefTitle"></h2><div class="row"><button type="button" class="secondary" id="bm">Mattino</button><button type="button" class="secondary" id="be">Sera</button></div></div><div id="brief"></div></div>
+<div class="panel brief"><h2>Riepilogo: cosa richiede attenzione</h2><div id="summary"></div></div>
+<div class="panel"><h2>Cattura rapida</h2><form id="quickTaskForm"><input id="quickTaskTitle" placeholder="Aggiungi al volo un’attività…" required maxlength="140"><button>Aggiungi</button></form></div>
+<div class="grid"><div>
+<div class="panel"><div class="row between"><h2>Le 3 priorità di oggi</h2><button class="secondary" onclick="showTab('tasks')">Gestisci</button></div><p class="muted">Scegli tu cosa merita spazio oggi: massimo tre attività.</p><div id="topTasks" class="stack"></div></div>
+<div class="panel"><div class="row between"><h2>Prossimi impegni</h2><button class="secondary" onclick="showTab('agenda')">Apri agenda</button></div><div id="todayEvents" class="stack"></div></div>
+</div><div>
+<div class="panel"><h2>Da non dimenticare</h2><div id="dueTasks" class="stack"></div></div>
+<div class="panel"><h2>Accesso rapido</h2><div class="quick">
+<a href="https://dversari.github.io/Emergenze/" target="_blank" rel="noopener">⚕ Emergenze<small>Strumenti emergenza-urgenza</small></a>
+<a href="https://mediately.co/it" target="_blank" rel="noopener">▣ Mediately<small>Farmaci e strumenti clinici</small></a>
+<a href="https://www.msdmanuals.com/it/professionale/multimedia/clinical-calculator/velocit%C3%A0-di-infusione-per-la-correzione-delliponatriemia" target="_blank" rel="noopener">∑ MSD<small>Calcolo infusione iponatriemia</small></a>
+<a href="https://calendar.google.com/" target="_blank" rel="noopener">▦ Google Calendar<small>Apri il calendario</small></a>
+</div></div></div></div>
+</section>
+<section id="tasks" class="section">
+<div class="panel"><h2>Nuova attività</h2><form id="taskForm"><input id="taskTitle" placeholder="Cosa devi fare?" required maxlength="140"><div class="formgrid"><div><label for="taskDate">Scadenza</label><input id="taskDate" type="date"></div><div><label for="taskPriority">Priorità</label><select id="taskPriority"><option value="normal">Normale</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></div></div><button>Aggiungi attività</button></form></div>
+<div class="panel"><div class="row between"><h2>Tutte le attività</h2><span class="muted" id="taskTotal"></span></div><p class="muted">Usa “Metti tra le 3 di oggi” per scegliere le priorità. Il limite è di tre attività al giorno.</p><div id="allTasks" class="stack"></div></div>
+</section>
+<section id="agenda" class="section">
+<div class="panel"><div class="row between"><button type="button" class="secondary" id="prev" aria-label="Mese precedente">‹</button><h2 id="month" style="margin:0;text-transform:capitalize"></h2><button type="button" class="secondary" id="next" aria-label="Mese successivo">›</button></div><div class="actions" style="margin-bottom:10px"><button type="button" class="ghost" id="goToday">Torna a oggi</button></div><div class="cal" id="cal"></div></div>
+<div class="panel"><h2 id="dayTitle"></h2><div id="dayList" class="stack"></div></div>
+<div class="panel"><h2>Aggiungi impegno o turno</h2><form id="eventForm"><input id="eventTitle" placeholder="Es. Turno diurno in PS" required maxlength="140"><div class="formgrid"><div><label for="eventDate">Data</label><input id="eventDate" type="date" required></div><div><label for="eventTime">Ora</label><input id="eventTime" type="time"></div></div><div class="formgrid"><div><label for="eventType">Tipo</label><select id="eventType"><option>Turno</option><option>Lavoro</option><option>Personale</option><option>Scadenza</option></select></div><div><label for="eventNote">Nota (facoltativa)</label><input id="eventNote" placeholder="Luogo o dettaglio"></div></div><button>Aggiungi in agenda</button></form></div>
+<div class="panel"><div class="row between"><h2>Agenda personale</h2><a class="btn secondary" href="https://calendar.google.com/" target="_blank" rel="noopener">Apri Google Calendar ↗</a></div><div class="notice">Agenda manuale con sincronizzazione cloud. Puoi importare ed esportare eventi in CSV compatibile con il formato di importazione di Google Calendar. Non è previsto alcun collegamento automatico.</div><div class="actions"><button type="button" class="secondary" id="importCsvButton">Importa CSV</button><button type="button" class="secondary" id="exportCsvButton">Esporta agenda CSV</button><input id="csvPicker" type="file" accept=".csv,text/csv,text/plain" hidden></div><p class="muted" id="csvStatus" aria-live="polite">Il CSV contiene gli eventi dell'agenda, non le attività.</p><div id="allEvents" class="stack" style="margin-top:12px"></div></div>
+</section>
+<section id="mail" class="section">
+<div class="panel"><h2>Inbox intelligente – versione iniziale</h2><div class="notice">La casella Zimbra non è collegata. L'inoltro verso Gmail va usato soltanto per messaggi che la policy aziendale autorizza a trasferire su un account personale. Non inserire qui dati di pazienti, informazioni sanitarie identificabili o comunicazioni riservate.</div><p class="muted">Per ora puoi trasformare manualmente un messaggio autorizzato in un promemoria, senza copiare il contenuto riservato.</p><form id="mailForm"><input id="mailTitle" placeholder="Oggetto sintetico / promemoria" required maxlength="140"><div class="formgrid"><div><label for="mailDue">Scadenza</label><input id="mailDue" type="date"></div><div><label for="mailPriority">Priorità</label><select id="mailPriority"><option value="normal">Normale</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></div></div><button>Aggiungi ai promemoria</button></form><div class="actions"><a class="btn secondary" href="https://mail.google.com/" target="_blank" rel="noopener">Apri Gmail ↗</a><a class="btn secondary" href="https://webmail.sanita.toscana.it/" target="_blank" rel="noopener">Apri Zimbra ↗</a></div></div>
+</section>
+<section id="tools" class="section">
+<div class="panel"><h2>Strumenti professionali</h2><p class="muted">Collegamenti esterni: i calcoli e le decisioni cliniche restano da verificare sulle fonti originali e secondo i protocolli applicabili.</p><div class="quick">
+<a href="https://dversari.github.io/Emergenze/" target="_blank" rel="noopener">⚕ Emergenze<small>dversari.github.io/Emergenze</small></a>
+<a href="https://mediately.co/it" target="_blank" rel="noopener">▣ Mediately<small>mediately.co</small></a>
+<a href="https://www.msdmanuals.com/it/professionale/multimedia/clinical-calculator/velocit%C3%A0-di-infusione-per-la-correzione-delliponatriemia" target="_blank" rel="noopener">∑ MSD – Iponatriemia<small>Calcolatore velocità di infusione</small></a>
+</div></div>
+</section>
+<section id="settings" class="section">
+<div class="panel"><h2>Impostazioni e stato integrazioni</h2><div class="item"><div class="body"><strong>Google Calendar</strong><span class="muted">Gestione manuale tramite importazione ed esportazione CSV</span></div><span class="pill">CSV attivo</span></div><div class="item"><div class="body"><strong>Gmail</strong><span class="muted">Non collegato – lettura automatica da configurare</span></div><span class="pill">In attesa</span></div><div class="item"><div class="body"><strong>Zimbra aziendale</strong><span class="muted">Nessun accesso diretto. Solo flussi autorizzati.</span></div><span class="pill">Protetto</span></div><div class="item"><div class="body"><strong>Salvataggio e sincronizzazione</strong><span class="muted">Locale e cloud dopo accesso Supabase.</span></div><span class="pill">Configurabile</span></div><div class="notice" style="margin-top:12px">Non usare MED ASSIST per dati clinici o informazioni aziendali riservate. La sincronizzazione cloud richiede l’accesso personale; conserva anche un backup periodico.</div><div class="actions"><button class="secondary" onclick="exportData()">Esporta backup JSON</button><button class="secondary" onclick="importPicker.click()">Importa backup</button><input id="importPicker" type="file" accept="application/json" hidden></div></div>
+</section>
+<footer>MED ASSIST · v3.4 · Modalità recupero · Agenda manuale con CSV · Non utilizzare per dati clinici o riservati</footer>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const SUPABASE_URL='https://mgtcndqvatavewalnmea.supabase.co';
+const SUPABASE_KEY='sb_publishable_1chs-IP1VN2ElG3G2sWHOg_TJYGz72k';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+const LOGIN_COOLDOWN_KEY='medassist_login_cooldown_until';
+let loginCooldownTimer=null;
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let tasks=JSON.parse(localStorage.getItem('medassist_tasks')||'[]');
+let events=JSON.parse(localStorage.getItem('medassist_events')||'[]');
+let currentUser=null, cloudBusy=false;
+const RECOVERY_MODE_KEY='medassist_recovery_mode';
+let recoveryMode=localStorage.getItem(RECOVERY_MODE_KEY)==='true';
+function localSave(){localStorage.setItem('medassist_tasks',JSON.stringify(tasks));localStorage.setItem('medassist_events',JSON.stringify(events));render()}
+function showMessage(msg,status){$('authMessage').textContent=msg;if(status)$('cloudStatus').textContent=status}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('recoveryToggle').addEventListener('click',()=>{recoveryMode=!recoveryMode;localStorage.setItem(RECOVERY_MODE_KEY,String(recoveryMode));render()});
+function dateLabel(d){if(!d)return 'Senza scadenza';return new Date(d+'T12:00:00').toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})}
+function taskNode(t){let el=document.createElement('div');el.className='item'+(t.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.addEventListener('change',()=>{t.done=cb.checked;if(t.done)t.focusDate='';persistTask(t)});let body=document.createElement('div');body.className='body';let strong=document.createElement('strong');strong.textContent=t.title;let meta=document.createElement('div');meta.className='muted';meta.textContent=dateLabel(t.date)+(t.focusDate===todayISO()?' · Tra le 3 di oggi':'');if(t.date&&t.date<todayISO()&&!t.done){meta.className='muted task-overdue';meta.textContent='SCADUTA · '+dateLabel(t.date)}body.append(strong,meta);let pill=document.createElement('span');pill.className='pill '+(t.priority==='urgent'?'urgent':t.priority==='high'?'high':'');pill.textContent=t.priority==='urgent'?'Urgente':t.priority==='high'?'Alta':'Normale';let del=document.createElement('button');del.className='ghost';del.textContent='✕';del.title='Elimina';del.addEventListener('click',()=>deleteTask(t));let actions=document.createElement('div');actions.className='task-actions';let focus=document.createElement('button');focus.className='secondary';if(t.focusDate===todayISO()){focus.textContent='Togli dalle 3 di oggi';focus.addEventListener('click',()=>{t.focusDate='';persistTask(t)})}else{focus.textContent='☆ Metti tra le 3 di oggi';const count=tasks.filter(x=>!x.done&&x.focusDate===todayISO()&&x.id!==t.id).length;focus.disabled=count>=3||t.done;focus.title=focus.disabled?'Hai già scelto tre priorità per oggi':'';focus.addEventListener('click',()=>{const countNow=tasks.filter(x=>!x.done&&x.focusDate===todayISO()&&x.id!==t.id).length;if(countNow>=3){alert('Hai già scelto le tre priorità di oggi. Togli prima un’attività.');return}t.focusDate=todayISO();persistTask(t)})}actions.append(focus);if(t.date&&t.date<=todayISO()&&!t.done){let defer=document.createElement('button');defer.className='secondary';defer.textContent='Rimanda a domani';defer.addEventListener('click',()=>{const d=new Date();d.setDate(d.getDate()+1);t.date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;t.focusDate='';persistTask(t)});actions.append(defer)}body.append(actions);el.append(cb,body,pill,del);return el}
+function eventNode(e){let el=document.createElement('div');el.className='item';let body=document.createElement('div');body.className='body';let strong=document.createElement('strong');strong.textContent=e.title;let meta=document.createElement('div');meta.className='muted';meta.textContent=dateLabel(e.date)+(e.time?' · '+e.time:'')+' · '+e.type+(e.note?' · '+e.note:'');body.append(strong,meta);let del=document.createElement('button');del.className='ghost';del.textContent='✕';del.addEventListener('click',()=>deleteEvent(e));el.append(body,del);return el}
+function fill(id,items,nodeFn,empty){let box=$(id);box.replaceChildren();if(!items.length){let e=document.createElement('div');e.className='empty';e.textContent=empty;box.append(e)}else items.forEach(x=>box.append(nodeFn(x)))}
+
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
+let selDay=todayISO(),view=new Date(),briefMode=new Date().getHours()>=17?'e':'m';
+const isShift=e=>e.type==='Turno';
+const isNight=e=>isShift(e)&&/notte/i.test(e.title);
+const eventsOn=d=>events.filter(e=>e.date===d).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+const openOn=d=>tasks.filter(t=>!t.done&&t.date===d);
+const label=e=>(e.time?e.time.slice(0,5)+' ':'')+e.title;
+const short=d=>new Date(d+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
+function block(box,title,list){if(!list.length)return;const h=document.createElement('h3');h.textContent=title;box.append(h);list.forEach(x=>{const p=document.createElement('p');p.textContent='• '+x;box.append(p)})}
+function renderExtra(){
+  const y=view.getFullYear(),m=view.getMonth();
+  $('month').textContent=view.toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+  const cal=$('cal');cal.replaceChildren();
+  ['Lun','Mar','Mer','Gio','Ven','Sab','Dom'].forEach(n=>{const s=document.createElement('span');s.textContent=n;cal.append(s)});
+  for(let i=(new Date(y,m,1).getDay()+6)%7;i>0;i--)cal.append(document.createElement('div'));
+  for(let n=1;n<=new Date(y,m+1,0).getDate();n++){
+    const d=iso(new Date(y,m,n)),ev=eventsOn(d),tk=openOn(d),b=document.createElement('button');
+    b.type='button';b.textContent=n;
+    b.className=[ev.some(isShift)?'shift':'',d===todayISO()?'now':'',d===selDay?'sel':''].join(' ');
+    const info=document.createElement('small');const c=ev.length+tk.length;
+    info.textContent=(ev.some(isShift)?'⚕ ':'')+(c?c+'•':'');b.append(info);
+    b.setAttribute('aria-label',short(d)+', '+c+' voci');
+    b.onclick=()=>{selDay=d;$('eventDate').value=d;renderExtra()};cal.append(b);
+  }
+  $('dayTitle').textContent='Impegni di '+short(selDay);
+  const list=$('dayList');list.replaceChildren();
+  eventsOn(addDays(selDay,-1)).filter(isNight).forEach(e=>{const p=document.createElement('div');p.className='notice';p.textContent='Smonto: '+e.title+' iniziato la sera prima.';list.append(p)});
+  eventsOn(selDay).forEach(e=>list.append(eventNode(e)));
+  openOn(selDay).forEach(t=>list.append(taskNode(t)));
+  if(!list.children.length){const e=document.createElement('div');e.className='empty';e.textContent='Giornata libera: nessun impegno o scadenza.';list.append(e)}
+
+  const t0=todayISO(),open=tasks.filter(t=>!t.done),week=addDays(t0,7);
+  const names=l=>l.map(t=>t.title+(t.date?' ('+short(t.date)+')':''));
+  const urgent=open.filter(t=>t.priority==='urgent'),late=open.filter(t=>t.date&&t.date<t0&&t.priority!=='urgent');
+  const soon=open.filter(t=>t.date>=t0&&t.date<=week&&t.priority!=='urgent').sort((a,b)=>a.date.localeCompare(b.date));
+  const dl=events.filter(e=>e.type==='Scadenza'&&e.date>=t0&&e.date<=week).map(e=>e.title+' ('+short(e.date)+')');
+  const high=open.filter(t=>t.priority==='high'&&!late.includes(t)&&!soon.includes(t));
+  const shifts=events.filter(e=>isShift(e)&&e.date>=t0).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,4).map(e=>short(e.date)+' · '+label(e));
+  const sum=$('summary');sum.replaceChildren();
+  block(sum,'Urgenze',names(urgent));block(sum,'Arretrati',names(late));
+  block(sum,'Scadenze nei prossimi 7 giorni',names(soon).concat(dl));
+  if(!recoveryMode)block(sum,'Priorità alte',names(high));
+  block(sum,'Prossimi turni',shifts);
+  if(!sum.children.length)sum.textContent='Niente di urgente in vista.';
+
+  const morning=briefMode==='m',d=morning?t0:addDays(t0,1),box=$('brief');box.replaceChildren();
+  $('briefTitle').textContent=morning?'Briefing del mattino':'Briefing della sera';
+  $('bm').disabled=morning;$('be').disabled=!morning;
+  if(!morning)block(box,'Rimasto aperto oggi',names(open.filter(t=>t.date&&t.date<=t0)));
+  if(eventsOn(addDays(d,-1)).some(isNight))block(box,'Attenzione',[(morning?'Oggi':'Domani')+' smonti dalla notte: tieni il programma leggero.']);
+  block(box,morning?'Oggi in agenda':'Domani in agenda',eventsOn(d).map(label));
+  let todo=open.filter(t=>t.date===d||(morning&&(t.focusDate===t0||(t.date&&t.date<t0))));
+  if(recoveryMode)todo=todo.filter(t=>t.priority==='urgent'||(t.date&&t.date<t0));
+  block(box,morning?'Da fare':'Da fare domani',names(todo));
+  if(morning&&todo.length)block(box,'Comincia da qui',[[...todo].sort((a,b)=>({urgent:0,high:1,normal:2}[a.priority]-{urgent:0,high:1,normal:2}[b.priority]))[0].title]);
+  if(!box.children.length)box.textContent=morning?'Oggi non risulta nulla in programma.':'Domani non risulta nulla in programma.';
+}
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderExtra()};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderExtra()};
+$('goToday').onclick=()=>{view=new Date();selDay=todayISO();$('eventDate').value=selDay;renderExtra()};
+$('bm').onclick=()=>{briefMode='m';renderExtra()};
+$('be').onclick=()=>{briefMode='e';renderExtra()};
+function render(){let open=tasks.filter(t=>!t.done),priority=open.filter(t=>t.priority!=='normal');$('openCount').textContent=open.length;$('priorityCount').textContent=priority.length;let upcoming=events.filter(e=>e.type==='Turno'&&e.date>=todayISO());$('shiftCount').textContent=upcoming.length;let sorted=[...open].sort((a,b)=>({urgent:0,high:1,normal:2}[a.priority]-{urgent:0,high:1,normal:2}[b.priority])||(a.date||'9999').localeCompare(b.date||'9999'));let selected=sorted.filter(t=>t.focusDate===todayISO());fill('topTasks',selected,taskNode,'Non hai ancora scelto le tue tre priorità. Vai in Attività e seleziona fino a tre.');let due=sorted.filter(t=>t.date&&t.date<=todayISO()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));let visibleDue=recoveryMode?due.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):due;fill('dueTasks',visibleDue.slice(0,7),taskNode,recoveryMode?'Nessuna urgenza o scadenza arretrata: puoi concentrarti sul recupero.':'Nessuna attività scaduta o in scadenza oggi.');let todays=events.filter(e=>e.date===todayISO()).sort((a,b)=>(a.time||'').localeCompare(b.time||''));fill('todayEvents',todays,eventNode,'Nessun impegno inserito per oggi.');fill('allTasks',sorted.concat(tasks.filter(t=>t.done)),taskNode,'Nessuna attività.');$('taskTotal').textContent=tasks.length+' totali · '+selected.length+'/3 priorità oggi';fill('allEvents',[...events].sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))),eventNode,'Nessun impegno inserito.');$('recoveryToggle').textContent=recoveryMode?'✓ Modalità recupero attiva · Disattiva':'☾ Oggi recupero';$('recoveryBanner').style.display=recoveryMode?'block':'none';$('briefingSubtitle').textContent=recoveryMode?'Giornata alleggerita: prima le urgenze, il resto può aspettare.':'Un posto solo per capire cosa conta oggi.';const hr=new Date().getHours();$('greeting').textContent=recoveryMode?'Oggi si recupera.':hr<12?'Buongiorno.':hr<18?'Buon pomeriggio.':'Buonasera.';renderExtra()}
+function normalizeTask(t){return {id:t.id||crypto.randomUUID(),title:t.title,date:t.date||t.due_date||'',priority:['normal','high','urgent'].includes(t.priority)?t.priority:'normal',done:!!(t.done??t.completed),focusDate:t.focusDate||t.focus_date||''}}
+function normalizeEvent(e){return {id:e.id||crypto.randomUUID(),title:e.title,date:e.date||'',time:e.time||'',type:e.type||'Personale',note:e.note||''}}
+async function persistTask(t){t=normalizeTask(t);tasks=tasks.map(x=>x.id===t.id?t:x);localSave();if(currentUser){const {error}=await sb.from('tasks').upsert({id:t.id,user_id:currentUser.id,title:t.title,priority:t.priority,due_date:t.date||null,completed:t.done,focus_date:t.focusDate||null});if(error)showMessage('Modifica salvata sul dispositivo, ma non sincronizzata: '+error.message,'Sincronizzazione da verificare')}}
+async function deleteTask(t){tasks=tasks.filter(x=>x.id!==t.id);localSave();if(currentUser){const {error}=await sb.from('tasks').delete().eq('id',t.id);if(error)showMessage('Eliminazione locale eseguita; cloud da verificare: '+error.message,'Attenzione')}}
+async function persistEvent(e){e=normalizeEvent(e);events=events.map(x=>x.id===e.id?e:x);localSave();if(currentUser){const {error}=await sb.from('events').upsert({id:e.id,user_id:currentUser.id,title:e.title,event_date:e.date,event_time:e.time||null,event_type:e.type,note:e.note||null});if(error)showMessage('Impegno salvato sul dispositivo, ma non sincronizzato: '+error.message,'Sincronizzazione da verificare')}}
+async function deleteEvent(e){events=events.filter(x=>x.id!==e.id);localSave();if(currentUser){const {error}=await sb.from('events').delete().eq('id',e.id);if(error)showMessage('Eliminazione locale eseguita; cloud da verificare: '+error.message,'Attenzione')}}
+$('taskForm').addEventListener('submit',async e=>{e.preventDefault();let t={id:crypto.randomUUID(),title:$('taskTitle').value.trim(),date:$('taskDate').value,priority:$('taskPriority').value,done:false,focusDate:''};tasks.push(t);e.target.reset();localSave();if(currentUser)await persistTask(t)});
+$('quickTaskForm').addEventListener('submit',async e=>{e.preventDefault();const title=$('quickTaskTitle').value.trim();if(!title)return;let t={id:crypto.randomUUID(),title,date:'',priority:'normal',done:false,focusDate:''};tasks.push(t);e.target.reset();localSave();if(currentUser)await persistTask(t)});
+$('eventForm').addEventListener('submit',async e=>{e.preventDefault();let v={id:crypto.randomUUID(),title:$('eventTitle').value.trim(),date:$('eventDate').value,time:$('eventTime').value,type:$('eventType').value,note:$('eventNote').value.trim()};events.push(v);e.target.reset();localSave();if(currentUser)await persistEvent(v)});
+$('mailForm').addEventListener('submit',async e=>{e.preventDefault();let t={id:crypto.randomUUID(),title:'Email: '+$('mailTitle').value.trim(),date:$('mailDue').value,priority:$('mailPriority').value,done:false,focusDate:''};tasks.push(t);e.target.reset();localSave();if(currentUser)await persistTask(t);showTab('tasks')});
+
+function csvCell(value){const v=String(value??'');return '"'+v.replace(/"/g,'""')+'"'}
+function csvDate(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return '';const [y,m,d]=date.split('-');return `${Number(m)}/${Number(d)}/${y}`}
+function csvTime(time){if(!time)return '';const m=String(time).match(/^(\d{1,2}):(\d{2})/);return m?`${String(Number(m[1])).padStart(2,'0')}:${m[2]}`:''}
+function downloadText(filename,text,mime){const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function exportAgendaCSV(){
+  const header=['Subject','Start Date','Start Time','End Date','End Time','All Day Event','Description','Location','Private'];
+  const rows=[header];
+  [...events].sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))).forEach(ev=>{
+    const note=String(ev.note||'');
+    const locationMatch=note.match(/(?:^|\n)Luogo:\s*(.+)$/im);
+    const location=locationMatch?locationMatch[1].trim():'';
+    const description=('Tipo: '+(ev.type||'Personale')+(note.replace(/(?:^|\n)Luogo:\s*.+$/im,'').trim()?'\n'+note.replace(/(?:^|\n)Luogo:\s*.+$/im,'').trim():''));
+    rows.push([ev.title,csvDate(ev.date),csvTime(ev.time),'','',ev.time?'False':'True',description,location,'False']);
+  });
+  downloadText('med-assist-agenda.csv','\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+  $('csvStatus').textContent=`Esportati ${events.length} eventi in CSV.`;
+}
+function parseCSV(text){
+  text=text.replace(/^\uFEFF/,'');
+  const first=(text.split(/\r?\n/,1)[0]||'');let commas=0,semis=0,tabs=0,quoted=false;
+  for(let i=0;i<first.length;i++){if(first[i]==='"'){if(quoted&&first[i+1]==='"'){i++;continue}quoted=!quoted}else if(!quoted){if(first[i]===',')commas++;else if(first[i]===';')semis++;else if(first[i]==='\t')tabs++}}
+  const delimiter=tabs>commas&&tabs>semis?'\t':semis>commas?';':',';
+  const rows=[];let row=[],cell='',inQuotes=false;
+  for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(inQuotes&&text[i+1]==='"'){cell+='"';i++}else inQuotes=!inQuotes}else if(c===delimiter&&!inQuotes){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!inQuotes){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);row=[];cell=''}else cell+=c}
+  row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);return rows;
+}
+function headerKey(v){return String(v||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
+function parseCsvDate(value){
+  const v=String(value||'').trim();if(!v)return '';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;
+  let m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+  if(m){let a=Number(m[1]),b=Number(m[2]),y=m[3];let month,day;if(a>12){day=a;month=b}else{month=a;day=b}if(month>=1&&month<=12&&day>=1&&day<=31)return `${y}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`}
+  const d=new Date(v);if(!Number.isNaN(d.getTime()))return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return '';
+}
+function parseCsvTime(value){const v=String(value||'').trim();if(!v)return '';let m=v.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/i);if(!m)return '';let h=Number(m[1]),min=Number(m[2]);if(m[3]){if(h<1||h>12)return '';if(m[3].toUpperCase()==='PM'&&h<12)h+=12;if(m[3].toUpperCase()==='AM'&&h===12)h=0}if(h>23||min>59)return '';return `${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')}`}
+async function importAgendaCSV(file){
+  const rows=parseCSV(await file.text());if(rows.length<2)throw new Error('Il CSV è vuoto o non contiene eventi.');
+  const headers=rows[0].map(headerKey);const find=(...names)=>{for(const n of names){const i=headers.indexOf(headerKey(n));if(i>=0)return i}return -1};
+  const ix={title:find('Subject','Title','Summary','Oggetto'),date:find('Start Date','StartDate','Data inizio','Date'),time:find('Start Time','StartTime','Ora inizio','Time'),type:find('Type','Tipo'),note:find('Description','Descrizione','Note'),location:find('Location','Luogo'),allDay:find('All Day Event','AllDayEvent')};
+  if(ix.title<0||ix.date<0)throw new Error('Mancano le colonne obbligatorie Subject e Start Date.');
+  const get=(r,i)=>i<0?'':String(r[i]??'').trim();const imported=[];
+  for(const r of rows.slice(1)){
+    const title=get(r,ix.title),date=parseCsvDate(get(r,ix.date));if(!title||!date)continue;
+    let description=get(r,ix.note),type=get(r,ix.type)||'Personale';
+    const typeMatch=description.match(/^Tipo:\s*(Turno|Lavoro|Personale|Scadenza)\s*(?:\r?\n|$)/i);
+    if(typeMatch){type=typeMatch[1][0].toUpperCase()+typeMatch[1].slice(1).toLowerCase();description=description.slice(typeMatch[0].length).trim()}
+    let location=get(r,ix.location);let note=description;if(location)note+=(note?'\n':'')+'Luogo: '+location;
+    imported.push({id:crypto.randomUUID(),title,date,time:parseCsvTime(get(r,ix.time)),type:['Turno','Lavoro','Personale','Scadenza'].includes(type)?type:'Personale',note});
+  }
+  if(!imported.length)throw new Error('Non ho trovato righe con titolo e data validi.');
+  const key=e=>[e.title,e.date,e.time,e.type,e.note].map(v=>String(v||'').trim().toLowerCase()).join('|');
+  const existing=new Set(events.map(key));const unique=[];for(const ev of imported){const k=key(ev);if(!existing.has(k)){existing.add(k);unique.push(ev)}}
+  if(!unique.length){$('csvStatus').textContent='Nessun nuovo evento: quelli del file sono già presenti.';return}
+  events.push(...unique);localSave();
+  if(currentUser){const rowsToSave=unique.map(v=>({id:v.id,user_id:currentUser.id,title:v.title,event_date:v.date,event_time:v.time||null,event_type:v.type,note:v.note||null}));const {error}=await sb.from('events').upsert(rowsToSave);if(error){$('csvStatus').textContent='Importazione locale completata, ma sincronizzazione cloud da verificare: '+error.message;return}}
+  $('csvStatus').textContent=`Importati ${unique.length} nuovi eventi. ${imported.length-unique.length} duplicati ignorati.`;
+}
+$('importCsvButton').addEventListener('click',()=>$('csvPicker').click());
+$('exportCsvButton').addEventListener('click',exportAgendaCSV);
+$('csvPicker').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;$('csvStatus').textContent='Importazione in corso…';try{await importAgendaCSV(file)}catch(err){$('csvStatus').textContent='Importazione non riuscita: '+err.message}e.target.value=''});
+
+function exportData(){let blob=new Blob([JSON.stringify({tasks,events},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='med-assist-backup.json';a.click();URL.revokeObjectURL(a.href)}
+$('importPicker').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(Array.isArray(d.tasks)&&Array.isArray(d.events)){tasks=d.tasks.map(normalizeTask);events=d.events.map(normalizeEvent);localSave();if(currentUser)await migrateLocal();alert('Backup importato.')}else alert('File non valido.')}catch{alert('Impossibile leggere il backup.')}e.target.value=''});
+async function migrateLocal(){if(!currentUser||cloudBusy)return;cloudBusy=true;try{const taskRows=tasks.map(normalizeTask).map(t=>({id:t.id,user_id:currentUser.id,title:t.title,priority:t.priority,due_date:t.date||null,completed:t.done,focus_date:t.focusDate||null}));const eventRows=events.map(normalizeEvent).filter(e=>e.date).map(e=>({id:e.id,user_id:currentUser.id,title:e.title,event_date:e.date,event_time:e.time||null,event_type:e.type,note:e.note||null}));if(taskRows.length){const {error}=await sb.from('tasks').upsert(taskRows);if(error)throw error}if(eventRows.length){const {error}=await sb.from('events').upsert(eventRows);if(error)throw error}const [{data:rt,error:et},{data:re,error:ee}]=await Promise.all([sb.from('tasks').select('*').order('created_at'),sb.from('events').select('*').order('event_date')]);if(et)throw et;if(ee)throw ee;tasks=(rt||[]).map(t=>({id:t.id,title:t.title,date:t.due_date||'',priority:t.priority,done:t.completed,focusDate:t.focus_date||''}));events=(re||[]).map(v=>({id:v.id,title:v.title,date:v.event_date,time:v.event_time||'',type:v.event_type,note:v.note||''}));localSave();showMessage('Accesso attivo. Attività, priorità e agenda sincronizzate.','Cloud attivo')}catch(err){showMessage('Accesso effettuato, ma sincronizzazione non completata: '+(err.message||'errore'),'Da verificare')}finally{cloudBusy=false}}
+async function loadCloud(){if(!currentUser)return;try{const [{data:rt,error:et},{data:re,error:ee}]=await Promise.all([sb.from('tasks').select('*').order('created_at'),sb.from('events').select('*').order('event_date')]);if(et)throw et;if(ee)throw ee;const cloudTasks=(rt||[]).map(t=>({id:t.id,title:t.title,date:t.due_date||'',priority:t.priority,done:t.completed,focusDate:t.focus_date||''}));const cloudEvents=(re||[]).map(v=>({id:v.id,title:v.title,date:v.event_date,time:v.event_time||'',type:v.event_type,note:v.note||''}));const knownT=new Set(cloudTasks.map(x=>x.id)),knownE=new Set(cloudEvents.map(x=>x.id));const pendingT=tasks.filter(x=>!knownT.has(x.id)),pendingE=events.filter(x=>!knownE.has(x.id));tasks=[...cloudTasks,...pendingT];events=[...cloudEvents,...pendingE];localSave();if(pendingT.length||pendingE.length){await migrateLocal()}else showMessage('Accesso attivo. Dati aggiornati dal cloud.','Cloud attivo')}catch(err){showMessage('Impossibile leggere i dati cloud: '+(err.message||'errore'),'Errore cloud')}}
+function applyLoginCooldown(until){clearInterval(loginCooldownTimer);const button=$('loginButton');const update=()=>{const left=Math.max(0,until-Date.now());if(left<=0){clearInterval(loginCooldownTimer);loginCooldownTimer=null;button.disabled=false;button.textContent='Invia link di accesso';localStorage.removeItem(LOGIN_COOLDOWN_KEY);return}button.disabled=true;const seconds=Math.ceil(left/1000);button.textContent='Riprova tra '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')};update();if(until>Date.now())loginCooldownTimer=setInterval(update,1000)}
+function startLoginCooldown(milliseconds){const until=Date.now()+milliseconds;localStorage.setItem(LOGIN_COOLDOWN_KEY,String(until));applyLoginCooldown(until)}
+const savedCooldown=Number(localStorage.getItem(LOGIN_COOLDOWN_KEY)||0);if(savedCooldown>Date.now())applyLoginCooldown(savedCooldown);else localStorage.removeItem(LOGIN_COOLDOWN_KEY);
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if($('loginButton').disabled)return;const email=$('loginEmail').value.trim();$('loginButton').disabled=true;$('loginButton').textContent='Invio in corso…';try{const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;startLoginCooldown(60000);showMessage('Link richiesto. Controlla la posta e lo spam. Per evitare il blocco, non richiedere altri link: attendi almeno un minuto prima di un nuovo tentativo.','Email richiesta')}catch(err){const message=String(err.message||'errore');if(/rate.?limit|too many|429/i.test(message)){startLoginCooldown(60*60*1000);showMessage('Supabase ha temporaneamente limitato gli invii email. Non richiedere altri link: attendi circa un’ora prima di riprovare. Se hai già ricevuto un link ancora valido, usa quello.','Limite email raggiunto')}else{startLoginCooldown(60000);showMessage('Invio non riuscito: '+message+'. Attendi un minuto prima di riprovare.','Errore di accesso')}}});
+$('logoutButton').addEventListener('click',async()=>{await sb.auth.signOut();currentUser=null;$('logoutActions').hidden=true;$('loginForm').hidden=false;showMessage('Sei uscito. I dati locali restano su questo dispositivo.','Non collegato')});
+async function onSession(session){currentUser=session?.user||null;$('loginForm').hidden=!!currentUser;$('logoutActions').hidden=!currentUser;if(currentUser){$('loginEmail').value=currentUser.email||'';showMessage('Account: '+(currentUser.email||'autenticato')+'. Caricamento dati…','Connessione…');await loadCloud()}else showMessage('Accedi con la tua email per sincronizzare attività e agenda tra i dispositivi.','Non collegato')}
+sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>onSession(session),0)});
+(async()=>{const {data}=await sb.auth.getSession();await onSession(data.session)})();
+let h=new Date().getHours();$('greeting').textContent=h<12?'Buongiorno.':h<18?'Buon pomeriggio.':'Buonasera.';$('today').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});$('eventDate').value=todayISO();render();
+</script>
+</body></html>
