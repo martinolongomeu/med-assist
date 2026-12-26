@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1769aa">
-<title>ADHDready</title>
+<title>ADHDready 3.5</title>
 <style>
 :root{--bg:#f2f6fc;--panel:#fff;--ink:#17263d;--muted:#64748b;--line:#dce5f1;--accent:#1769aa;--soft:#e7f1ff;--warn:#fff0d6;--danger:#ffe5e7;--green:#def7eb;--blue:#1769aa;--orange:#ff9f1c;--teal:#00a878;--purple:#8b45c6;--red:#f04452;--yellow:#e5c542}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -43,6 +43,34 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 @media(max-width:760px){header{padding:14px 16px}main{grid-template-columns:1fr;margin-top:12px;padding:0 12px 28px}nav{position:static;display:flex;overflow:auto;gap:4px;padding:7px;border-radius:13px}nav button{width:auto;white-space:nowrap;padding:10px 11px;font-size:13px}.grid,.home-layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.hero{padding:19px}.formgrid{grid-template-columns:1fr}.clock-wrap{gap:8px}.analog-clock{width:58px;height:58px}.clock-digital{font-size:18px}.calendar-day{min-height:49px;padding:4px;font-size:12px}.calendar-home .calendar-day{min-height:38px}.calendar-head .actions{margin:0}.calendar-month{font-size:16px}}
 
 [hidden]{display:none!important}.account-indicator{background:#ffffff18;color:#fff;padding:3px 8px;border:1px solid #ffffff38;border-radius:20px;font-size:11px;font-weight:650;margin-top:5px;line-height:1.45;white-space:nowrap}.account-indicator:hover{background:#ffffff32}.account-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#cbd5e1}.account-dot.ok{background:#6ee7a4}.account-dot.warn{background:#fbbf24}.familywall-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.familywall-bar h2{margin-bottom:3px}.familywall-bar .actions{margin-top:0}.family-event-source{color:#1769aa;font-weight:650}.familywall-status{font-size:12px;color:var(--muted);max-width:100%;overflow-wrap:anywhere}.familywall-status.error{color:#a5362a}.familywall-bar button:disabled{opacity:.55;cursor:not-allowed}@media(max-width:400px){header{gap:7px;padding:12px}.brand{font-size:21px}.clock-wrap{gap:6px}.analog-clock{width:52px;height:52px}.clock-digital{font-size:17px}.clock-date{font-size:11px}.brand+.sub{font-size:11px}}
+
+/* ADHDready 3.5: briefing and Gmail */
+.briefing-panel{border-top:4px solid var(--orange);padding:17px}
+.briefing-row{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid var(--line);min-width:0}
+.briefing-row:first-child{border-top:0;padding-top:0}
+.briefing-dot{width:9px;height:9px;flex:none;border-radius:50%;margin-top:7px;background:var(--blue)}
+.briefing-dot.tasks{background:var(--red)}.briefing-dot.shift{background:var(--purple)}.briefing-dot.mail{background:var(--orange)}
+.briefing-row .body{min-width:0;flex:1;overflow-wrap:anywhere}
+.briefing-row .body strong{display:block;font-size:14px}
+.briefing-row .body p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.briefing-mail-preview{display:grid;gap:8px;margin-top:8px}
+.briefing-message{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:11px;padding:10px;overflow-wrap:anywhere;background:#fff}
+.briefing-message strong{font-size:13px!important}.briefing-message p{color:var(--ink)!important}
+.gmail-panel{border-top:4px solid #e5c542}.gmail-status{font-size:13px;color:var(--muted);margin:7px 0}
+.gmail-status.error{color:#a5362a}.gmail-actions{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}
+.gmail-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0}
+.gmail-toolbar label{margin:0}.gmail-toolbar select{max-width:225px;width:auto;flex:1}
+.gmail-message{display:block;padding:13px;overflow-wrap:anywhere}.gmail-message.unread{border-left:4px solid var(--blue);background:#f8fbff}
+.gmail-message.action{border-left:4px solid var(--orange)}.gmail-message-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gmail-message-head strong{min-width:0}.gmail-message .muted{margin:4px 0 0;overflow-wrap:anywhere}
+.gmail-preview{white-space:pre-wrap;margin:8px 0;color:var(--ink)}
+.gmail-tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.gmail-message .task-actions{margin-top:9px}
+.gmail-status-pill.ok{background:var(--green);color:#24563c}
+.gmail-status-pill.warn{background:var(--warn);color:#73500d}
+.gmail-status-pill.error{background:var(--danger);color:#a5362a}
+.gmail-actions button:disabled,.briefing-panel button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:760px){.briefing-panel{padding:14px}.briefing-row{gap:9px}.briefing-row .body p{font-size:13px}.gmail-panel .row.between{flex-wrap:wrap}.gmail-message-head{flex-wrap:wrap}.gmail-toolbar select{max-width:none}.gmail-actions button{flex:1}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -61,6 +89,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 <section id="home" class="section active">
 <div class="hero"><div class="sub">IL TUO BRIEFING</div><h1 id="greeting">Buongiorno.</h1><p id="briefingSubtitle">Un posto solo per capire cosa conta oggi.</p><div class="actions" style="margin-top:14px"><button type="button" id="recoveryToggle" class="secondary" style="background:#ffffff;color:#172c3a">☾ Oggi recupero</button></div><div id="recoveryBanner" class="notice" style="display:none;margin-top:12px;background:#e8f5ee;color:#24563c">Modalità recupero attiva: in evidenza solo urgenze, scadenze arretrate e impegni. Le attività non urgenti possono aspettare.</div><div class="stats"><div class="stat"><b id="openCount">0</b><span class="sub">Attività aperte</span></div><div class="stat"><b id="priorityCount">0</b><span class="sub">Priorità alte</span></div><div class="stat"><b id="shiftCount">0</b><span class="sub">Prossimi turni</span></div></div></div>
 <div class="home-layout"><div class="home-main">
+<div class="panel briefing-panel">
+  <div class="row between"><h2>Oggi in breve</h2><span class="muted" id="dailyBriefDate"></span></div>
+  <div class="briefing-row">
+    <i class="briefing-dot" aria-hidden="true"></i><div class="body"><strong id="dailyBriefAgenda">Impegni di oggi</strong><p id="dailyBriefAgendaDetail"></p></div><button type="button" class="secondary" id="dailyBriefAgendaButton">Agenda</button>
+  </div>
+  <div class="briefing-row"><i class="briefing-dot tasks" aria-hidden="true"></i><div class="body"><strong id="dailyBriefTasks">Priorità e scadenze</strong><p id="dailyBriefTasksDetail"></p></div><button type="button" class="secondary" onclick="showTab('tasks')">Attività</button></div>
+  <div class="briefing-row"><i class="briefing-dot shift" aria-hidden="true"></i><div class="body"><strong>Prossimo turno</strong><p id="dailyBriefShift"></p></div></div>
+  <div class="briefing-row"><i class="briefing-dot mail" aria-hidden="true"></i><div class="body"><strong id="dailyBriefMailTitle">Comunicazioni di lavoro</strong><p id="dailyBriefMailStatus" role="status" aria-live="polite">Accedi per leggere Gmail.</p><div id="dailyBriefMailList" class="briefing-mail-preview"></div></div><button type="button" class="secondary" onclick="showTab('mail')">Email</button></div>
+</div>
+
 <div class="panel calendar-home"><div class="row between"><h2>Calendario</h2><button class="secondary" type="button" onclick="showTab('agenda')">Apri agenda</button></div><div id="homeCalendar"></div></div>
 <div class="panel"><h2>Cattura rapida</h2><form id="quickTaskForm"><input id="quickTaskTitle" placeholder="Aggiungi al volo un’attività…" required maxlength="140"><button>Aggiungi</button></form></div>
 <div class="panel"><div class="row between"><h2>Le 3 priorità di oggi</h2><button class="secondary" onclick="showTab('tasks')">Gestisci</button></div><p class="muted">Scegli tu cosa merita spazio oggi: massimo tre attività.</p><div id="topTasks" class="stack"></div></div>
@@ -80,8 +118,30 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 <div class="panel"><h2 id="eventFormHeading">Aggiungi impegno o turno</h2><form id="eventForm"><input id="eventTitle" placeholder="Es. Turno diurno in PS" required maxlength="140"><div class="formgrid"><div><label for="eventDate">Data</label><input id="eventDate" type="date" required></div><div><label for="eventTime">Ora</label><input id="eventTime" type="time"></div></div><div class="formgrid"><div><label for="eventEndTime">Fine turno (per recupero automatico)</label><input id="eventEndTime" type="time"></div><div><label for="eventType">Tipo</label><select id="eventType"><option>Turno</option><option>Lavoro</option><option>Personale</option><option>Scadenza</option></select></div><div><label for="eventNote">Nota (facoltativa)</label><input id="eventNote" placeholder="Luogo o dettaglio"></div></div><div class="actions"><button id="eventSubmitButton">Aggiungi in agenda</button><button type="button" class="secondary" id="cancelEventEdit" hidden>Annulla modifica</button></div></form></div>
 <div class="panel"><div class="row between"><h2>Agenda personale</h2><a class="btn secondary" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">Apri Google Calendar ↗</a></div><div class="notice">Gli eventi manuali restano salvati in ADHDready. Gli eventi FamilyWall, quando il collegamento è attivo, appaiono nello stesso calendario in sola lettura. Il CSV continua a gestire solo gli eventi manuali.</div><div class="actions"><button type="button" class="secondary" id="importCsvButton">Importa CSV</button><button type="button" class="secondary" id="exportCsvButton">Esporta agenda CSV</button><input id="csvPicker" type="file" accept=".csv,text/csv,text/plain" hidden></div><p class="muted" id="csvStatus" aria-live="polite">Il CSV contiene gli eventi dell'agenda, non le attività.</p><div class="panel" style="margin-top:14px"><div class="row between"><h2>Calendario mensile</h2><span class="muted">Seleziona un giorno</span></div><div id="agendaCalendar"></div><div class="day-events"><div class="row between"><h2 id="selectedDayHeading">Impegni del giorno</h2><span class="muted" id="selectedDayCount"></span></div><div id="selectedDayEvents" class="stack"></div></div></div></div>
 </section>
+
 <section id="mail" class="section">
-<div class="panel"><div class="row between"><h2>Aggiornamenti email</h2><span class="pill">Configurazione in attesa</span></div><div class="notice">La casella Zimbra non è collegata. L'inoltro verso Gmail va usato soltanto per messaggi che la policy aziendale autorizza a trasferire su un account personale. Non inserire qui dati di pazienti, informazioni sanitarie identificabili o comunicazioni riservate.</div><p class="muted">Per ora puoi trasformare manualmente un messaggio autorizzato in un promemoria, senza copiare il contenuto riservato.</p><form id="mailForm"><input id="mailTitle" placeholder="Oggetto sintetico / promemoria" required maxlength="140"><div class="formgrid"><div><label for="mailDue">Scadenza</label><input id="mailDue" type="date"></div><div><label for="mailPriority">Priorità</label><select id="mailPriority"><option value="normal">Normale</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></div></div><button>Aggiungi ai promemoria</button></form><div class="actions"><a class="btn secondary" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Apri Gmail ↗</a><a class="btn secondary" href="https://webmail.sanita.toscana.it/" target="_blank" rel="noopener noreferrer">Apri Zimbra ↗</a></div></div>
+<div class="panel gmail-panel">
+  <div class="row between"><h2>Comunicazioni importanti</h2><span class="pill gmail-status-pill" id="gmailBadge">Accesso richiesto</span></div>
+  <p class="muted">Casella dedicata · etichetta ADHDready · sola lettura</p>
+  <p class="gmail-status" id="gmailMailStatus" role="status" aria-live="polite">Accedi per leggere Gmail.</p>
+  <div class="gmail-actions">
+    <button type="button" id="gmailRefresh" class="secondary">↻ Aggiorna email</button>
+    <button type="button" id="gmailConnect" class="secondary">Collega Gmail</button>
+  </div>
+  <div class="gmail-toolbar"><label for="gmailFilter">Mostra</label>
+    <select id="gmailFilter"><option value="all">Tutte</option><option value="unread">Non lette</option><option value="action">Possibili azioni</option></select>
+    <span class="muted" id="gmailResultCount"></span>
+  </div>
+  <p class="muted" id="gmailActionHelp">Le possibili azioni sono evidenziate tramite parole chiave dell'oggetto e dell'anteprima: verifica sempre il messaggio originale.</p>
+  <div id="gmailMessageList" class="stack"></div>
+  <p class="muted" id="gmailLimitInfo" hidden>Visualizzati fino a 20 messaggi. Altri messaggi possono essere presenti in Gmail.</p>
+</div>
+<div class="panel" id="mailReminderPanel">
+  <h2>Crea un promemoria</h2>
+  <p class="muted">Inserisci una descrizione sintetica autorizzata e, se necessario, una scadenza. Nessun promemoria viene creato automaticamente.</p>
+  <form id="mailForm"><input id="mailTitle" placeholder="Oggetto sintetico / promemoria" required maxlength="140"><div class="formgrid"><div><label for="mailDue">Scadenza</label><input id="mailDue" type="date"></div><div><label for="mailPriority">Priorità</label><select id="mailPriority"><option value="normal">Normale</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></div></div><button>Aggiungi ai promemoria</button></form><div class="actions"><a class="btn secondary" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Apri Gmail ↗</a><a class="btn secondary" href="https://webmail.sanita.toscana.it/" target="_blank" rel="noopener noreferrer">Apri Zimbra ↗</a></div>
+  <div class="notice" style="margin-top:12px">Usa solo comunicazioni che la policy aziendale autorizza a trasferire. Non importare dati di pazienti, informazioni sanitarie identificabili o comunicazioni riservate. Le email lette non vengono salvate in ADHDready; i promemoria che confermi vengono salvati come attività.</div>
+</div>
 </section>
 <section id="tools" class="section">
 <div class="panel"><h2>Strumenti professionali</h2><p class="muted">Collegamenti esterni: i calcoli e le decisioni cliniche restano da verificare sulle fonti originali e secondo i protocolli applicabili.</p><div class="quick">
@@ -100,9 +160,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
   <p class="muted">Il link di accesso è personale. Non inserire dati clinici o informazioni aziendali riservate. In assenza di connessione, i dati restano disponibili localmente.</p>
 </div>
 
-<div class="panel"><h2>Impostazioni e stato integrazioni</h2><div class="item"><div class="body"><strong>FamilyWall</strong><span class="muted">Sincronizzazione in sola lettura tramite Supabase e iCal.</span><div id="familywallSettingsStatus" class="familywall-status" role="status">In attesa del collegamento.</div><label for="nightEndSetting">Fine reale del turno «Notte» se registrato fino alle 23:59</label><input id="nightEndSetting" type="time" value="08:00"><span class="muted">Valido solo per «Notte» con fine alle 23:59. Non modifica FamilyWall. Impostazione di questo dispositivo.</span><div class="actions"><button type="button" class="secondary" id="familywallRefreshSettings">Aggiorna FamilyWall</button></div></div><span class="pill">Sola lettura</span></div><div class="item"><div class="body"><strong>Google Calendar</strong><span class="muted">Gestione manuale tramite importazione ed esportazione CSV</span></div><span class="pill">CSV attivo</span></div><div class="item"><div class="body"><strong>Gmail</strong><span class="muted">Non collegato – lettura automatica da configurare</span></div><span class="pill">In attesa</span></div><div class="item"><div class="body"><strong>Zimbra aziendale</strong><span class="muted">Nessun accesso diretto. Solo flussi autorizzati.</span></div><span class="pill">Protetto</span></div><div class="item"><div class="body"><strong>Salvataggio e sincronizzazione</strong><span class="muted">Locale e cloud dopo accesso Supabase.</span></div><span class="pill">Configurabile</span></div><div class="notice" style="margin-top:12px">Non usare MED ASSIST per dati clinici o informazioni aziendali riservate. La sincronizzazione cloud richiede l’accesso personale; conserva anche un backup periodico.</div><div class="actions"><button class="secondary" onclick="exportData()">Esporta backup JSON</button><button class="secondary" onclick="importPicker.click()">Importa backup</button><input id="importPicker" type="file" accept="application/json" hidden></div></div>
+<div class="panel"><h2>Impostazioni e stato integrazioni</h2><div class="item"><div class="body"><strong>FamilyWall</strong><span class="muted">Sincronizzazione in sola lettura tramite Supabase e iCal.</span><div id="familywallSettingsStatus" class="familywall-status" role="status">In attesa del collegamento.</div><label for="nightEndSetting">Fine reale del turno «Notte» se registrato fino alle 23:59</label><input id="nightEndSetting" type="time" value="08:00"><span class="muted">Valido solo per «Notte» con fine alle 23:59. Non modifica FamilyWall. Impostazione di questo dispositivo.</span><div class="actions"><button type="button" class="secondary" id="familywallRefreshSettings">Aggiorna FamilyWall</button></div></div><span class="pill">Sola lettura</span></div><div class="item"><div class="body"><strong>Google Calendar</strong><span class="muted">Gestione manuale tramite importazione ed esportazione CSV</span></div><span class="pill">CSV attivo</span></div><div class="item"><div class="body"><strong>Gmail</strong><span class="muted">Lettura della sola etichetta ADHDready. La connessione è indipendente dal login ADHDready.</span><div id="gmailSettingsStatus" class="gmail-status" role="status" aria-live="polite">Accedi per leggere Gmail.</div><div class="actions"><button type="button" id="gmailSettingsConnect" class="secondary">Collega Gmail</button><button type="button" id="gmailSettingsRefresh" class="secondary">Aggiorna email</button></div><p class="muted">Se il progetto Google è ancora in modalità di test, può essere necessario ricollegare Gmail dopo 7 giorni.</p></div><span id="gmailSettingsBadge" class="pill gmail-status-pill">Accesso richiesto</span></div><div class="item"><div class="body"><strong>Zimbra aziendale</strong><span class="muted">Nessun accesso diretto. Solo flussi autorizzati.</span></div><span class="pill">Protetto</span></div><div class="item"><div class="body"><strong>Salvataggio e sincronizzazione</strong><span class="muted">Locale e cloud dopo accesso Supabase.</span></div><span class="pill">Configurabile</span></div><div class="notice" style="margin-top:12px">Non usare MED ASSIST per dati clinici o informazioni aziendali riservate. La sincronizzazione cloud richiede l’accesso personale; conserva anche un backup periodico.</div><div class="actions"><button class="secondary" onclick="exportData()">Esporta backup JSON</button><button class="secondary" onclick="importPicker.click()">Importa backup</button><input id="importPicker" type="file" accept="application/json" hidden></div></div>
 </section>
-<footer>ADHDready · v3.4 · Login compatto · Recupero post-notte · FamilyWall in sola lettura (da configurare) · Non utilizzare per dati clinici o riservati</footer>
+<footer>ADHDready · v3.5 · Briefing · FamilyWall e Gmail in sola lettura · Non utilizzare per dati clinici o riservati</footer>
 </div></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -115,6 +175,11 @@ const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.get
 let tasks=JSON.parse(localStorage.getItem('medassist_tasks')||'[]');
 let events=JSON.parse(localStorage.getItem('medassist_events')||'[]');
 let currentUser=null, cloudBusy=false;
+// Gmail data is intentionally held only in this page's memory.
+const gmailFreshness=15*60*1000;
+let gmailUser=null,gmailGeneration=0,gmailRows=[],gmailSyncAt=0,gmailMore=false;
+let gmailPhase='signed-out',gmailStatusText='Accedi per leggere Gmail.',gmailPending=null;
+let gmailController=null,gmailConnectBusy=false,gmailDraftPrefilled=false,gmailFilter='all';
 let familywallBatches=new Map(), familywallPending=new Map(), familywallGeneration=0, familywallSessionUser=null, familywallSyncAt=0;
 let familywallBlocked=false;
 const familywallFunctionURL=SUPABASE_URL+'/functions/v1/familywall-calendar';
@@ -160,7 +225,7 @@ function localSave(){localStorage.setItem('medassist_tasks',JSON.stringify(tasks
 function showMessage(msg,status){$('authMessage').textContent=msg;if(status)$('cloudStatus').textContent=status;updateAccountIndicator(status)}
 function updateAccountIndicator(status){const dot=$('accountDot'),label=$('accountIndicatorText');const good=currentUser&&status==='Cloud attivo';dot.className='account-dot'+(good?' ok':currentUser?' warn':'');label.textContent=!currentUser?'Accedi':good?'Cloud attivo':status==='Connessione…'?'Connessione…':'Account';$('accountIndicator').title=currentUser?(status||'Account e sincronizzazione'):'Accedi per sincronizzare';}
 $('accountIndicator').addEventListener('click',()=>{showTab('settings');window.scrollTo({top:0,behavior:'smooth'})});
-function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='agenda'){renderCalendars();refreshFamilywall()}}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='agenda'){renderCalendars();refreshFamilywall()}if(id==='mail'||id==='settings'||id==='home')refreshGmail()}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 $('recoveryToggle').addEventListener('click',()=>{evaluateRecoveryState();if(recoveryMode){recoveryState.manualUntil=0;if(recoveryState.autoEventId)recoveryState.dismissedAutoEventId=recoveryState.autoEventId;recoveryState.autoUntil=0;recoveryState.autoEventId=null}else{recoveryState.manualUntil=Date.now()+24*60*60*1000;recoveryState.dismissedAutoEventId=null}saveRecoveryState();evaluateRecoveryState();render()});
 function dateLabel(d){if(!d)return 'Senza scadenza';return new Date(d+'T12:00:00').toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})}
@@ -178,7 +243,7 @@ function resetEventForm(){editingEventId=null;$('eventForm').reset();$('eventFor
 $('cancelEventEdit').addEventListener('click',resetEventForm);
 function tickClock(){const d=new Date(),h=d.getHours(),m=d.getMinutes(),sec=d.getSeconds();$('clockDigital').textContent=[h,m,sec].map(v=>String(v).padStart(2,'0')).join(':');$('today').textContent=d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});const hand=(id,degrees,length)=>{const a=degrees*Math.PI/180,el=$(id);el.setAttribute('x1','50');el.setAttribute('y1','50');el.setAttribute('x2',String(50+Math.sin(a)*length));el.setAttribute('y2',String(50-Math.cos(a)*length))};hand('hourHand',(h%12)*30+m*.5+sec/120,23);hand('minuteHand',m*6+sec*.1,33);hand('secondHand',sec*6,38)}
 const tickGroup=$('clockTicks');for(let i=0;i<12;i++){const a=i*Math.PI/6;const x1=50+Math.sin(a)*37,y1=50-Math.cos(a)*37,x2=50+Math.sin(a)*41,y2=50-Math.cos(a)*41;tickGroup.insertAdjacentHTML('beforeend',`<line class="clock-tick" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`)}tickClock();setInterval(()=>{tickClock();const was=recoveryMode;evaluateRecoveryState();if(was!==recoveryMode)render();if(recoveryMode){$('recoveryToggle').textContent='✓ Recupero attivo · '+formatRemaining(recoveryRemaining())+' · Disattiva';$('recoveryBanner').textContent='Modalità recupero attiva · '+formatRemaining(recoveryRemaining())+' rimanenti. In evidenza solo urgenze, scadenze arretrate e impegni fissi. Le altre attività sono temporaneamente nascoste.'}},1000);
-function render(){evaluateRecoveryState();let open=tasks.filter(t=>!t.done),priority=open.filter(t=>t.priority!=='normal');$('openCount').textContent=open.length;$('priorityCount').textContent=priority.length;let upcoming=combinedCalendarEvents().filter(e=>e.type==='Turno'&&e.date>=todayISO()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));$('shiftCount').textContent=upcoming.length;fill('nextShift',upcoming.slice(0,1),eventNode,'Nessun turno futuro inserito.');let sorted=[...open].sort((a,b)=>({urgent:0,high:1,normal:2}[a.priority]-{urgent:0,high:1,normal:2}[b.priority])||(a.date||'9999').localeCompare(b.date||'9999'));let selected=sorted.filter(t=>t.focusDate===todayISO());const visibleSelected=recoveryMode?selected.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):selected;fill('topTasks',visibleSelected,taskNode,recoveryMode?'Nessuna priorità urgente: puoi recuperare.':'Non hai ancora scelto le tue tre priorità. Vai in Attività e seleziona fino a tre.');let due=sorted.filter(t=>t.date&&t.date<=todayISO()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));let visibleDue=recoveryMode?due.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):due;fill('dueTasks',visibleDue.slice(0,7),taskNode,recoveryMode?'Nessuna urgenza o scadenza arretrata: puoi concentrarti sul recupero.':'Nessuna attività scaduta o in scadenza oggi.');let todays=combinedCalendarEvents().filter(e=>eventOccursOn(e,todayISO())).sort((a,b)=>(a.time||'').localeCompare(b.time||''));fill('todayEvents',todays,eventNode,'Nessun impegno inserito per oggi.');const recoveryTasks=recoveryMode?sorted.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):sorted.concat(tasks.filter(t=>t.done));fill('allTasks',recoveryTasks,taskNode,recoveryMode?'Nessuna urgenza o attività arretrata: le altre attività sono temporaneamente nascoste.':'Nessuna attività.');$('taskTotal').textContent=tasks.length+' totali · '+selected.length+'/3 priorità oggi';renderCalendars();$('recoveryToggle').textContent=recoveryMode?'✓ Recupero attivo · '+formatRemaining(recoveryRemaining())+' · Disattiva':'☾ Oggi recupero';$('recoveryBanner').style.display=recoveryMode?'block':'none';$('briefingSubtitle').textContent=recoveryMode?'Giornata alleggerita: prima le urgenze, il resto può aspettare.':'Un posto solo per capire cosa conta oggi.';$('greeting').textContent=recoveryMode?'Oggi si recupera.':'Buongiorno.'}
+function render(){evaluateRecoveryState();let open=tasks.filter(t=>!t.done),priority=open.filter(t=>t.priority!=='normal');$('openCount').textContent=open.length;$('priorityCount').textContent=priority.length;let upcoming=combinedCalendarEvents().filter(e=>e.type==='Turno'&&e.date>=todayISO()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));$('shiftCount').textContent=upcoming.length;fill('nextShift',upcoming.slice(0,1),eventNode,'Nessun turno futuro inserito.');let sorted=[...open].sort((a,b)=>({urgent:0,high:1,normal:2}[a.priority]-{urgent:0,high:1,normal:2}[b.priority])||(a.date||'9999').localeCompare(b.date||'9999'));let selected=sorted.filter(t=>t.focusDate===todayISO());const visibleSelected=recoveryMode?selected.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):selected;fill('topTasks',visibleSelected,taskNode,recoveryMode?'Nessuna priorità urgente: puoi recuperare.':'Non hai ancora scelto le tue tre priorità. Vai in Attività e seleziona fino a tre.');let due=sorted.filter(t=>t.date&&t.date<=todayISO()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));let visibleDue=recoveryMode?due.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):due;fill('dueTasks',visibleDue.slice(0,7),taskNode,recoveryMode?'Nessuna urgenza o scadenza arretrata: puoi concentrarti sul recupero.':'Nessuna attività scaduta o in scadenza oggi.');let todays=combinedCalendarEvents().filter(e=>eventOccursOn(e,todayISO())).sort((a,b)=>(a.time||'').localeCompare(b.time||''));fill('todayEvents',todays,eventNode,'Nessun impegno inserito per oggi.');const recoveryTasks=recoveryMode?sorted.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):sorted.concat(tasks.filter(t=>t.done));fill('allTasks',recoveryTasks,taskNode,recoveryMode?'Nessuna urgenza o attività arretrata: le altre attività sono temporaneamente nascoste.':'Nessuna attività.');$('taskTotal').textContent=tasks.length+' totali · '+selected.length+'/3 priorità oggi';renderCalendars();$('recoveryToggle').textContent=recoveryMode?'✓ Recupero attivo · '+formatRemaining(recoveryRemaining())+' · Disattiva':'☾ Oggi recupero';$('recoveryBanner').style.display=recoveryMode?'block':'none';$('briefingSubtitle').textContent=recoveryMode?'Giornata alleggerita: prima le urgenze, il resto può aspettare.':'Un posto solo per capire cosa conta oggi.';$('greeting').textContent=recoveryMode?'Oggi si recupera.':'Buongiorno.';renderDailyBriefing()}
 function normalizeTask(t){return {id:t.id||crypto.randomUUID(),title:t.title,date:t.date||t.due_date||'',priority:['normal','high','urgent'].includes(t.priority)?t.priority:'normal',done:!!(t.done??t.completed),focusDate:t.focusDate||t.focus_date||''}}
 function normalizeEvent(e){let note=String(e.note||'');let endTime=e.endTime||'';const marker=note.match(/(?:^|\n)\[\[ADHDREADY_END:(\d{2}:\d{2})\]\]/);if(!endTime&&marker)endTime=marker[1];if(marker)note=note.replace(marker[0],'').trim();return {id:e.id||crypto.randomUUID(),title:e.title,date:e.date||'',time:e.time||'',endTime,type:e.type||'Personale',note}}
 function storedEventNote(e){const n=String(e.note||'').trim();return (e.endTime?'[[ADHDREADY_END:'+e.endTime+']]'+(n?'\n':''):'')+n}
@@ -257,12 +322,279 @@ function exportData(){let blob=new Blob([JSON.stringify({tasks,events},null,2)],
 $('importPicker').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(Array.isArray(d.tasks)&&Array.isArray(d.events)){tasks=d.tasks.map(normalizeTask);events=d.events.map(normalizeEvent);localSave();if(currentUser)await migrateLocal();alert('Backup importato.')}else alert('File non valido.')}catch{alert('Impossibile leggere il backup.')}e.target.value=''});
 async function migrateLocal(){if(!currentUser||cloudBusy)return;cloudBusy=true;try{const taskRows=tasks.map(normalizeTask).map(t=>({id:t.id,user_id:currentUser.id,title:t.title,priority:t.priority,due_date:t.date||null,completed:t.done,focus_date:t.focusDate||null}));const eventRows=events.map(normalizeEvent).filter(e=>e.date).map(e=>({id:e.id,user_id:currentUser.id,title:e.title,event_date:e.date,event_time:e.time||null,event_type:e.type,note:storedEventNote(e)||null}));if(taskRows.length){const {error}=await sb.from('tasks').upsert(taskRows);if(error)throw error}if(eventRows.length){const {error}=await sb.from('events').upsert(eventRows);if(error)throw error}const [{data:rt,error:et},{data:re,error:ee}]=await Promise.all([sb.from('tasks').select('*').order('created_at'),sb.from('events').select('*').order('event_date')]);if(et)throw et;if(ee)throw ee;tasks=(rt||[]).map(t=>({id:t.id,title:t.title,date:t.due_date||'',priority:t.priority,done:t.completed,focusDate:t.focus_date||''}));events=(re||[]).map(v=>normalizeEvent({id:v.id,title:v.title,date:v.event_date,time:v.event_time||'',type:v.event_type,note:v.note||''}));localSave();showMessage('Accesso attivo. Attività, priorità e agenda sincronizzate.','Cloud attivo')}catch(err){showMessage('Accesso effettuato, ma sincronizzazione non completata: '+(err.message||'errore'),'Da verificare')}finally{cloudBusy=false}}
 async function loadCloud(){if(!currentUser)return;try{const [{data:rt,error:et},{data:re,error:ee}]=await Promise.all([sb.from('tasks').select('*').order('created_at'),sb.from('events').select('*').order('event_date')]);if(et)throw et;if(ee)throw ee;const cloudTasks=(rt||[]).map(t=>({id:t.id,title:t.title,date:t.due_date||'',priority:t.priority,done:t.completed,focusDate:t.focus_date||''}));const cloudEvents=(re||[]).map(v=>normalizeEvent({id:v.id,title:v.title,date:v.event_date,time:v.event_time||'',type:v.event_type,note:v.note||''}));const knownT=new Set(cloudTasks.map(x=>x.id)),knownE=new Set(cloudEvents.map(x=>x.id));const pendingT=tasks.filter(x=>!knownT.has(x.id)),pendingE=events.filter(x=>!knownE.has(x.id));tasks=[...cloudTasks,...pendingT];events=[...cloudEvents,...pendingE];evaluateRecoveryState();localSave();if(pendingT.length||pendingE.length){await migrateLocal()}else showMessage('Accesso attivo. Dati aggiornati dal cloud.','Cloud attivo')}catch(err){showMessage('Impossibile leggere i dati cloud: '+(err.message||'errore'),'Errore cloud')}}
+function gmailText(v,max){return typeof v==='string'?v.slice(0,max):''}
+function gmailNode(tag,cls,value,parent){
+  const n=document.createElement(tag);if(cls)n.className=cls;
+  n.textContent=value;if(parent)parent.append(n);return n;
+}
+function gmailDate(value){
+  const ms=Date.parse(value);
+  return Number.isFinite(ms)?new Intl.DateTimeFormat('it-IT',{
+    dateStyle:'short',timeStyle:'short',timeZone:'Europe/Rome'
+  }).format(new Date(ms)):'';
+}
+// These are transparent keyword signals, not an AI interpretation or a confirmed deadline.
+function gmailActionHint(m){
+  const t=(m.subject+' '+m.snippet).toLocaleLowerCase('it-IT');
+  if(/\b(?:conferma(?:re)?|confermate|adesione|rsvp)\b/u.test(t))return 'Possibile conferma richiesta';
+  if(/\b(?:scadenz[ae]|entro il|entro le|entro domani|entro oggi|termine ultimo)\b/u.test(t))return 'Possibile scadenza';
+  if(/\b(?:rispondere|risposta richiesta|riscontro|si richiede|si prega|compilare|inviare|trasmettere|obbligatori[oa])\b/u.test(t))return 'Possibile azione richiesta';
+  if(/\b(?:urgente|urgenti|urgenza)\b/u.test(t))return 'Possibile urgenza';
+  return '';
+}
+function normalizeGmail(raw){
+  if(!raw||typeof raw.id!=='string'||!/^[A-Za-z0-9_-]+$/.test(raw.id))return null;
+  return {id:raw.id,subject:gmailText(raw.subject,300)||'(Senza oggetto)',
+    sender:gmailText(raw.sender,250),snippet:gmailText(raw.snippet,300),
+    received_at:gmailText(raw.received_at,40),unread:raw.unread===true};
+}
+function gmailMessageNode(m){
+  const hint=gmailActionHint(m);
+  const el=document.createElement('article');
+  el.className='item gmail-message'+(m.unread?' unread':'')+(hint?' action':'');
+  const head=document.createElement('div');head.className='gmail-message-head';
+  gmailNode('strong','',m.subject,head);
+  if(m.unread)gmailNode('span','pill','Non letta',head);
+  el.append(head);
+  gmailNode('p','muted',[m.sender,gmailDate(m.received_at)].filter(Boolean).join(' · '),el);
+  if(hint){
+    const tags=document.createElement('div');tags.className='gmail-tags';
+    gmailNode('span','pill high',hint,tags);el.append(tags);
+  }
+  if(m.snippet)gmailNode('p','gmail-preview',m.snippet,el);
+  else gmailNode('p','muted','Anteprima non disponibile: apri Gmail per il messaggio completo.',el);
+  const actions=document.createElement('div');actions.className='task-actions';
+  const create=gmailNode('button','secondary','Prepara promemoria',actions);
+  create.type='button';
+  create.addEventListener('click',()=>{
+    if(!currentUser||currentUser.id!==gmailUser)return;
+    $('mailTitle').value=('Verifica: '+m.subject).slice(0,140);
+    $('mailDue').value='';
+    $('mailPriority').value=hint?'high':'normal';
+    gmailDraftPrefilled=true;
+    $('mailTitle').focus();
+    $('mailReminderPanel').scrollIntoView?.({behavior:'smooth',block:'start'});
+  });
+  el.append(actions);
+  return el;
+}
+function renderGmail(){
+  const connected=gmailUser&&currentUser?.id===gmailUser;
+  const config={
+    'signed-out':['Accesso richiesto','warn'],
+    'idle':['Da verificare','warn'],
+    'loading':['Aggiornamento','warn'],
+    'ready':['Collegato','ok'],
+    'missing-label':['Etichetta mancante','warn'],
+    'reconnect':['Ricollega Gmail','warn'],
+    'auth-error':['Accesso rifiutato','error'],
+    'error':['Da verificare','error']
+  };
+  const badge=connected?(config[gmailPhase]||config.idle):config['signed-out'];
+  for(const id of ['gmailBadge','gmailSettingsBadge']){
+    $(id).textContent=badge[0];$(id).className='pill gmail-status-pill '+badge[1];
+  }
+  const text=connected?gmailStatusText:'Accedi per leggere Gmail.';
+  for(const id of ['gmailMailStatus','gmailSettingsStatus']){
+    $(id).textContent=text;
+    $(id).classList.toggle('error',connected&&['auth-error','error'].includes(gmailPhase));
+  }
+  for(const id of ['gmailRefresh','gmailSettingsRefresh'])
+    $(id).disabled=!connected||!!gmailPending||gmailConnectBusy;
+  for(const id of ['gmailConnect','gmailSettingsConnect']){
+    $(id).disabled=!connected||gmailConnectBusy||!!gmailPending;
+    $(id).textContent=gmailConnectBusy?'Apertura Google…':gmailSyncAt||gmailPhase==='reconnect'?'Ricollega Gmail':'Collega Gmail';
+  }
+  const rows=connected?gmailRows:[];
+  const filtered=rows.filter(m=>gmailFilter==='all'||(gmailFilter==='unread'&&m.unread)||(gmailFilter==='action'&&!!gmailActionHint(m)));
+  $('gmailFilter').disabled=!connected;
+  $('gmailResultCount').textContent=rows.length?filtered.length+' di '+rows.length+' messaggi':'';
+  fill('gmailMessageList',filtered,gmailMessageNode,
+    !connected?'Accedi al tuo account per visualizzare le comunicazioni.':
+    gmailPhase==='ready'?(rows.length?'Nessun messaggio corrisponde al filtro.':'Nessun messaggio con etichetta ADHDready.'):
+    gmailPhase==='reconnect'?'Collega nuovamente Gmail dalle impostazioni.':
+    gmailPhase==='missing-label'?'Crea o verifica l’etichetta ADHDready nella casella dedicata.':
+    gmailPhase==='loading'?'Lettura in corso…':'Nessun messaggio da mostrare.');
+  $('gmailLimitInfo').hidden=!connected||!gmailMore;
+  renderDailyBriefing();
+}
+function resetGmail(userId){
+  if(gmailUser===userId)return;
+  gmailGeneration++;
+  gmailController?.abort();gmailController=null;gmailPending=null;
+  gmailUser=userId;gmailRows=[];gmailSyncAt=0;gmailMore=false;gmailConnectBusy=false;
+  gmailPhase=userId?'idle':'signed-out';
+  gmailStatusText=userId?'In attesa di sincronizzazione.':'Accedi per leggere Gmail.';
+  if(gmailDraftPrefilled){$('mailTitle').value='';$('mailDue').value='';$('mailPriority').value='normal';gmailDraftPrefilled=false;}
+  gmailFilter='all';$('gmailFilter').value='all';
+  renderGmail();
+}
+function gmailSetPhase(phase,message){
+  gmailPhase=phase;gmailStatusText=message;renderGmail();
+}
+function gmailRequestHeaders(session){
+  return {'Content-Type':'application/json',apikey:SUPABASE_KEY,
+    Authorization:'Bearer '+session.access_token};
+}
+async function refreshGmail(force=false){
+  if(!currentUser||gmailUser!==currentUser.id||gmailConnectBusy)return;
+  if(gmailPending)return gmailPending;
+  if(!force&&(['reconnect','auth-error','missing-label'].includes(gmailPhase)||
+    (gmailSyncAt&&Date.now()-gmailSyncAt<gmailFreshness)))return;
+  const generation=gmailGeneration,userId=currentUser.id;
+  const stillCurrent=()=>generation===gmailGeneration&&gmailUser===userId&&currentUser?.id===userId;
+  gmailController=new AbortController();
+  const controller=gmailController;
+  const timeout=setTimeout(()=>controller.abort(),45000);
+  gmailPhase='loading';gmailStatusText='Aggiornamento Gmail…'+(gmailSyncAt?' Ultimi dati ricevuti ancora visibili.':'');
+  const job=(async()=>{
+    try{
+      const {data,error}=await sb.auth.getSession();
+      if(!stillCurrent())return;
+      if(error||data.session?.user?.id!==userId||!data.session?.access_token){
+        gmailRows=[];gmailSyncAt=0;gmailMore=false;
+        gmailSetPhase('auth-error','Sessione non valida. Accedi nuovamente ad ADHDready.');return;
+      }
+      const response=await fetch(SUPABASE_URL+'/functions/v1/gmail-messages',{
+        method:'POST',headers:gmailRequestHeaders(data.session),body:'{}',
+        signal:controller.signal,cache:'no-store'
+      });
+      if(!stillCurrent())return;
+      if(response.status===409){
+        gmailRows=[];gmailMore=false;gmailSyncAt=0;
+        gmailSetPhase('reconnect','Autorizzazione Gmail da rinnovare. Premi Ricollega Gmail.');return;
+      }
+      if(response.status===401||response.status===403){
+        gmailRows=[];gmailMore=false;gmailSyncAt=0;
+        gmailSetPhase('auth-error','Accesso a Gmail non autorizzato per questa sessione.');return;
+      }
+      if(!response.ok)throw Error('Lettura Gmail non riuscita (HTTP '+response.status+').');
+      const result=await response.json();
+      if(!stillCurrent())return;
+      if(result.connected!==true||result.label!=='ADHDready'||
+         !Array.isArray(result.messages)||result.messages.length>20||
+         typeof result.label_found!=='boolean')throw Error('Risposta Gmail non valida.');
+      gmailRows=result.label_found?result.messages.map(normalizeGmail).filter(Boolean):[];
+      gmailRows.sort((a,b)=>b.received_at.localeCompare(a.received_at));
+      gmailSyncAt=Date.now();gmailMore=result.label_found&&!!result.has_more;
+      if(!result.label_found){gmailSetPhase('missing-label','Gmail collegato, etichetta ADHDready non trovata.');return;}
+      gmailSetPhase('ready','Sola lettura · ultimo aggiornamento '+new Date(gmailSyncAt).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'}));
+    }catch(error){
+      if(!stillCurrent())return;
+      gmailSetPhase('error',(error?.name==='AbortError'?'Tempo di lettura scaduto.':'Gmail temporaneamente non disponibile.')+
+        (gmailSyncAt?' Ultimi dati ricevuti ancora visibili.':' Riprova con Aggiorna email.'));
+    }finally{
+      clearTimeout(timeout);
+      if(stillCurrent()){gmailPending=null;gmailController=null;renderGmail();}
+    }
+  })();
+  gmailPending=job;renderGmail();return job;
+}
+async function connectGmail(){
+  if(!currentUser||gmailUser!==currentUser.id||gmailConnectBusy||gmailPending)return;
+  const generation=gmailGeneration,userId=currentUser.id;
+  const stillCurrent=()=>generation===gmailGeneration&&currentUser?.id===userId;
+  gmailConnectBusy=true;renderGmail();
+  try{
+    const {data,error}=await sb.auth.getSession();
+    if(!stillCurrent())return;
+    if(error||data.session?.user?.id!==userId||!data.session?.access_token)throw Error('Sessione non valida.');
+    const response=await fetch(SUPABASE_URL+'/functions/v1/gmail-oauth-start',{
+      method:'POST',headers:gmailRequestHeaders(data.session),body:'{}',cache:'no-store',
+      signal:AbortSignal.timeout(20000)
+    });
+    if(!stillCurrent())return;
+    if(!response.ok)throw Error('Avvio Gmail non riuscito.');
+    const result=await response.json();
+    if(!stillCurrent())return;
+    const url=new URL(result.authorization_url);
+    if(url.origin!=='https://accounts.google.com'||url.pathname!=='/o/oauth2/v2/auth')
+      throw Error('Indirizzo non valido.');
+    location.assign(url.href);
+  }catch{
+    if(stillCurrent())gmailSetPhase('error','Impossibile avviare il collegamento. Riprova.');
+  }finally{
+    if(stillCurrent()){gmailConnectBusy=false;renderGmail();}
+  }
+}
+function goBriefAgenda(){
+  selectedCalendarDate=todayISO();const d=dateFromISO(selectedCalendarDate);
+  calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);
+  showTab('agenda');
+}
+function briefMessageNode(m){
+  const box=document.createElement('div');box.className='briefing-message';
+  const hint=gmailActionHint(m);
+  gmailNode('strong','',m.subject,box);
+  if(m.received_at)gmailNode('p','muted','Ricevuta: '+gmailDate(m.received_at),box);
+  if(hint)gmailNode('span','pill high',hint,box);
+  if(m.snippet)gmailNode('p','',m.snippet.slice(0,200)+(m.snippet.length>200?'…':''),box);
+  return box;
+}
+let briefingRenderedDay='';
+function renderDailyBriefing(){
+  const day=todayISO();briefingRenderedDay=day;
+  $('dailyBriefDate').textContent=new Date().toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
+  const all=combinedCalendarEvents();
+  const todays=all.filter(e=>eventOccursOn(e,day)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const calendarNote=!currentUser?' · calendario locale':familywallBlocked||$('familywallStatus').className.includes('error')?' · FamilyWall da verificare':familywallPending.size?' · FamilyWall in aggiornamento':familywallSyncAt?'':' · FamilyWall in attesa';
+  $('dailyBriefAgenda').textContent=todays.length===1?'1 impegno oggi':todays.length+' impegni oggi';
+  const schedule=todays.slice(0,2).map(e=>(e.time?e.time+' · ':'')+e.title).join(' / ');
+  $('dailyBriefAgendaDetail').textContent=(schedule||'Nessun impegno caricato')+
+    (todays.length>2?' · Altri '+(todays.length-2):'')+calendarNote;
+  const open=tasks.filter(t=>!t.done);
+  const allowed=t=>!recoveryMode||t.priority==='urgent'||(t.date&&t.date<day);
+  const selected=open.filter(t=>t.focusDate===day&&allowed(t));
+  const due=open.filter(t=>t.date&&t.date<=day&&allowed(t));
+  const overdue=due.filter(t=>t.date<day).length;
+  $('dailyBriefTasks').textContent=selected.length+'/3 priorità · '+due.length+' in scadenza o arretrate';
+  $('dailyBriefTasksDetail').textContent=(selected.map(t=>t.title).join(' / ')||
+    (recoveryMode?'Nessuna priorità urgente selezionata':'Nessuna priorità selezionata'))+
+    (overdue?' · '+overdue+' arretrate':'');
+  const next=all.filter(e=>e.type==='Turno'&&e.date>=day)
+    .sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))[0];
+  $('dailyBriefShift').textContent=next?next.title+' · '+dateLabel(next.date)+(next.time?' · '+next.time:''):
+    'Nessun turno futuro caricato'+calendarNote;
+  const active=currentUser&&currentUser.id===gmailUser;
+  const rows=active?gmailRows:[];
+  const signals=rows.filter(m=>gmailActionHint(m));
+  const unread=rows.filter(m=>m.unread);
+  $('dailyBriefMailTitle').textContent=rows.length?
+    (gmailMore?'Ultime '+rows.length:rows.length+' email')+' · '+unread.length+' non lette':'Comunicazioni di lavoro';
+  const summary=signals.length?signals.length+' possibili azioni da verificare.':rows.length?'Nessuna richiesta riconosciuta dalle parole chiave.':'';
+  $('dailyBriefMailStatus').textContent=active?
+    (summary?summary+' ':'')+gmailStatusText:'Accedi per leggere Gmail.';
+  const suggestions=[...signals,...unread.filter(m=>!signals.includes(m))];
+  if(!recoveryMode&&suggestions.length<3)
+    suggestions.push(...rows.filter(m=>!suggestions.includes(m)));
+  const list=$('dailyBriefMailList');list.replaceChildren();
+  for(const m of suggestions.slice(0,recoveryMode?1:3))list.append(briefMessageNode(m));
+}
+for(const id of ['gmailRefresh','gmailSettingsRefresh'])$(id).addEventListener('click',()=>refreshGmail(true));
+for(const id of ['gmailConnect','gmailSettingsConnect'])$(id).addEventListener('click',connectGmail);
+$('gmailFilter').addEventListener('change',()=>{gmailFilter=$('gmailFilter').value;renderGmail()});
+$('dailyBriefAgendaButton').addEventListener('click',goBriefAgenda);
+$('mailForm').addEventListener('submit',()=>{gmailDraftPrefilled=false});
+setInterval(()=>{if(!document.hidden)refreshGmail()},gmailFreshness);
+setInterval(()=>{if(!document.hidden&&briefingRenderedDay!==todayISO())render()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshGmail()});
+window.addEventListener('pagehide',()=>{
+  gmailGeneration++;gmailController?.abort();gmailController=null;gmailPending=null;
+  gmailRows=[];gmailSyncAt=0;gmailMore=false;gmailConnectBusy=false;
+  if(gmailDraftPrefilled){$('mailTitle').value='';$('mailDue').value='';gmailDraftPrefilled=false;}
+  gmailPhase=gmailUser?'idle':'signed-out';
+  gmailStatusText=gmailUser?'In attesa di aggiornamento.':'Accedi per leggere Gmail.';
+  renderGmail();
+});
+window.addEventListener('pageshow',event=>{if(event.persisted)refreshGmail(true)});
+renderGmail();
+
 function applyLoginCooldown(until){clearInterval(loginCooldownTimer);const button=$('loginButton');const update=()=>{const left=Math.max(0,until-Date.now());if(left<=0){clearInterval(loginCooldownTimer);loginCooldownTimer=null;button.disabled=false;button.textContent='Invia link di accesso';localStorage.removeItem(LOGIN_COOLDOWN_KEY);return}button.disabled=true;const seconds=Math.ceil(left/1000);button.textContent='Riprova tra '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')};update();if(until>Date.now())loginCooldownTimer=setInterval(update,1000)}
 function startLoginCooldown(milliseconds){const until=Date.now()+milliseconds;localStorage.setItem(LOGIN_COOLDOWN_KEY,String(until));applyLoginCooldown(until)}
 const savedCooldown=Number(localStorage.getItem(LOGIN_COOLDOWN_KEY)||0);if(savedCooldown>Date.now())applyLoginCooldown(savedCooldown);else localStorage.removeItem(LOGIN_COOLDOWN_KEY);
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();if($('loginButton').disabled)return;const email=$('loginEmail').value.trim();$('loginButton').disabled=true;$('loginButton').textContent='Invio in corso…';try{const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;startLoginCooldown(60000);showMessage('Link richiesto. Controlla la posta e lo spam. Per evitare il blocco, non richiedere altri link: attendi almeno un minuto prima di un nuovo tentativo.','Email richiesta')}catch(err){const message=String(err.message||'errore');if(/rate.?limit|too many|429/i.test(message)){startLoginCooldown(60*60*1000);showMessage('Supabase ha temporaneamente limitato gli invii email. Non richiedere altri link: attendi circa un’ora prima di riprovare. Se hai già ricevuto un link ancora valido, usa quello.','Limite email raggiunto')}else{startLoginCooldown(60000);showMessage('Invio non riuscito: '+message+'. Attendi un minuto prima di riprovare.','Errore di accesso')}}});
-$('logoutButton').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error){showMessage('Uscita non riuscita. Riprova.','Da verificare');return}currentUser=null;resetFamilywall(null);$('logoutActions').hidden=true;$('loginForm').hidden=false;showMessage('Sei uscito. I dati locali restano su questo dispositivo.','Non collegato')});
-async function onSession(session){currentUser=session?.user||null;resetFamilywall(currentUser?.id||null);$('loginForm').hidden=!!currentUser;$('logoutActions').hidden=!currentUser;if(currentUser){$('loginEmail').value=currentUser.email||'';showMessage('Account: '+(currentUser.email||'autenticato')+'. Caricamento dati…','Connessione…');await loadCloud();refreshFamilywall()}else showMessage('Accedi con la tua email per sincronizzare attività e agenda tra i dispositivi.','Non collegato')}
+$('logoutButton').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error){showMessage('Uscita non riuscita. Riprova.','Da verificare');return}currentUser=null;resetGmail(null);resetFamilywall(null);$('logoutActions').hidden=true;$('loginForm').hidden=false;showMessage('Sei uscito. I dati locali restano su questo dispositivo.','Non collegato')});
+async function onSession(session){currentUser=session?.user||null;resetGmail(currentUser?.id||null);resetFamilywall(currentUser?.id||null);$('loginForm').hidden=!!currentUser;$('logoutActions').hidden=!currentUser;if(currentUser){$('loginEmail').value=currentUser.email||'';showMessage('Account: '+(currentUser.email||'autenticato')+'. Caricamento dati…','Connessione…');await loadCloud();refreshFamilywall();refreshGmail()}else showMessage('Accedi con la tua email per sincronizzare attività e agenda tra i dispositivi.','Non collegato')}
 sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>onSession(session),0)});
 (async()=>{const {data}=await sb.auth.getSession();await onSession(data.session)})();
 let h=new Date().getHours();$('greeting').textContent=h<12?'Buongiorno.':h<18?'Buon pomeriggio.':'Buonasera.';$('today').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});$('eventDate').value=todayISO();evaluateRecoveryState();render();
