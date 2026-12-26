@@ -96,6 +96,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
   </div>
   <div class="briefing-row"><i class="briefing-dot tasks" aria-hidden="true"></i><div class="body"><strong id="dailyBriefTasks">Priorità e scadenze</strong><p id="dailyBriefTasksDetail"></p></div><button type="button" class="secondary" onclick="showTab('tasks')">Attività</button></div>
   <div class="briefing-row"><i class="briefing-dot shift" aria-hidden="true"></i><div class="body"><strong>Prossimo turno</strong><p id="dailyBriefShift"></p></div></div>
+  <div class="briefing-row"><i class="briefing-dot" aria-hidden="true"></i><div class="body"><strong id="frizzBriefTitle">Briefing di Frizz</strong><p id="frizzBriefStatus" role="status" aria-live="polite">Caricamento…</p><div id="frizzBriefList" class="briefing-mail-preview"></div></div></div>
   <div class="briefing-row"><i class="briefing-dot mail" aria-hidden="true"></i><div class="body"><strong id="dailyBriefMailTitle">Comunicazioni di lavoro</strong><p id="dailyBriefMailStatus" role="status" aria-live="polite">Accedi per leggere Gmail.</p><div id="dailyBriefMailList" class="briefing-mail-preview"></div></div><button type="button" class="secondary" onclick="showTab('mail')">Email</button></div>
 </div>
 
@@ -598,5 +599,37 @@ async function onSession(session){currentUser=session?.user||null;resetGmail(cur
 sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>onSession(session),0)});
 (async()=>{const {data}=await sb.auth.getSession();await onSession(data.session)})();
 let h=new Date().getHours();$('greeting').textContent=h<12?'Buongiorno.':h<18?'Buon pomeriggio.':'Buonasera.';$('today').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});$('eventDate').value=todayISO();evaluateRecoveryState();render();
+</script>
+
+<script>
+(function(){
+  var statusEl=document.getElementById('frizzBriefStatus');
+  var listEl=document.getElementById('frizzBriefList');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function todayISO(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function load(){
+    if(typeof sb==='undefined'||typeof currentUser==='undefined'||!currentUser){
+      statusEl.textContent='Accedi per vedere il briefing di Frizz.';
+      return;
+    }
+    sb.from('briefings').select('*').eq('date',todayISO()).maybeSingle()
+      .then(function(res){
+        if(res.error)throw res.error;
+        var b=res.data;
+        if(!b){statusEl.textContent='Briefing di Frizz non ancora disponibile per oggi.';return;}
+        var parts=[];
+        if(b.day_type)parts.push(b.day_type);
+        if(b.note)parts.push(b.note);
+        statusEl.textContent=parts.join(' — ')||'Briefing aggiornato.';
+        var html='';
+        (b.priorities||[]).slice(0,3).forEach(function(p){html+='<div>★ '+esc(p)+'</div>';});
+        (b.deadlines||[]).forEach(function(d){html+='<div>⏰ '+esc(d)+'</div>';});
+        listEl.innerHTML=html;
+      })
+      .catch(function(){statusEl.textContent='Briefing di Frizz non disponibile.';});
+  }
+  load();
+  setInterval(load,60000);
+})();
 </script>
 </body></html>
