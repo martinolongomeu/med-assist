@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1769aa">
-<title>ADHDready 3.5</title>
+<title>ADHDready 3.6 — Accesso con codice</title>
 <style>
 :root{--bg:#f2f6fc;--panel:#fff;--ink:#17263d;--muted:#64748b;--line:#dce5f1;--accent:#1769aa;--soft:#e7f1ff;--warn:#fff0d6;--danger:#ffe5e7;--green:#def7eb;--blue:#1769aa;--orange:#ff9f1c;--teal:#00a878;--purple:#8b45c6;--red:#f04452;--yellow:#e5c542}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -71,6 +71,122 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 .gmail-status-pill.error{background:var(--danger);color:#a5362a}
 .gmail-actions button:disabled,.briefing-panel button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:760px){.briefing-panel{padding:14px}.briefing-row{gap:9px}.briefing-row .body p{font-size:13px}.gmail-panel .row.between{flex-wrap:wrap}.gmail-message-head{flex-wrap:wrap}.gmail-toolbar select{max-width:none}.gmail-actions button{flex:1}}
+/* 3.6: a dashboard built around calendar and briefing */
+:root{--bg:#edf2f8;--panel:#fff;--ink:#17263d;--line:#dce4ef;--accent:#1769aa}
+body{font-size:15px;line-height:1.45}
+header{padding:12px max(20px,calc((100vw - 1500px)/2));background:linear-gradient(115deg,#102946,#1e4c85 70%,#6940a0)}
+header .sub{display:none}
+.brand{font-size:25px}.analog-clock{width:60px;height:60px}.clock-digital{font-size:20px}
+main{max-width:1540px;grid-template-columns:208px minmax(0,1fr);gap:18px;margin:18px auto;padding:0 20px 36px}
+nav{border-radius:18px;padding:10px;background:#172f50}
+nav button{padding:12px 10px}
+.panel{padding:18px;border-radius:17px;box-shadow:0 3px 14px #203d5c09}
+.panel h2{font-size:18px;margin:0 0 12px}.panel h3{font-size:15px;margin:0}
+.dashboard-head{padding:17px 20px;margin-bottom:16px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 14px #203d5c09}
+.dashboard-head-main{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.dashboard-head h1{font-size:clamp(23px,3vw,30px);margin:0;letter-spacing:-.03em}
+.dashboard-head p{color:var(--muted);font-size:13px;margin:3px 0 0}.dashboard-head p:empty{display:none}
+.dashboard-head .recovery-button{background:#e8f4ec;color:#22563c;white-space:normal;text-align:center;max-width:320px}
+.dashboard-head .recovery-notice{margin:12px 0 0;background:#e8f4ec;color:#22563c}
+.dashboard-stats{margin-top:13px;gap:10px}
+.dashboard-stats .stat{padding:9px 13px;border-radius:11px;background:#f0f5fb;color:var(--ink);display:flex;align-items:center;gap:9px;min-width:0}
+.dashboard-stats .stat:nth-child(2){background:#fff1df}.dashboard-stats .stat:nth-child(3){background:#f1eafe}
+.dashboard-stats b{font-size:21px;line-height:1.1}.dashboard-stats span{font-size:12px;color:#52637b;font-weight:650;line-height:1.25}
+.primary-dashboard{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px;align-items:start}
+.primary-panel{margin-bottom:0;min-width:0;overflow-wrap:anywhere;scroll-margin-top:12px}
+.calendar-home{border-top:5px solid #1769aa}
+.frizz-panel{border-top:5px solid #8b45c6}
+.primary-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.primary-panel-heading h2{font-size:18px;margin:0}
+.primary-panel-heading>button{padding:8px 11px;font-size:13px;white-space:nowrap}
+.panel-heading-label{display:flex;align-items:center;gap:9px;min-width:0}
+.panel-heading-label h2{margin:0}
+.panel-icon{width:33px;height:33px;display:grid;place-items:center;flex:none;border-radius:10px;font-size:20px;font-weight:800}
+.calendar-icon{color:#1769aa;background:#e8f2ff}.frizz-icon{color:#7b37bd;background:#f1e6ff}.task-icon{color:#a5362a;background:#ffe8eb}.mail-icon{color:#966300;background:#fff2d6}
+.calendar-sync{padding:8px 10px;background:#f3f6fa;border-radius:9px;margin:0 0 13px;font-size:12px}
+.calendar-home .calendar-head{gap:6px;margin-bottom:11px}.calendar-home .calendar-head .row{gap:6px}
+.calendar-home .calendar-head button{padding:7px 10px;min-height:36px}
+.calendar-home .calendar-month{font-size:18px;white-space:normal}
+.calendar-home .calendar-grid{gap:5px}
+.calendar-home .calendar-day{min-height:55px;padding:6px 5px;font-size:14px}
+.calendar-home .calendar-day.today{outline-color:#ff9f1c}
+.calendar-home .calendar-weekday{font-size:11px;padding:5px 0}
+.calendar-home .calendar-legend{gap:9px;margin-top:12px}
+.calendar-day-detail{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}
+.calendar-day-detail .row.between{margin-bottom:10px}
+#homeDayHeading{text-transform:capitalize}
+.calendar-day-detail .full-width{width:100%;margin-top:10px;font-size:13px}
+.calendar-day-detail .item{padding:10px;flex-wrap:wrap}
+.calendar-day-detail .event-actions{margin-left:auto}
+.calendar-day-detail .family-event-source{font-size:10px;align-self:flex-start;max-width:100%;white-space:normal}
+.frizz-refresh{background:#f1e6ff!important;color:#7438a6!important}
+.frizz-status{font-size:13px;color:var(--muted);margin:0 0 10px;overflow-wrap:anywhere}
+.frizz-status.error{color:#a5362a}
+.frizz-day-type{background:#f1e6ff;color:#7438a6;font-weight:750;font-size:12px;display:inline-block;margin-bottom:9px;white-space:normal}
+.frizz-note{margin:0 0 12px;background:#f8f3ff;border-radius:12px;padding:12px;color:#3b2550;white-space:pre-wrap;overflow-wrap:anywhere}
+.frizz-content{display:grid;gap:12px}
+.frizz-content h3{font-size:14px;color:#293d56;margin-bottom:6px}
+.frizz-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.frizz-list li{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid #e8dff2;border-radius:10px;background:#fcfaff;overflow-wrap:anywhere}
+.frizz-list li .frizz-number{width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:8px;background:#8b45c6;color:#fff;font-size:12px;font-weight:750}
+.frizz-list li .frizz-text{min-width:0;flex:1}
+.frizz-list.deadlines li{border-color:#f5e1b5;background:#fff9ed}
+.frizz-list.deadlines .frizz-number{color:#865400;background:#ffe3a8}
+.frizz-list.deadlines{max-height:300px;overflow:auto;scrollbar-width:thin}
+#frizzRecoveryNotice{margin:8px 0}
+#frizzRecoveryNotice button{margin-top:9px;font-size:12px}
+.verified-day{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}
+.verified-day h3{color:#263b57;margin-bottom:5px}
+.verified-line{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eef2f6}
+.verified-line:last-child{border-bottom:0}
+.verified-line>div{flex:1;min-width:0}
+.verified-line strong{font-size:13px}
+.verified-line p{font-size:12px;margin:2px 0 0}
+.secondary-dashboard{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px;margin-top:16px;align-items:start}
+.secondary-dashboard .panel{min-width:0;margin-bottom:0}
+.secondary-dashboard .mail-overview{border-top:4px solid #e5c542}
+.secondary-dashboard .quick-capture{border-top:4px solid #f04452}
+.quick-capture form{margin-top:13px;display:flex;gap:8px}
+.quick-capture form input{min-width:0;flex:1}.quick-capture form button{white-space:nowrap}
+.secondary-panel-divider{height:1px;background:var(--line);margin:15px 0}
+.mail-overview>p{margin:6px 0 11px}.mail-overview>strong{font-size:14px}
+.mobile-home-jumps{display:none}
+button:focus-visible,a:focus-visible{outline:3px solid #e5a528;outline-offset:3px}
+@media(min-width:761px) and (max-width:999px){
+  main{grid-template-columns:174px minmax(0,1fr);gap:12px;padding:0 12px 30px}
+  .primary-dashboard,.secondary-dashboard{grid-template-columns:minmax(0,1fr)}
+  .calendar-home .calendar-day{min-height:52px}
+}
+@media(max-width:760px){
+  header{padding:12px 13px;gap:8px}.brand{font-size:23px}.clock-wrap{gap:7px}.analog-clock{width:48px;height:48px}.clock-digital{font-size:17px}
+  main{grid-template-columns:minmax(0,1fr);gap:11px;margin:10px auto;padding:0 11px 26px}
+  nav{position:sticky;top:0;z-index:10;display:flex;overflow-x:auto;gap:4px;padding:7px;box-shadow:0 5px 15px #172f501a;border-radius:12px}
+  nav button{width:auto;flex:none;white-space:nowrap;padding:9px 10px}
+  .dashboard-head{padding:13px;margin-bottom:10px}
+  .dashboard-head-main{gap:8px}.dashboard-head h1{font-size:23px}.dashboard-head .recovery-button{font-size:12px;padding:8px 10px;max-width:55%}
+  .dashboard-stats{gap:6px;margin-top:11px}.dashboard-stats .stat{display:block;padding:8px 8px;min-width:0}.dashboard-stats b{font-size:20px}.dashboard-stats span{display:block;font-size:11px;margin-top:2px}
+  .mobile-home-jumps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .mobile-home-jumps button{padding:9px;background:#e4edfc;color:#195c99;font-size:13px}.mobile-home-jumps button:last-child{background:#eee3fc;color:#7438a6}
+  .primary-dashboard,.secondary-dashboard{grid-template-columns:minmax(0,1fr);gap:12px}
+  .panel,.primary-panel{padding:13px;border-radius:15px;scroll-margin-top:65px}
+  .primary-panel-heading{gap:7px;margin-bottom:10px}.panel-heading-label{gap:7px}.panel-heading-label h2{font-size:17px}.primary-panel-heading>button{font-size:12px;padding:8px 9px}
+  .calendar-home .calendar-day{min-height:44px;padding:4px;font-size:13px}.calendar-home .calendar-grid{gap:3px}.calendar-home .calendar-month{font-size:16px}.calendar-home .calendar-dot{width:6px;height:6px}.calendar-home .calendar-dots{gap:2px}
+  .calendar-home .calendar-legend{gap:7px}.calendar-home .legend-item{font-size:10px}
+  .calendar-day-detail .family-event-source{white-space:normal}
+  .frizz-note{padding:10px}.frizz-list li{padding:8px 9px}
+  .secondary-dashboard{margin-top:12px}
+}
+@media(max-width:355px){.brand{font-size:20px}.clock-date{font-size:10px}.analog-clock{width:41px;height:41px}.dashboard-head h1{font-size:20px}.calendar-home .calendar-day{min-height:40px}}
+.frizz-note{max-height:240px;overflow:auto;scrollbar-width:thin}
+
+/* Passwordless cross-device email code */
+.login-code-form,.login-otp-form{max-width:480px}
+.login-otp-form{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.login-otp-form p{margin:0 0 4px}
+.login-otp-form #loginOtpCode{font-size:23px;font-weight:650;letter-spacing:.25em;text-align:center;padding:11px 9px;font-variant-numeric:tabular-nums}
+.login-otp-form #loginOtpCode::placeholder{font-size:16px;font-weight:400;letter-spacing:normal;color:var(--muted)}
+.login-otp-form button{background:#1769aa}
+.login-code-form button:disabled,.login-otp-form button:disabled{opacity:.6;cursor:not-allowed}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -86,29 +202,77 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 <button data-tab="settings">⚙ Impostazioni</button>
 </nav>
 <div class="content">
-<section id="home" class="section active">
-<div class="hero"><div class="sub">IL TUO BRIEFING</div><h1 id="greeting">Buongiorno.</h1><p id="briefingSubtitle">Un posto solo per capire cosa conta oggi.</p><div class="actions" style="margin-top:14px"><button type="button" id="recoveryToggle" class="secondary" style="background:#ffffff;color:#172c3a">☾ Oggi recupero</button></div><div id="recoveryBanner" class="notice" style="display:none;margin-top:12px;background:#e8f5ee;color:#24563c">Modalità recupero attiva: in evidenza solo urgenze, scadenze arretrate e impegni. Le attività non urgenti possono aspettare.</div><div class="stats"><div class="stat"><b id="openCount">0</b><span class="sub">Attività aperte</span></div><div class="stat"><b id="priorityCount">0</b><span class="sub">Priorità alte</span></div><div class="stat"><b id="shiftCount">0</b><span class="sub">Prossimi turni</span></div></div></div>
-<div class="home-layout"><div class="home-main">
-<div class="panel briefing-panel">
-  <div class="row between"><h2>Oggi in breve</h2><span class="muted" id="dailyBriefDate"></span></div>
-  <div class="briefing-row">
-    <i class="briefing-dot" aria-hidden="true"></i><div class="body"><strong id="dailyBriefAgenda">Impegni di oggi</strong><p id="dailyBriefAgendaDetail"></p></div><button type="button" class="secondary" id="dailyBriefAgendaButton">Agenda</button>
-  </div>
-  <div class="briefing-row"><i class="briefing-dot tasks" aria-hidden="true"></i><div class="body"><strong id="dailyBriefTasks">Priorità e scadenze</strong><p id="dailyBriefTasksDetail"></p></div><button type="button" class="secondary" onclick="showTab('tasks')">Attività</button></div>
-  <div class="briefing-row"><i class="briefing-dot shift" aria-hidden="true"></i><div class="body"><strong>Prossimo turno</strong><p id="dailyBriefShift"></p></div></div>
-  <div class="briefing-row"><i class="briefing-dot" aria-hidden="true"></i><div class="body"><strong id="frizzBriefTitle">Briefing di Frizz</strong><p id="frizzBriefStatus" role="status" aria-live="polite">Caricamento…</p><div id="frizzBriefList" class="briefing-mail-preview"></div></div></div>
-  <div class="briefing-row"><i class="briefing-dot mail" aria-hidden="true"></i><div class="body"><strong id="dailyBriefMailTitle">Comunicazioni di lavoro</strong><p id="dailyBriefMailStatus" role="status" aria-live="polite">Accedi per leggere Gmail.</p><div id="dailyBriefMailList" class="briefing-mail-preview"></div></div><button type="button" class="secondary" onclick="showTab('mail')">Email</button></div>
-</div>
 
-<div class="panel calendar-home"><div class="row between"><h2>Calendario</h2><button class="secondary" type="button" onclick="showTab('agenda')">Apri agenda</button></div><div id="homeCalendar"></div></div>
-<div class="panel"><h2>Cattura rapida</h2><form id="quickTaskForm"><input id="quickTaskTitle" placeholder="Aggiungi al volo un’attività…" required maxlength="140"><button>Aggiungi</button></form></div>
-<div class="panel"><div class="row between"><h2>Le 3 priorità di oggi</h2><button class="secondary" onclick="showTab('tasks')">Gestisci</button></div><p class="muted">Scegli tu cosa merita spazio oggi: massimo tre attività.</p><div id="topTasks" class="stack"></div></div>
-<div class="panel"><div class="row between"><h2>Impegni di oggi</h2><button class="secondary" onclick="showTab('agenda')">Apri agenda</button></div><div id="todayEvents" class="stack"></div></div>
-</div><div class="home-side">
-<div class="panel"><h2>Prossimo turno</h2><div id="nextShift" class="stack"></div></div>
-<div class="panel"><h2>Da non dimenticare</h2><div id="dueTasks" class="stack"></div></div>
-<div class="panel"><h2>Accesso rapido</h2><div class="quick"><a href="https://dversari.github.io/Emergenze/" target="_blank" rel="noopener noreferrer">⚕ Emergenze<small>Strumenti emergenza-urgenza</small></a><a href="https://mediately.co/it" target="_blank" rel="noopener noreferrer">▣ Mediately<small>Farmaci e strumenti clinici</small></a><a href="https://www.msdmanuals.com/it/professionale/multimedia/clinical-calculator/velocit%C3%A0-di-infusione-per-la-correzione-delliponatriemia" target="_blank" rel="noopener noreferrer">∑ MSD<small>Calcolo infusione iponatriemia</small></a><a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">▦ Google Calendar<small>Apri il calendario</small></a></div></div>
-</div></div>
+<section id="home" class="section active">
+  <div class="hero dashboard-head">
+    <div class="dashboard-head-main">
+      <div><h1 id="greeting">Buongiorno.</h1><p id="briefingSubtitle"></p></div>
+      <button type="button" id="recoveryToggle" class="secondary recovery-button">☾ Oggi recupero</button>
+    </div>
+    <div id="recoveryBanner" class="notice recovery-notice" style="display:none">Modalità recupero attiva: in evidenza solo urgenze, scadenze arretrate e impegni.</div>
+    <div class="stats dashboard-stats">
+      <div class="stat"><b id="openCount">0</b><span>Attività aperte</span></div>
+      <div class="stat"><b id="priorityCount">0</b><span>Priorità alte</span></div>
+      <div class="stat"><b id="shiftCount">0</b><span>Prossimi turni</span></div>
+    </div>
+  </div>
+  <div class="mobile-home-jumps" aria-label="Vai a una sezione"><button type="button" id="jumpCalendar" class="secondary">▦ Calendario</button><button type="button" id="jumpBriefing" class="secondary">✦ Briefing</button></div>
+
+  <div class="primary-dashboard">
+    <section class="panel calendar-home primary-panel" id="homeCalendarPanel" aria-label="Calendario mensile">
+      <div class="primary-panel-heading">
+        <div class="panel-heading-label"><span class="panel-icon calendar-icon" aria-hidden="true">▦</span><h2>Calendario</h2></div>
+        <button class="secondary" type="button" onclick="showTab('agenda')">Apri agenda</button>
+      </div>
+      <div class="calendar-sync muted" id="homeFamilywallStatus" role="status">Accedi per sincronizzare FamilyWall.</div>
+      <div id="homeCalendar"></div>
+      <div class="calendar-day-detail">
+        <div class="row between"><h3 id="homeDayHeading">Impegni di oggi</h3><span class="pill" id="homeDayCount">0</span></div>
+        <div id="todayEvents" class="stack"></div>
+        <button class="secondary full-width" type="button" id="dailyBriefAgendaButton">Vai all'agenda di oggi</button>
+      </div>
+    </section>
+
+    <section class="panel frizz-panel primary-panel" id="homeBriefPanel" aria-label="Briefing giornaliero">
+      <div class="primary-panel-heading">
+        <div class="panel-heading-label"><span class="panel-icon frizz-icon" aria-hidden="true">✦</span><div><h2 id="frizzBriefTitle">Briefing di Frizz</h2><span class="muted" id="dailyBriefDate"></span></div></div>
+        <button type="button" class="secondary frizz-refresh" id="frizzRefresh">↻ Aggiorna</button>
+      </div>
+      <div class="frizz-status" id="frizzBriefStatus" role="status" aria-live="polite">Accedi per vedere il briefing.</div>
+      <div id="frizzSummary" hidden>
+        <span class="pill frizz-day-type" id="frizzDayType" hidden></span>
+        <p id="frizzNote" class="frizz-note" hidden></p>
+      </div>
+      <div id="frizzRecoveryNotice" class="notice" hidden><span>Le indicazioni di Frizz sono temporaneamente nascoste durante il recupero.</span><button type="button" class="secondary" id="frizzReveal">Mostra comunque</button></div>
+      <div id="frizzBriefList" class="frizz-content"></div>
+      <div class="verified-day">
+        <h3>Situazione in tempo reale</h3>
+        <div class="verified-line"><span class="briefing-dot"></span><div><strong id="dailyBriefAgenda">Impegni di oggi</strong><p id="dailyBriefAgendaDetail" class="muted"></p></div></div>
+        <div class="verified-line"><span class="briefing-dot tasks"></span><div><strong id="dailyBriefTasks">Priorità e scadenze</strong><p id="dailyBriefTasksDetail" class="muted"></p></div></div>
+        <div class="verified-line"><span class="briefing-dot shift"></span><div><strong>Prossimo turno</strong><p id="dailyBriefShift" class="muted"></p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="secondary-dashboard">
+    <div class="panel mail-overview">
+      <div class="primary-panel-heading"><div class="panel-heading-label"><span class="panel-icon mail-icon" aria-hidden="true">✉</span><h2>Comunicazioni di lavoro</h2></div><button type="button" class="secondary" onclick="showTab('mail')">Email</button></div>
+      <strong id="dailyBriefMailTitle"></strong><p class="muted" id="dailyBriefMailStatus" role="status" aria-live="polite">Accedi per leggere Gmail.</p>
+      <div id="dailyBriefMailList" class="briefing-mail-preview"></div>
+    </div>
+    <div class="panel quick-capture">
+      <div class="panel-heading-label"><span class="panel-icon task-icon" aria-hidden="true">＋</span><h2>Cattura rapida</h2></div>
+      <form id="quickTaskForm"><input id="quickTaskTitle" placeholder="Aggiungi al volo un’attività…" required maxlength="140"><button>Aggiungi</button></form>
+      <div class="secondary-panel-divider"></div>
+      <div class="row between"><h2>Le 3 priorità di oggi</h2><button class="secondary" onclick="showTab('tasks')">Gestisci</button></div>
+      <div id="topTasks" class="stack"></div>
+    </div>
+    <div class="panel">
+      <div class="row between"><h2>Da non dimenticare</h2><button class="secondary" onclick="showTab('tasks')">Attività</button></div>
+      <div id="dueTasks" class="stack"></div>
+    </div>
+    <div class="panel next-shift-panel"><h2>Prossimo turno</h2><div id="nextShift" class="stack"></div><div class="secondary-panel-divider"></div><h2>Accesso rapido</h2><div class="quick"><a href="https://dversari.github.io/Emergenze/" target="_blank" rel="noopener noreferrer">⚕ Emergenze<small>Strumenti emergenza-urgenza</small></a><a href="https://mediately.co/it" target="_blank" rel="noopener noreferrer">▣ Mediately<small>Farmaci e strumenti clinici</small></a><a href="https://www.msdmanuals.com/it/professionale/multimedia/clinical-calculator/velocit%C3%A0-di-infusione-per-la-correzione-delliponatriemia" target="_blank" rel="noopener noreferrer">∑ MSD<small>Calcolo infusione iponatriemia</small></a><a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">▦ Google Calendar<small>Apri il calendario</small></a></div></div>
+  </div>
 </section>
 <section id="tasks" class="section">
 <div class="panel"><h2>Nuova attività</h2><form id="taskForm"><input id="taskTitle" placeholder="Cosa devi fare?" required maxlength="140"><div class="formgrid"><div><label for="taskDate">Scadenza</label><input id="taskDate" type="date"></div><div><label for="taskPriority">Priorità</label><select id="taskPriority"><option value="normal">Normale</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></div></div><button>Aggiungi attività</button></form></div>
@@ -154,16 +318,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 <section id="settings" class="section">
 <div class="panel" id="authPanel">
   <div class="row between"><h2>Account e sincronizzazione</h2><span class="pill" id="cloudStatus">Non collegato</span></div>
-  <p class="muted" id="authMessage" aria-live="polite">Accedi con il tuo indirizzo email per sincronizzare attività e agenda tra i dispositivi.</p>
+  <p class="muted" id="authMessage" role="status" aria-live="polite">Accedi con un codice temporaneo ricevuto via email.</p>
   <div class="notice" style="margin-bottom:10px">Per mantenere l’accesso, usa Safari normale. La navigazione privata può cancellare la sessione quando chiudi tutte le schede private: è una protezione di Safari e non può essere disattivata da MED ASSIST.</div>
-  <form id="loginForm"><label for="loginEmail">La tua email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="nome@esempio.it" required><button id="loginButton">Invia link di accesso</button></form>
+  <form id="loginForm" class="login-code-form"><label for="loginEmail">La tua email ADHDready</label><input id="loginEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nome@esempio.it" required><button type="submit" id="loginButton">Invia codice</button></form>
+  <form id="loginOtpForm" class="login-otp-form" autocomplete="off">
+    <label for="loginOtpCode">Codice ricevuto</label>
+    <p class="muted">Puoi leggere il codice dall'email sul telefono e inserirlo qui. Non aprire il Magic Link se vuoi accedere da questo dispositivo.</p>
+    <input id="loginOtpCode" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code" placeholder="8 cifre" aria-label="Codice temporaneo a otto cifre" required>
+    <button type="submit" id="loginOtpButton">Accedi</button>
+  </form>
   <div class="actions" id="logoutActions" hidden><button type="button" class="secondary" id="logoutButton">Esci dall’account</button></div>
   <p class="muted">Il link di accesso è personale. Non inserire dati clinici o informazioni aziendali riservate. In assenza di connessione, i dati restano disponibili localmente.</p>
 </div>
 
 <div class="panel"><h2>Impostazioni e stato integrazioni</h2><div class="item"><div class="body"><strong>FamilyWall</strong><span class="muted">Sincronizzazione in sola lettura tramite Supabase e iCal.</span><div id="familywallSettingsStatus" class="familywall-status" role="status">In attesa del collegamento.</div><label for="nightEndSetting">Fine reale del turno «Notte» se registrato fino alle 23:59</label><input id="nightEndSetting" type="time" value="08:00"><span class="muted">Valido solo per «Notte» con fine alle 23:59. Non modifica FamilyWall. Impostazione di questo dispositivo.</span><div class="actions"><button type="button" class="secondary" id="familywallRefreshSettings">Aggiorna FamilyWall</button></div></div><span class="pill">Sola lettura</span></div><div class="item"><div class="body"><strong>Google Calendar</strong><span class="muted">Gestione manuale tramite importazione ed esportazione CSV</span></div><span class="pill">CSV attivo</span></div><div class="item"><div class="body"><strong>Gmail</strong><span class="muted">Lettura della sola etichetta ADHDready. La connessione è indipendente dal login ADHDready.</span><div id="gmailSettingsStatus" class="gmail-status" role="status" aria-live="polite">Accedi per leggere Gmail.</div><div class="actions"><button type="button" id="gmailSettingsConnect" class="secondary">Collega Gmail</button><button type="button" id="gmailSettingsRefresh" class="secondary">Aggiorna email</button></div><p class="muted">Se il progetto Google è ancora in modalità di test, può essere necessario ricollegare Gmail dopo 7 giorni.</p></div><span id="gmailSettingsBadge" class="pill gmail-status-pill">Accesso richiesto</span></div><div class="item"><div class="body"><strong>Zimbra aziendale</strong><span class="muted">Nessun accesso diretto. Solo flussi autorizzati.</span></div><span class="pill">Protetto</span></div><div class="item"><div class="body"><strong>Salvataggio e sincronizzazione</strong><span class="muted">Locale e cloud dopo accesso Supabase.</span></div><span class="pill">Configurabile</span></div><div class="notice" style="margin-top:12px">Non usare MED ASSIST per dati clinici o informazioni aziendali riservate. La sincronizzazione cloud richiede l’accesso personale; conserva anche un backup periodico.</div><div class="actions"><button class="secondary" onclick="exportData()">Esporta backup JSON</button><button class="secondary" onclick="importPicker.click()">Importa backup</button><input id="importPicker" type="file" accept="application/json" hidden></div></div>
 </section>
-<footer>ADHDready · v3.5 · Briefing · FamilyWall e Gmail in sola lettura · Non utilizzare per dati clinici o riservati</footer>
+<footer>ADHDready · v3.6 · Accesso con codice · Briefing di Frizz · FamilyWall e Gmail in sola lettura · Non utilizzare per dati clinici o riservati</footer>
 </div></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -171,11 +341,15 @@ const SUPABASE_URL='https://mgtcndqvatavewalnmea.supabase.co';
 const SUPABASE_KEY='sb_publishable_1chs-IP1VN2ElG3G2sWHOg_TJYGz72k';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
 const LOGIN_COOLDOWN_KEY='medassist_login_cooldown_until';
-let loginCooldownTimer=null;
+let loginCooldownTimer=null,otpCooldownTimer=null,loginCoolUntil=0,otpCoolUntil=0;
+let loginRequestBusy=false,loginVerifyBusy=false;
 const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 let tasks=JSON.parse(localStorage.getItem('medassist_tasks')||'[]');
 let events=JSON.parse(localStorage.getItem('medassist_events')||'[]');
 let currentUser=null, cloudBusy=false;
+let frizzUser=null,frizzGeneration=0,frizzPending=null,frizzController=null;
+let frizzRecord=null,frizzDay='',frizzStatus='Accedi per vedere il briefing.',frizzPhase='signed-out';
+let frizzRevealed=false,frizzLastFetch=0;
 // Gmail data is intentionally held only in this page's memory.
 const gmailFreshness=15*60*1000;
 let gmailUser=null,gmailGeneration=0,gmailRows=[],gmailSyncAt=0,gmailMore=false;
@@ -188,7 +362,7 @@ const familywallFreshness=15*60*1000;
 let nightEndPreference=localStorage.getItem('adhdready_night_end')??'08:00';
 $('nightEndSetting').value=nightEndPreference;
 $('nightEndSetting').addEventListener('change',()=>{nightEndPreference=$('nightEndSetting').value;localStorage.setItem('adhdready_night_end',nightEndPreference);render()});
-function familywallStatus(message,error=false){for(const id of ['familywallStatus','familywallSettingsStatus']){$(id).textContent=message;$(id).classList.toggle('error',error)}for(const id of ['familywallRefresh','familywallRefreshSettings'])$(id).disabled=familywallPending.size>0;}
+function familywallStatus(message,error=false){for(const id of ['familywallStatus','familywallSettingsStatus','homeFamilywallStatus']){$(id).textContent=message;$(id).classList.toggle('error',error)}for(const id of ['familywallRefresh','familywallRefreshSettings'])$(id).disabled=familywallPending.size>0;}
 function resetFamilywall(userId){if(familywallSessionUser===userId)return;familywallSessionUser=userId;familywallGeneration++;familywallBatches.clear();familywallPending.clear();familywallSyncAt=0;familywallBlocked=false;familywallStatus(userId?'In attesa di sincronizzazione.':'Accedi per collegare il calendario.');render()}
 function monthKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function familywallWindow(d){const y=d.getFullYear(),m=d.getMonth();return {start:isoFromDate(new Date(y,m,1-7)),end:isoFromDate(new Date(y,m+1,7))}}
@@ -226,7 +400,7 @@ function localSave(){localStorage.setItem('medassist_tasks',JSON.stringify(tasks
 function showMessage(msg,status){$('authMessage').textContent=msg;if(status)$('cloudStatus').textContent=status;updateAccountIndicator(status)}
 function updateAccountIndicator(status){const dot=$('accountDot'),label=$('accountIndicatorText');const good=currentUser&&status==='Cloud attivo';dot.className='account-dot'+(good?' ok':currentUser?' warn':'');label.textContent=!currentUser?'Accedi':good?'Cloud attivo':status==='Connessione…'?'Connessione…':'Account';$('accountIndicator').title=currentUser?(status||'Account e sincronizzazione'):'Accedi per sincronizzare';}
 $('accountIndicator').addEventListener('click',()=>{showTab('settings');window.scrollTo({top:0,behavior:'smooth'})});
-function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='agenda'){renderCalendars();refreshFamilywall()}if(id==='mail'||id==='settings'||id==='home')refreshGmail()}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='agenda'){renderCalendars();refreshFamilywall()}if(id==='mail'||id==='settings'||id==='home')refreshGmail();if(id==='home')refreshFrizz()}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 $('recoveryToggle').addEventListener('click',()=>{evaluateRecoveryState();if(recoveryMode){recoveryState.manualUntil=0;if(recoveryState.autoEventId)recoveryState.dismissedAutoEventId=recoveryState.autoEventId;recoveryState.autoUntil=0;recoveryState.autoEventId=null}else{recoveryState.manualUntil=Date.now()+24*60*60*1000;recoveryState.dismissedAutoEventId=null}saveRecoveryState();evaluateRecoveryState();render()});
 function dateLabel(d){if(!d)return 'Senza scadenza';return new Date(d+'T12:00:00').toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})}
@@ -237,14 +411,17 @@ function dateFromISO(s){const [y,m,d]=s.split('-').map(Number);return new Date(y
 function isoFromDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function renderCalendarWidget(targetId,compact=false){const host=$(targetId);if(!host)return;const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();const monthName=calendarMonth.toLocaleDateString('it-IT',{month:'long',year:'numeric'});const first=new Date(y,m,1);const offset=(first.getDay()+6)%7;const daysInMonth=new Date(y,m+1,0).getDate();const total=Math.ceil((offset+daysInMonth)/7)*7;const week=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];let html=`<div class="calendar-head"><div class="row"><button type="button" class="secondary" data-month-delta="-1" aria-label="Mese precedente">‹</button><div class="calendar-month">${monthName}</div><button type="button" class="secondary" data-month-delta="1" aria-label="Mese successivo">›</button></div><button type="button" class="secondary" data-calendar-today>Oggi</button></div><div class="calendar-grid">`;html+=week.map(w=>`<div class="calendar-weekday">${w}</div>`).join('');for(let i=0;i<total;i++){const dayNum=i-offset+1;const d=new Date(y,m,dayNum);const iso=isoFromDate(d);const inMonth=d.getMonth()===m;const dayEvents=combinedCalendarEvents().filter(e=>eventOccursOn(e,iso));const dots=[...new Set(dayEvents.map(e=>e.type||'Personale'))].slice(0,4).map(t=>`<i class="calendar-dot" style="background:${eventColor(t)}"></i>`).join('');let cls='calendar-day'+(!inMonth?' outside':'')+(iso===todayISO()?' today':'')+(iso===selectedCalendarDate?' selected':'');html+=`<button type="button" class="${cls}" data-calendar-date="${iso}" aria-label="${d.toLocaleDateString('it-IT')}, ${dayEvents.length} impegni"><span>${d.getDate()}</span><span class="calendar-dots">${dots}</span></button>`}html+='</div>';if(!compact)html+='<div class="calendar-legend"><span class="legend-item"><i class="calendar-dot" style="background:#8b45c6"></i>Turno</span><span class="legend-item"><i class="calendar-dot" style="background:#ff9f1c"></i>Lavoro</span><span class="legend-item"><i class="calendar-dot" style="background:#00a878"></i>Personale</span><span class="legend-item"><i class="calendar-dot" style="background:#f04452"></i>Scadenza</span></div>';host.innerHTML=html}
 function eventColor(type){return ({Turno:'#8b45c6',Lavoro:'#ff9f1c',Personale:'#00a878',Scadenza:'#f04452'})[type]||'#1769aa'}
-function renderCalendars(){renderCalendarWidget('homeCalendar',true);renderCalendarWidget('agendaCalendar',false);const dayEvents=combinedCalendarEvents().filter(e=>eventOccursOn(e,selectedCalendarDate)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));const heading=$('selectedDayHeading');if(heading)heading.textContent='Impegni del '+dateFromISO(selectedCalendarDate).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const count=$('selectedDayCount');if(count)count.textContent=dayEvents.length+' impegni';fill('selectedDayEvents',dayEvents,eventNode,'Nessun impegno per questo giorno.');}
-document.addEventListener('click',e=>{const day=e.target.closest('[data-calendar-date]');if(day){selectedCalendarDate=day.dataset.calendarDate;const d=dateFromISO(selectedCalendarDate);calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);renderCalendars();refreshFamilywall();if(day.closest('#homeCalendar'))showTab('agenda');return}const delta=e.target.closest('[data-month-delta]');if(delta){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+Number(delta.dataset.monthDelta),1);renderCalendars();refreshFamilywall();return}if(e.target.closest('[data-calendar-today]')){selectedCalendarDate=todayISO();const d=new Date();calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);renderCalendars();refreshFamilywall()}});
+function renderCalendars(){renderCalendarWidget('homeCalendar',false);renderCalendarWidget('agendaCalendar',false);const dayEvents=combinedCalendarEvents().filter(e=>eventOccursOn(e,selectedCalendarDate)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));const heading=$('selectedDayHeading');if(heading)heading.textContent='Impegni del '+dateFromISO(selectedCalendarDate).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const count=$('selectedDayCount');if(count)count.textContent=dayEvents.length+' impegni';fill('selectedDayEvents',dayEvents,eventNode,'Nessun impegno per questo giorno.');
+  $('homeDayHeading').textContent=selectedCalendarDate===todayISO()?'Impegni di oggi':dateFromISO(selectedCalendarDate).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  $('homeDayCount').textContent=dayEvents.length+' '+(dayEvents.length===1?'impegno':'impegni');
+  fill('todayEvents',dayEvents,eventNode,'Nessun impegno per questo giorno.');}
+document.addEventListener('click',e=>{const day=e.target.closest('[data-calendar-date]');if(day){selectedCalendarDate=day.dataset.calendarDate;const d=dateFromISO(selectedCalendarDate);calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);renderCalendars();refreshFamilywall();return}const delta=e.target.closest('[data-month-delta]');if(delta){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+Number(delta.dataset.monthDelta),1);renderCalendars();refreshFamilywall();return}if(e.target.closest('[data-calendar-today]')){selectedCalendarDate=todayISO();const d=new Date();calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);renderCalendars();refreshFamilywall()}});
 function editEvent(ev){editingEventId=ev.id;$('eventTitle').value=ev.title;$('eventDate').value=ev.date;$('eventTime').value=ev.time||'';$('eventEndTime').value=ev.endTime||'';$('eventType').value=ev.type||'Personale';$('eventNote').value=ev.note||'';$('eventFormHeading').textContent='Modifica impegno';$('eventSubmitButton').textContent='Salva modifiche';$('cancelEventEdit').hidden=false;showTab('agenda');$('eventTitle').focus();window.scrollTo({top:0,behavior:'smooth'})}
 function resetEventForm(){editingEventId=null;$('eventForm').reset();$('eventFormHeading').textContent='Aggiungi impegno o turno';$('eventSubmitButton').textContent='Aggiungi in agenda';$('cancelEventEdit').hidden=true}
 $('cancelEventEdit').addEventListener('click',resetEventForm);
 function tickClock(){const d=new Date(),h=d.getHours(),m=d.getMinutes(),sec=d.getSeconds();$('clockDigital').textContent=[h,m,sec].map(v=>String(v).padStart(2,'0')).join(':');$('today').textContent=d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});const hand=(id,degrees,length)=>{const a=degrees*Math.PI/180,el=$(id);el.setAttribute('x1','50');el.setAttribute('y1','50');el.setAttribute('x2',String(50+Math.sin(a)*length));el.setAttribute('y2',String(50-Math.cos(a)*length))};hand('hourHand',(h%12)*30+m*.5+sec/120,23);hand('minuteHand',m*6+sec*.1,33);hand('secondHand',sec*6,38)}
 const tickGroup=$('clockTicks');for(let i=0;i<12;i++){const a=i*Math.PI/6;const x1=50+Math.sin(a)*37,y1=50-Math.cos(a)*37,x2=50+Math.sin(a)*41,y2=50-Math.cos(a)*41;tickGroup.insertAdjacentHTML('beforeend',`<line class="clock-tick" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`)}tickClock();setInterval(()=>{tickClock();const was=recoveryMode;evaluateRecoveryState();if(was!==recoveryMode)render();if(recoveryMode){$('recoveryToggle').textContent='✓ Recupero attivo · '+formatRemaining(recoveryRemaining())+' · Disattiva';$('recoveryBanner').textContent='Modalità recupero attiva · '+formatRemaining(recoveryRemaining())+' rimanenti. In evidenza solo urgenze, scadenze arretrate e impegni fissi. Le altre attività sono temporaneamente nascoste.'}},1000);
-function render(){evaluateRecoveryState();let open=tasks.filter(t=>!t.done),priority=open.filter(t=>t.priority!=='normal');$('openCount').textContent=open.length;$('priorityCount').textContent=priority.length;let upcoming=combinedCalendarEvents().filter(e=>e.type==='Turno'&&e.date>=todayISO()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));$('shiftCount').textContent=upcoming.length;fill('nextShift',upcoming.slice(0,1),eventNode,'Nessun turno futuro inserito.');let sorted=[...open].sort((a,b)=>({urgent:0,high:1,normal:2}[a.priority]-{urgent:0,high:1,normal:2}[b.priority])||(a.date||'9999').localeCompare(b.date||'9999'));let selected=sorted.filter(t=>t.focusDate===todayISO());const visibleSelected=recoveryMode?selected.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):selected;fill('topTasks',visibleSelected,taskNode,recoveryMode?'Nessuna priorità urgente: puoi recuperare.':'Non hai ancora scelto le tue tre priorità. Vai in Attività e seleziona fino a tre.');let due=sorted.filter(t=>t.date&&t.date<=todayISO()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));let visibleDue=recoveryMode?due.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):due;fill('dueTasks',visibleDue.slice(0,7),taskNode,recoveryMode?'Nessuna urgenza o scadenza arretrata: puoi concentrarti sul recupero.':'Nessuna attività scaduta o in scadenza oggi.');let todays=combinedCalendarEvents().filter(e=>eventOccursOn(e,todayISO())).sort((a,b)=>(a.time||'').localeCompare(b.time||''));fill('todayEvents',todays,eventNode,'Nessun impegno inserito per oggi.');const recoveryTasks=recoveryMode?sorted.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):sorted.concat(tasks.filter(t=>t.done));fill('allTasks',recoveryTasks,taskNode,recoveryMode?'Nessuna urgenza o attività arretrata: le altre attività sono temporaneamente nascoste.':'Nessuna attività.');$('taskTotal').textContent=tasks.length+' totali · '+selected.length+'/3 priorità oggi';renderCalendars();$('recoveryToggle').textContent=recoveryMode?'✓ Recupero attivo · '+formatRemaining(recoveryRemaining())+' · Disattiva':'☾ Oggi recupero';$('recoveryBanner').style.display=recoveryMode?'block':'none';$('briefingSubtitle').textContent=recoveryMode?'Giornata alleggerita: prima le urgenze, il resto può aspettare.':'Un posto solo per capire cosa conta oggi.';$('greeting').textContent=recoveryMode?'Oggi si recupera.':'Buongiorno.';renderDailyBriefing()}
+function render(){evaluateRecoveryState();let open=tasks.filter(t=>!t.done),priority=open.filter(t=>t.priority!=='normal');$('openCount').textContent=open.length;$('priorityCount').textContent=priority.length;let upcoming=combinedCalendarEvents().filter(e=>e.type==='Turno'&&e.date>=todayISO()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));$('shiftCount').textContent=upcoming.length;fill('nextShift',upcoming.slice(0,1),eventNode,'Nessun turno futuro inserito.');let sorted=[...open].sort((a,b)=>({urgent:0,high:1,normal:2}[a.priority]-{urgent:0,high:1,normal:2}[b.priority])||(a.date||'9999').localeCompare(b.date||'9999'));let selected=sorted.filter(t=>t.focusDate===todayISO());const visibleSelected=recoveryMode?selected.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):selected;fill('topTasks',visibleSelected,taskNode,recoveryMode?'Nessuna priorità urgente: puoi recuperare.':'Non hai ancora scelto le tue tre priorità. Vai in Attività e seleziona fino a tre.');let due=sorted.filter(t=>t.date&&t.date<=todayISO()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));let visibleDue=recoveryMode?due.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):due;fill('dueTasks',visibleDue.slice(0,7),taskNode,recoveryMode?'Nessuna urgenza o scadenza arretrata: puoi concentrarti sul recupero.':'Nessuna attività scaduta o in scadenza oggi.');let todays=combinedCalendarEvents().filter(e=>eventOccursOn(e,todayISO())).sort((a,b)=>(a.time||'').localeCompare(b.time||''));const recoveryTasks=recoveryMode?sorted.filter(t=>t.priority==='urgent'||(t.date&&t.date<todayISO())):sorted.concat(tasks.filter(t=>t.done));fill('allTasks',recoveryTasks,taskNode,recoveryMode?'Nessuna urgenza o attività arretrata: le altre attività sono temporaneamente nascoste.':'Nessuna attività.');$('taskTotal').textContent=tasks.length+' totali · '+selected.length+'/3 priorità oggi';renderCalendars();$('recoveryToggle').textContent=recoveryMode?'✓ Recupero attivo · '+formatRemaining(recoveryRemaining())+' · Disattiva':'☾ Oggi recupero';$('recoveryBanner').style.display=recoveryMode?'block':'none';$('briefingSubtitle').textContent=recoveryMode?'Giornata alleggerita: prima le urgenze, il resto può aspettare.':'';$('greeting').textContent=recoveryMode?'Oggi si recupera.' :greetingForTime();renderDailyBriefing();renderFrizz()}
 function normalizeTask(t){return {id:t.id||crypto.randomUUID(),title:t.title,date:t.date||t.due_date||'',priority:['normal','high','urgent'].includes(t.priority)?t.priority:'normal',done:!!(t.done??t.completed),focusDate:t.focusDate||t.focus_date||''}}
 function normalizeEvent(e){let note=String(e.note||'');let endTime=e.endTime||'';const marker=note.match(/(?:^|\n)\[\[ADHDREADY_END:(\d{2}:\d{2})\]\]/);if(!endTime&&marker)endTime=marker[1];if(marker)note=note.replace(marker[0],'').trim();return {id:e.id||crypto.randomUUID(),title:e.title,date:e.date||'',time:e.time||'',endTime,type:e.type||'Personale',note}}
 function storedEventNote(e){const n=String(e.note||'').trim();return (e.endTime?'[[ADHDREADY_END:'+e.endTime+']]'+(n?'\n':''):'')+n}
@@ -590,46 +767,250 @@ window.addEventListener('pagehide',()=>{
 window.addEventListener('pageshow',event=>{if(event.persisted)refreshGmail(true)});
 renderGmail();
 
-function applyLoginCooldown(until){clearInterval(loginCooldownTimer);const button=$('loginButton');const update=()=>{const left=Math.max(0,until-Date.now());if(left<=0){clearInterval(loginCooldownTimer);loginCooldownTimer=null;button.disabled=false;button.textContent='Invia link di accesso';localStorage.removeItem(LOGIN_COOLDOWN_KEY);return}button.disabled=true;const seconds=Math.ceil(left/1000);button.textContent='Riprova tra '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')};update();if(until>Date.now())loginCooldownTimer=setInterval(update,1000)}
-function startLoginCooldown(milliseconds){const until=Date.now()+milliseconds;localStorage.setItem(LOGIN_COOLDOWN_KEY,String(until));applyLoginCooldown(until)}
-const savedCooldown=Number(localStorage.getItem(LOGIN_COOLDOWN_KEY)||0);if(savedCooldown>Date.now())applyLoginCooldown(savedCooldown);else localStorage.removeItem(LOGIN_COOLDOWN_KEY);
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if($('loginButton').disabled)return;const email=$('loginEmail').value.trim();$('loginButton').disabled=true;$('loginButton').textContent='Invio in corso…';try{const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;startLoginCooldown(60000);showMessage('Link richiesto. Controlla la posta e lo spam. Per evitare il blocco, non richiedere altri link: attendi almeno un minuto prima di un nuovo tentativo.','Email richiesta')}catch(err){const message=String(err.message||'errore');if(/rate.?limit|too many|429/i.test(message)){startLoginCooldown(60*60*1000);showMessage('Supabase ha temporaneamente limitato gli invii email. Non richiedere altri link: attendi circa un’ora prima di riprovare. Se hai già ricevuto un link ancora valido, usa quello.','Limite email raggiunto')}else{startLoginCooldown(60000);showMessage('Invio non riuscito: '+message+'. Attendi un minuto prima di riprovare.','Errore di accesso')}}});
-$('logoutButton').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error){showMessage('Uscita non riuscita. Riprova.','Da verificare');return}currentUser=null;resetGmail(null);resetFamilywall(null);$('logoutActions').hidden=true;$('loginForm').hidden=false;showMessage('Sei uscito. I dati locali restano su questo dispositivo.','Non collegato')});
-async function onSession(session){currentUser=session?.user||null;resetGmail(currentUser?.id||null);resetFamilywall(currentUser?.id||null);$('loginForm').hidden=!!currentUser;$('logoutActions').hidden=!currentUser;if(currentUser){$('loginEmail').value=currentUser.email||'';showMessage('Account: '+(currentUser.email||'autenticato')+'. Caricamento dati…','Connessione…');await loadCloud();refreshFamilywall();refreshGmail()}else showMessage('Accedi con la tua email per sincronizzare attività e agenda tra i dispositivi.','Non collegato')}
+function greetingForTime(){const h=new Date().getHours();return h<12?'Buongiorno.':h<18?'Buon pomeriggio.':'Buonasera.'}
+function frizzText(v,max){
+  if(typeof v!=='string')return '';
+  const t=v.trim();
+  return t.length>max?t.slice(0,max-1)+'…':t;
+}
+function frizzItems(value,limit){
+  if(!Array.isArray(value))return [];
+  return value.map(v=>frizzText(v,500)).filter(Boolean).slice(0,limit);
+}
+function frizzNode(tag,cls,text,parent){
+  const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;
+  if(parent)parent.append(n);return n;
+}
+function frizzGroup(title,items,kind,container){
+  if(!items.length)return;
+  const section=document.createElement('div');
+  frizzNode('h3','',title,section);
+  const list=document.createElement('ol');list.className='frizz-list '+kind;
+  items.forEach((text,i)=>{
+    const row=document.createElement('li');
+    frizzNode('span','frizz-number',kind==='deadlines'?'!':String(i+1),row);
+    frizzNode('span','frizz-text',text,row);list.append(row);
+  });
+  section.append(list);container.append(section);
+}
+function renderFrizz(){
+  const active=!!currentUser&&currentUser.id===frizzUser;
+  const record=active&&frizzDay===todayISO()?frizzRecord:null;
+  if(!recoveryMode)frizzRevealed=false;
+  $('frizzRefresh').disabled=!active||!!frizzPending;
+  $('frizzRefresh').textContent=frizzPending?'Aggiornamento…':'↻ Aggiorna';
+  $('frizzBriefStatus').textContent=active?frizzStatus:'Accedi per vedere il briefing.';
+  $('frizzBriefStatus').classList.toggle('error',active&&frizzPhase==='error');
+  const hide=!!record&&recoveryMode&&!frizzRevealed;
+  $('frizzRecoveryNotice').hidden=!record||!recoveryMode;
+  $('frizzReveal').textContent=frizzRevealed?'Nascondi suggerimenti':'Mostra comunque';
+  $('frizzReveal').setAttribute('aria-expanded',String(!!record&&!hide&&recoveryMode));
+  const content=$('frizzBriefList');content.replaceChildren();
+  $('frizzSummary').hidden=!record||hide;
+  $('frizzDayType').textContent=record&&!hide?record.day_type:'';
+  $('frizzDayType').hidden=!record||hide||!record.day_type;
+  $('frizzNote').textContent=record&&!hide?record.note:'';
+  $('frizzNote').hidden=!record||hide||!record.note;
+  if(!record||hide)return;
+  frizzGroup('3 priorità suggerite',record.priorities,'priorities',content);
+  frizzGroup('Scadenze da verificare',record.deadlines,'deadlines',content);
+  if(record.deadlineCount>record.deadlines.length)
+    frizzNode('p','muted','Altre '+(record.deadlineCount-record.deadlines.length)+' scadenze non visualizzate nel briefing.',content);
+}
+function resetFrizz(userId){
+  if(frizzUser===userId)return;
+  frizzGeneration++;frizzController?.abort();frizzController=null;frizzPending=null;
+  frizzUser=userId;frizzRecord=null;frizzDay='';frizzLastFetch=0;frizzRevealed=false;
+  frizzPhase=userId?'idle':'signed-out';
+  frizzStatus=userId?'In attesa del briefing di oggi.':'Accedi per vedere il briefing.';
+  renderFrizz();
+}
+async function refreshFrizz(force=false){
+  if(!currentUser||currentUser.id!==frizzUser)return;
+  const day=todayISO(),userId=currentUser.id;
+  if(frizzDay!==day){
+    frizzGeneration++;frizzController?.abort();frizzController=null;frizzPending=null;
+    frizzRecord=null;frizzDay=day;frizzLastFetch=0;frizzRevealed=false;
+  }
+  if(frizzPending)return frizzPending;
+  if(!force&&frizzLastFetch&&Date.now()-frizzLastFetch<60000)return;
+  const generation=frizzGeneration;
+  const sameUser=()=>generation===frizzGeneration&&currentUser?.id===userId&&frizzUser===userId;
+  const sameRequest=()=>sameUser()&&todayISO()===day;
+  const controller=new AbortController();frizzController=controller;
+  const timer=setTimeout(()=>controller.abort(),15000);
+  frizzPhase='loading';frizzStatus=frizzRecord?'Aggiornamento del briefing…':'Lettura del briefing di oggi…';
+  const job=(async()=>{
+    try{
+      const {data,error}=await sb.auth.getSession();
+      if(!sameRequest())return;
+      if(error||data.session?.user?.id!==userId){frizzRecord=null;frizzPhase='error';frizzStatus='Sessione non valida.';return;}
+      // Use only known fields. The table's RLS must enforce access on the server.
+      let query=sb.from('briefings').select('date,day_type,note,priorities,deadlines').eq('date',day).maybeSingle();
+      if(typeof query.abortSignal==='function')query=query.abortSignal(controller.signal);
+      const result=await query;
+      if(!sameRequest())return;
+      if(result.error)throw Error('Briefing non disponibile');
+      if(!result.data){
+        frizzRecord=null;frizzPhase='empty';frizzStatus='Frizz non ha ancora preparato il briefing di oggi.';return;
+      }
+      const b=result.data;
+      if(b.date!==day)throw Error('Data del briefing non valida');
+      frizzRecord={
+        day_type:frizzText(b.day_type,120),note:frizzText(b.note,4000),
+        priorities:frizzItems(b.priorities,3),deadlines:frizzItems(b.deadlines,50),
+        deadlineCount:Array.isArray(b.deadlines)?b.deadlines.filter(x=>typeof x==='string'&&x.trim()).length:0
+      };
+      frizzPhase='ready';
+      frizzStatus='Briefing del giorno · letto alle '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'});
+    }catch{
+      if(!sameRequest())return;
+      frizzRecord=null;frizzPhase='error';frizzStatus='Briefing di Frizz non disponibile. Riprova con Aggiorna.';
+    }finally{
+      clearTimeout(timer);
+      if(sameUser()){
+        frizzLastFetch=Date.now();frizzPending=null;frizzController=null;
+        if(!sameRequest()){frizzRecord=null;frizzDay='';frizzLastFetch=0;frizzStatus='In attesa del briefing del nuovo giorno.';}
+        renderFrizz();
+      }
+    }
+  })();
+  frizzPending=job;renderFrizz();return job;
+}
+$('frizzRefresh').addEventListener('click',()=>refreshFrizz(true));
+$('frizzReveal').addEventListener('click',()=>{if(recoveryMode){frizzRevealed=!frizzRevealed;renderFrizz()}});
+$('jumpCalendar').addEventListener('click',()=>$('homeCalendarPanel').scrollIntoView?.({behavior:'smooth',block:'start'}));
+$('jumpBriefing').addEventListener('click',()=>$('homeBriefPanel').scrollIntoView?.({behavior:'smooth',block:'start'}));
+setInterval(()=>{if(!document.hidden)refreshFrizz()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFrizz()});
+window.addEventListener('pagehide',()=>{
+  frizzGeneration++;frizzController?.abort();frizzController=null;frizzPending=null;
+  frizzRecord=null;frizzDay='';frizzLastFetch=0;frizzRevealed=false;
+  frizzPhase=frizzUser?'idle':'signed-out';frizzStatus=frizzUser?'In attesa di aggiornamento.':'Accedi per vedere il briefing.';
+  renderFrizz();
+});
+window.addEventListener('pageshow',event=>{if(event.persisted)refreshFrizz(true)});
+renderFrizz();
+
+function countdownLabel(ms){
+  const seconds=Math.ceil(Math.max(0,ms)/1000);
+  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+}
+function updateLoginControls(){
+  const send=$('loginButton'),verify=$('loginOtpButton');
+  const sendLeft=Math.max(0,loginCoolUntil-Date.now());
+  const verifyLeft=Math.max(0,otpCoolUntil-Date.now());
+  send.disabled=!!currentUser||loginRequestBusy||loginVerifyBusy||sendLeft>0;
+  verify.disabled=!!currentUser||loginRequestBusy||loginVerifyBusy||verifyLeft>0;
+  send.textContent=loginRequestBusy?'Invio in corso…':sendLeft>0?'Riprova tra '+countdownLabel(sendLeft):'Invia codice';
+  verify.textContent=loginVerifyBusy?'Verifica in corso…':verifyLeft>0?'Riprova tra '+countdownLabel(verifyLeft):'Accedi';
+  $('loginEmail').readOnly=loginRequestBusy||loginVerifyBusy;
+  $('loginOtpCode').readOnly=loginVerifyBusy;
+}
+function applyLoginCooldown(until){
+  clearInterval(loginCooldownTimer);
+  loginCoolUntil=until;
+  const update=()=>{
+    if(loginCoolUntil<=Date.now()){
+      loginCoolUntil=0;clearInterval(loginCooldownTimer);loginCooldownTimer=null;
+      localStorage.removeItem(LOGIN_COOLDOWN_KEY);
+    }
+    updateLoginControls();
+  };
+  update();
+  if(loginCoolUntil>Date.now())loginCooldownTimer=setInterval(update,1000);
+}
+function startLoginCooldown(milliseconds){
+  const until=Date.now()+milliseconds;
+  localStorage.setItem(LOGIN_COOLDOWN_KEY,String(until));
+  applyLoginCooldown(until);
+}
+function startOtpCooldown(milliseconds){
+  clearInterval(otpCooldownTimer);
+  otpCoolUntil=Date.now()+milliseconds;
+  const update=()=>{
+    if(otpCoolUntil<=Date.now()){otpCoolUntil=0;clearInterval(otpCooldownTimer);otpCooldownTimer=null;}
+    updateLoginControls();
+  };
+  update();otpCooldownTimer=setInterval(update,1000);
+}
+function loginRateLimited(error){
+  return error?.status===429||/rate.?limit|too many|429/i.test(String(error?.message||''));
+}
+function loginEmailValue(){
+  const input=$('loginEmail');
+  if(!input.value.trim()||!input.checkValidity()){
+    input.reportValidity();input.focus();return '';
+  }
+  return input.value.trim().toLowerCase();
+}
+const savedCooldown=Number(localStorage.getItem(LOGIN_COOLDOWN_KEY)||0);
+if(Number.isFinite(savedCooldown)&&savedCooldown>Date.now())applyLoginCooldown(savedCooldown);
+else{localStorage.removeItem(LOGIN_COOLDOWN_KEY);updateLoginControls();}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(currentUser||loginRequestBusy||loginVerifyBusy||loginCoolUntil>Date.now())return;
+  const email=loginEmailValue();if(!email)return;
+  loginRequestBusy=true;updateLoginControls();
+  try{
+    const {error}=await sb.auth.signInWithOtp({
+      email,
+      options:{shouldCreateUser:false,emailRedirectTo:'https://martinolongomeu.github.io/med-assist/'}
+    });
+    if(error)throw error;
+    startLoginCooldown(60000);
+    if(!currentUser){
+      showMessage('Codice richiesto. Apri la tua email anche su un altro dispositivo, controlla lo spam e inserisci qui le otto cifre.','Codice richiesto');
+      $('loginOtpCode').focus();
+    }
+  }catch(error){
+    if(loginRateLimited(error)){
+      startLoginCooldown(60*60*1000);
+      if(!currentUser)showMessage('Il servizio ha limitato temporaneamente gli invii. Se hai già un codice valido, inseriscilo qui; altrimenti attendi circa un’ora.','Limite email raggiunto');
+    }else{
+      startLoginCooldown(60000);
+      if(!currentUser)showMessage('Invio non riuscito. Verifica l’indirizzo dell’account e riprova dopo un minuto.','Errore di accesso');
+    }
+  }finally{loginRequestBusy=false;updateLoginControls();}
+});
+$('loginOtpForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(currentUser||loginRequestBusy||loginVerifyBusy||otpCoolUntil>Date.now())return;
+  const email=loginEmailValue();if(!email)return;
+  const field=$('loginOtpCode'),token=field.value.trim();
+  if(!/^\d{8}$/.test(token)){
+    showMessage('Inserisci le otto cifre del codice ricevuto.','Codice non valido');field.focus();return;
+  }
+  loginVerifyBusy=true;updateLoginControls();
+  // Never save or log the OTP. It is sent only to Supabase Auth.
+  try{
+    const {data,error}=await sb.auth.verifyOtp({email,token,type:'email'});
+    if(error)throw error;
+    if(!data?.session)throw Error('Sessione non disponibile');
+    field.value='';
+    // Supabase's SIGNED_IN event refreshes the existing dashboard session.
+    if(!currentUser)showMessage('Codice confermato. Caricamento dei dati…','Connessione…');
+  }catch(error){
+    field.value='';
+    if(!currentUser){
+      if(loginRateLimited(error)){
+        startOtpCooldown(60000);
+        showMessage('Troppi tentativi. Attendi prima di riprovare.','Verifica temporaneamente limitata');
+      }else{
+        showMessage('Codice non valido o scaduto. Verifica l’email e usa il codice più recente.','Accesso non riuscito');
+        field.focus();
+      }
+    }
+  }finally{loginVerifyBusy=false;updateLoginControls();}
+});
+// Also discard any typed but unsubmitted code when leaving the page.
+window.addEventListener('pagehide',()=>$('loginOtpCode').value='');
+
+$('logoutButton').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error){showMessage('Uscita non riuscita. Riprova.','Da verificare');return}currentUser=null;resetFrizz(null);resetGmail(null);resetFamilywall(null);$('logoutActions').hidden=true;$('loginForm').hidden=false;$('loginOtpForm').hidden=false;$('loginOtpCode').value='';updateLoginControls();showMessage('Sei uscito. I dati locali restano su questo dispositivo.','Non collegato')});
+async function onSession(session){currentUser=session?.user||null;resetFrizz(currentUser?.id||null);resetGmail(currentUser?.id||null);resetFamilywall(currentUser?.id||null);$('loginForm').hidden=!!currentUser;$('loginOtpForm').hidden=!!currentUser;$('logoutActions').hidden=!currentUser;updateLoginControls();if(currentUser){$('loginOtpCode').value='';$('loginEmail').value=currentUser.email||'';showMessage('Account: '+(currentUser.email||'autenticato')+'. Caricamento dati…','Connessione…');refreshFrizz();await loadCloud();refreshFamilywall();refreshGmail()}else showMessage('Accedi con un codice temporaneo ricevuto via email.','Non collegato')}
 sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>onSession(session),0)});
 (async()=>{const {data}=await sb.auth.getSession();await onSession(data.session)})();
 let h=new Date().getHours();$('greeting').textContent=h<12?'Buongiorno.':h<18?'Buon pomeriggio.':'Buonasera.';$('today').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});$('eventDate').value=todayISO();evaluateRecoveryState();render();
 </script>
 
-<script>
-(function(){
-  var statusEl=document.getElementById('frizzBriefStatus');
-  var listEl=document.getElementById('frizzBriefList');
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function todayISO(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-  function load(){
-    if(typeof sb==='undefined'||typeof currentUser==='undefined'||!currentUser){
-      statusEl.textContent='Accedi per vedere il briefing di Frizz.';
-      return;
-    }
-    sb.from('briefings').select('*').eq('date',todayISO()).maybeSingle()
-      .then(function(res){
-        if(res.error)throw res.error;
-        var b=res.data;
-        if(!b){statusEl.textContent='Briefing di Frizz non ancora disponibile per oggi.';return;}
-        var parts=[];
-        if(b.day_type)parts.push(b.day_type);
-        if(b.note)parts.push(b.note);
-        statusEl.textContent=parts.join(' — ')||'Briefing aggiornato.';
-        var html='';
-        (b.priorities||[]).slice(0,3).forEach(function(p){html+='<div>★ '+esc(p)+'</div>';});
-        (b.deadlines||[]).forEach(function(d){html+='<div>⏰ '+esc(d)+'</div>';});
-        listEl.innerHTML=html;
-      })
-      .catch(function(){statusEl.textContent='Briefing di Frizz non disponibile.';});
-  }
-  load();
-  setInterval(load,60000);
-})();
-</script>
 </body></html>
