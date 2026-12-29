@@ -1,0 +1,1502 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769aa">
+<title>ADHDready 3.8.0 — Memoria di Frizz</title>
+<style>
+:root{--bg:#f2f6fc;--panel:#fff;--ink:#17263d;--muted:#64748b;--line:#dce5f1;--accent:#1769aa;--soft:#e7f1ff;--warn:#fff0d6;--danger:#ffe5e7;--green:#def7eb;--blue:#1769aa;--orange:#ff9f1c;--teal:#00a878;--purple:#8b45c6;--red:#f04452;--yellow:#e5c542}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(115deg,#123b67,#1769aa 58%,#7041a6);color:#fff;padding:17px max(18px,calc((100vw - 1440px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 5px 22px #123b6722}
+.brand{font-weight:900;letter-spacing:-.035em;font-size:23px}.brand .ready{color:#ffb13b}.sub{color:#c6d4dc;font-size:13px;margin-top:3px}
+main{max-width:1480px;margin:20px auto;padding:0 20px 40px;display:grid;grid-template-columns:238px minmax(0,1fr);gap:20px}
+nav,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+nav{padding:12px;height:max-content;position:sticky;top:14px;background:#172f50;border:0;border-radius:20px;box-shadow:0 12px 30px #172f5020}
+nav button{display:flex;width:100%;border:0;background:transparent;padding:13px 12px;border-radius:11px;text-align:left;color:#e5efff;font:inherit;cursor:pointer;gap:10px;font-weight:650}
+nav button.active,nav button:hover{background:#ff9f1c;color:#17263d;font-weight:800}
+.content{min-width:0}.hero{background:linear-gradient(120deg,#1769aa,#274f9e 58%,#7041a6);color:white;border-radius:20px;padding:24px;margin-bottom:16px;box-shadow:0 12px 30px #1769aa22}
+.hero h1{font-size:clamp(25px,4vw,36px);margin:5px 0}.hero p{margin:0;color:#d4e1e7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#ffffff18;padding:12px;border-radius:12px}.stat b{font-size:26px;display:block}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{padding:18px;margin-bottom:15px;box-shadow:0 5px 18px #203d5c0a}.panel h2{font-size:17px;margin:0 0 13px}.muted{color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.stack{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;gap:10px;align-items:flex-start}
+.item input[type=checkbox]{margin-top:4px;width:17px;height:17px;accent-color:var(--accent)}
+.item .body{flex:1;min-width:0}.item strong{display:block;overflow-wrap:anywhere}.item.done strong{text-decoration:line-through;color:var(--muted)}
+.pill{font-size:11px;padding:3px 8px;border-radius:30px;background:var(--soft);color:var(--accent);white-space:nowrap}.pill.high{background:var(--warn);color:#8a5a00}.pill.urgent{background:var(--danger);color:#a5362a}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:white;font:inherit;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button.secondary,.btn.secondary{background:#e7f1ff;color:#145b99}button.ghost{background:transparent;color:var(--muted);padding:5px 8px}
+input,select,textarea{width:100%;border:1px solid #d5dfe5;border-radius:10px;padding:10px;font:inherit;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:650;margin:9px 0 5px}
+form{display:grid;gap:8px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.task-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.task-actions button{font-size:11px;padding:5px 8px;border-radius:8px}.task-actions button:disabled{opacity:.45;cursor:not-allowed}.task-overdue{color:#a5362a;font-weight:700}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick a{padding:13px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700}.quick small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+.section{display:none}.section.active{display:block}
+/* ADHDready visual system */
+nav button[data-tab="home"]{border-left:4px solid #ff9f1c}nav button[data-tab="tasks"]{border-left:4px solid #f04452}nav button[data-tab="agenda"]{border-left:4px solid #1769aa}nav button[data-tab="mail"]{border-left:4px solid #e5c542}nav button[data-tab="tools"]{border-left:4px solid #00a878}nav button[data-tab="settings"]{border-left:4px solid #8b45c6}
+.clock-wrap{display:flex;align-items:center;gap:12px}.analog-clock{width:76px;height:76px;flex:none;filter:drop-shadow(0 3px 8px #061b3433)}.clock-face{fill:#fff;stroke:#dbeafe;stroke-width:3}.clock-tick{stroke:#94a3b8;stroke-width:2;stroke-linecap:round}.clock-hand{stroke:#172f50;stroke-linecap:round}.clock-hour{stroke-width:4}.clock-minute{stroke-width:2.8}.clock-second{stroke:#f04452;stroke-width:1.5}.clock-center{fill:#ff9f1c}.clock-digital{font-size:23px;font-weight:850;letter-spacing:.02em}.clock-date{font-size:12px;color:#dbeafe;text-transform:capitalize}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.calendar-month{font-size:19px;font-weight:850;text-transform:capitalize}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calendar-weekday{text-align:center;font-size:11px;color:var(--muted);font-weight:800;padding:5px 0}.calendar-day{min-height:62px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px;border-radius:11px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;font-weight:750}.calendar-day:hover{border-color:var(--blue);background:#eef6ff}.calendar-day.outside{opacity:.35;background:#f8fafc}.calendar-day.today{outline:2px solid var(--orange);outline-offset:-2px}.calendar-day.selected{background:#1769aa;color:#fff;border-color:#1769aa}.calendar-dots{display:flex;gap:3px;min-height:7px;flex-wrap:wrap}.calendar-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.calendar-day.selected .calendar-dot{outline:1px solid #fff}.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}.day-events{border-top:1px solid var(--line);padding-top:14px;margin-top:15px}.task-item{border-left:5px solid #1769aa}.task-item.priority-high{border-left-color:#ff9f1c}.task-item.priority-urgent{border-left-color:#f04452}.task-item.done{border-left-color:#00a878}.event-item{border-left:5px solid var(--blue)}.event-item.type-turno{border-left-color:var(--purple)}.event-item.type-lavoro{border-left-color:var(--orange)}.event-item.type-personale{border-left-color:var(--teal)}.event-item.type-scadenza{border-left-color:var(--red)}.event-actions{display:flex;gap:5px;flex-wrap:wrap}.event-actions button{font-size:12px;padding:6px 9px}.calendar-home .calendar-day{min-height:43px;padding:4px;font-size:12px}.calendar-home .calendar-grid{gap:3px}.calendar-home .calendar-weekday{padding:2px 0}.calendar-home .calendar-day .calendar-dots{min-height:6px}
+@media(min-width:1100px){.content{max-width:none}.home-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr);gap:16px;align-items:start}.home-layout .home-main,.home-layout .home-side{min-width:0}}
+.recovery-meta{font-size:12px;color:#24563c;margin-top:7px}.notice{padding:12px;border-radius:12px;background:var(--warn);font-size:13px;color:#73500d}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:760px){header{padding:14px 16px}main{grid-template-columns:1fr;margin-top:12px;padding:0 12px 28px}nav{position:static;display:flex;overflow:auto;gap:4px;padding:7px;border-radius:13px}nav button{width:auto;white-space:nowrap;padding:10px 11px;font-size:13px}.grid,.home-layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.hero{padding:19px}.formgrid{grid-template-columns:1fr}.clock-wrap{gap:8px}.analog-clock{width:58px;height:58px}.clock-digital{font-size:18px}.calendar-day{min-height:49px;padding:4px;font-size:12px}.calendar-home .calendar-day{min-height:38px}.calendar-head .actions{margin:0}.calendar-month{font-size:16px}}
+
+[hidden]{display:none!important}.account-indicator{background:#ffffff18;color:#fff;padding:3px 8px;border:1px solid #ffffff38;border-radius:20px;font-size:11px;font-weight:650;margin-top:5px;line-height:1.45;white-space:nowrap}.account-indicator:hover{background:#ffffff32}.account-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#cbd5e1}.account-dot.ok{background:#6ee7a4}.account-dot.warn{background:#fbbf24}.familywall-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.familywall-bar h2{margin-bottom:3px}.familywall-bar .actions{margin-top:0}.family-event-source{color:#1769aa;font-weight:650}.familywall-status{font-size:12px;color:var(--muted);max-width:100%;overflow-wrap:anywhere}.familywall-status.error{color:#a5362a}.familywall-bar button:disabled{opacity:.55;cursor:not-allowed}@media(max-width:400px){header{gap:7px;padding:12px}.brand{font-size:21px}.clock-wrap{gap:6px}.analog-clock{width:52px;height:52px}.clock-digital{font-size:17px}.clock-date{font-size:11px}.brand+.sub{font-size:11px}}
+
+/* ADHDready 3.5: briefing and Gmail */
+.briefing-panel{border-top:4px solid var(--orange);padding:17px}
+.briefing-row{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid var(--line);min-width:0}
+.briefing-row:first-child{border-top:0;padding-top:0}
+.briefing-dot{width:9px;height:9px;flex:none;border-radius:50%;margin-top:7px;background:var(--blue)}
+.briefing-dot.tasks{background:var(--red)}.briefing-dot.shift{background:var(--purple)}.briefing-dot.mail{background:var(--orange)}
+.briefing-row .body{min-width:0;flex:1;overflow-wrap:anywhere}
+.briefing-row .body strong{display:block;font-size:14px}
+.briefing-row .body p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.briefing-mail-preview{display:grid;gap:8px;margin-top:8px}
+.briefing-message{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:11px;padding:10px;overflow-wrap:anywhere;background:#fff}
+.briefing-message strong{font-size:13px!important}.briefing-message p{color:var(--ink)!important}
+.gmail-panel{border-top:4px solid #e5c542}.gmail-status{font-size:13px;color:var(--muted);margin:7px 0}
+.gmail-status.error{color:#a5362a}.gmail-actions{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}
+.gmail-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0}
+.gmail-toolbar label{margin:0}.gmail-toolbar select{max-width:225px;width:auto;flex:1}
+.gmail-message{display:block;padding:13px;overflow-wrap:anywhere}.gmail-message.unread{border-left:4px solid var(--blue);background:#f8fbff}
+.gmail-message.action{border-left:4px solid var(--orange)}.gmail-message-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gmail-message-head strong{min-width:0}.gmail-message .muted{margin:4px 0 0;overflow-wrap:anywhere}
+.gmail-preview{white-space:pre-wrap;margin:8px 0;color:var(--ink)}
+.gmail-tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.gmail-message .task-actions{margin-top:9px}
+.gmail-status-pill.ok{background:var(--green);color:#24563c}
+.gmail-status-pill.warn{background:var(--warn);color:#73500d}
+.gmail-status-pill.error{background:var(--danger);color:#a5362a}
+.gmail-actions button:disabled,.briefing-panel button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:760px){.briefing-panel{padding:14px}.briefing-row{gap:9px}.briefing-row .body p{font-size:13px}.gmail-panel .row.between{flex-wrap:wrap}.gmail-message-head{flex-wrap:wrap}.gmail-toolbar select{max-width:none}.gmail-actions button{flex:1}}
+/* 3.6: a dashboard built around calendar and briefing */
+:root{--bg:#edf2f8;--panel:#fff;--ink:#17263d;--line:#dce4ef;--accent:#1769aa}
+body{font-size:15px;line-height:1.45}
+header{padding:12px max(20px,calc((100vw - 1500px)/2));background:linear-gradient(115deg,#102946,#1e4c85 70%,#6940a0)}
+header .sub{display:none}
+.brand{font-size:25px}.analog-clock{width:60px;height:60px}.clock-digital{font-size:20px}
+main{max-width:1540px;grid-template-columns:208px minmax(0,1fr);gap:18px;margin:18px auto;padding:0 20px 36px}
+nav{border-radius:18px;padding:10px;background:#172f50}
+nav button{padding:12px 10px}
+.panel{padding:18px;border-radius:17px;box-shadow:0 3px 14px #203d5c09}
+.panel h2{font-size:18px;margin:0 0 12px}.panel h3{font-size:15px;margin:0}
+.dashboard-head{padding:17px 20px;margin-bottom:16px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 14px #203d5c09}
+.dashboard-head-main{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.dashboard-head h1{font-size:clamp(23px,3vw,30px);margin:0;letter-spacing:-.03em}
+.dashboard-head p{color:var(--muted);font-size:13px;margin:3px 0 0}.dashboard-head p:empty{display:none}
+.dashboard-head .recovery-button{background:#e8f4ec;color:#22563c;white-space:normal;text-align:center;max-width:320px}
+.dashboard-head .recovery-notice{margin:12px 0 0;background:#e8f4ec;color:#22563c}
+.dashboard-stats{margin-top:13px;gap:10px}
+.dashboard-stats .stat{padding:9px 13px;border-radius:11px;background:#f0f5fb;color:var(--ink);display:flex;align-items:center;gap:9px;min-width:0}
+.dashboard-stats .stat:nth-child(2){background:#fff1df}.dashboard-stats .stat:nth-child(3){background:#f1eafe}
+.dashboard-stats b{font-size:21px;line-height:1.1}.dashboard-stats span{font-size:12px;color:#52637b;font-weight:650;line-height:1.25}
+.primary-dashboard{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px;align-items:start}
+.primary-panel{margin-bottom:0;min-width:0;overflow-wrap:anywhere;scroll-margin-top:12px}
+.calendar-home{border-top:5px solid #1769aa}
+.frizz-panel{border-top:5px solid #8b45c6}
+.primary-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.primary-panel-heading h2{font-size:18px;margin:0}
+.primary-panel-heading>button{padding:8px 11px;font-size:13px;white-space:nowrap}
+.panel-heading-label{display:flex;align-items:center;gap:9px;min-width:0}
+.panel-heading-label h2{margin:0}
+.panel-icon{width:33px;height:33px;display:grid;place-items:center;flex:none;border-radius:10px;font-size:20px;font-weight:800}
+.calendar-icon{color:#1769aa;background:#e8f2ff}.frizz-icon{color:#7b37bd;background:#f1e6ff}.task-icon{color:#a5362a;background:#ffe8eb}.mail-icon{color:#966300;background:#fff2d6}
+.calendar-sync{padding:8px 10px;background:#f3f6fa;border-radius:9px;margin:0 0 13px;font-size:12px}
+.calendar-home .calendar-head{gap:6px;margin-bottom:11px}.calendar-home .calendar-head .row{gap:6px}
+.calendar-home .calendar-head button{padding:7px 10px;min-height:36px}
+.calendar-home .calendar-month{font-size:18px;white-space:normal}
+.calendar-home .calendar-grid{gap:5px}
+.calendar-home .calendar-day{min-height:55px;padding:6px 5px;font-size:14px}
+.calendar-home .calendar-day.today{outline-color:#ff9f1c}
+.calendar-home .calendar-weekday{font-size:11px;padding:5px 0}
+.calendar-home .calendar-legend{gap:9px;margin-top:12px}
+.calendar-day-detail{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}
+.calendar-day-detail .row.between{margin-bottom:10px}
+#homeDayHeading{text-transform:capitalize}
+.calendar-day-detail .full-width{width:100%;margin-top:10px;font-size:13px}
+.calendar-day-detail .item{padding:10px;flex-wrap:wrap}
+.calendar-day-detail .event-actions{margin-left:auto}
+.calendar-day-detail .family-event-source{font-size:10px;align-self:flex-start;max-width:100%;white-space:normal}
+.frizz-refresh{background:#f1e6ff!important;color:#7438a6!important}
+.frizz-status{font-size:13px;color:var(--muted);margin:0 0 10px;overflow-wrap:anywhere}
+.frizz-status.error{color:#a5362a}
+.frizz-day-type{background:#f1e6ff;color:#7438a6;font-weight:750;font-size:12px;display:inline-block;margin-bottom:9px;white-space:normal}
+.frizz-note{margin:0 0 12px;background:#f8f3ff;border-radius:12px;padding:12px;color:#3b2550;white-space:pre-wrap;overflow-wrap:anywhere}
+.frizz-content{display:grid;gap:12px}
+.frizz-content h3{font-size:14px;color:#293d56;margin-bottom:6px}
+.frizz-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.frizz-list li{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid #e8dff2;border-radius:10px;background:#fcfaff;overflow-wrap:anywhere}
+.frizz-list li .frizz-number{width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:8px;background:#8b45c6;color:#fff;font-size:12px;font-weight:750}
+.frizz-list li .frizz-text{min-width:0;flex:1}
+.frizz-list.deadlines li{border-color:#f5e1b5;background:#fff9ed}
+.frizz-list.deadlines .frizz-number{color:#865400;background:#ffe3a8}
+.frizz-list.deadlines{max-height:300px;overflow:auto;scrollbar-width:thin}
+#frizzRecoveryNotice{margin:8px 0}
+#frizzRecoveryNotice button{margin-top:9px;font-size:12px}
+.verified-day{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}
+.verified-day h3{color:#263b57;margin-bottom:5px}
+.verified-line{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eef2f6}
+.verified-line:last-child{border-bottom:0}
+.verified-line>div{flex:1;min-width:0}
+.verified-line strong{font-size:13px}
+.verified-line p{font-size:12px;margin:2px 0 0}
+.secondary-dashboard{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px;margin-top:16px;align-items:start}
+.secondary-dashboard .panel{min-width:0;margin-bottom:0}
+.secondary-dashboard .mail-overview{border-top:4px solid #e5c542}
+.secondary-dashboard .quick-capture{border-top:4px solid #f04452}
+.quick-capture form{margin-top:13px;display:flex;gap:8px}
+.quick-capture form input{min-width:0;flex:1}.quick-capture form button{white-space:nowrap}
+.secondary-panel-divider{height:1px;background:var(--line);margin:15px 0}
+.mail-overview>p{margin:6px 0 11px}.mail-overview>strong{font-size:14px}
+.mobile-home-jumps{display:none}
+button:focus-visible,a:focus-visible{outline:3px solid #e5a528;outline-offset:3px}
+@media(min-width:761px) and (max-width:999px){
+  main{grid-template-columns:174px minmax(0,1fr);gap:12px;padding:0 12px 30px}
+  .primary-dashboard,.secondary-dashboard{grid-template-columns:minmax(0,1fr)}
+  .calendar-home .calendar-day{min-height:52px}
+}
+@media(max-width:760px){
+  header{padding:12px 13px;gap:8px}.brand{font-size:23px}.clock-wrap{gap:7px}.analog-clock{width:48px;height:48px}.clock-digital{font-size:17px}
+  main{grid-template-columns:minmax(0,1fr);gap:11px;margin:10px auto;padding:0 11px 26px}
+  nav{position:sticky;top:0;z-index:10;display:flex;overflow-x:auto;gap:4px;padding:7px;box-shadow:0 5px 15px #172f501a;border-radius:12px}
+  nav button{width:auto;flex:none;white-space:nowrap;padding:9px 10px}
+  .dashboard-head{padding:13px;margin-bottom:10px}
+  .dashboard-head-main{gap:8px}.dashboard-head h1{font-size:23px}.dashboard-head .recovery-button{font-size:12px;padding:8px 10px;max-width:55%}
+  .dashboard-stats{gap:6px;margin-top:11px}.dashboard-stats .stat{display:block;padding:8px 8px;min-width:0}.dashboard-stats b{font-size:20px}.dashboard-stats span{display:block;font-size:11px;margin-top:2px}
+  .mobile-home-jumps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .mobile-home-jumps button{padding:9px;background:#e4edfc;color:#195c99;font-size:13px}.mobile-home-jumps button:last-child{background:#eee3fc;color:#7438a6}
+  .primary-dashboard,.secondary-dashboard{grid-template-columns:minmax(0,1fr);gap:12px}
+  .panel,.primary-panel{padding:13px;border-radius:15px;scroll-margin-top:65px}
+  .primary-panel-heading{gap:7px;margin-bottom:10px}.panel-heading-label{gap:7px}.panel-heading-label h2{font-size:17px}.primary-panel-heading>button{font-size:12px;padding:8px 9px}
+  .calendar-home .calendar-day{min-height:44px;padding:4px;font-size:13px}.calendar-home .calendar-grid{gap:3px}.calendar-home .calendar-month{font-size:16px}.calendar-home .calendar-dot{width:6px;height:6px}.calendar-home .calendar-dots{gap:2px}
+  .calendar-home .calendar-legend{gap:7px}.calendar-home .legend-item{font-size:10px}
+  .calendar-day-detail .family-event-source{white-space:normal}
+  .frizz-note{padding:10px}.frizz-list li{padding:8px 9px}
+  .secondary-dashboard{margin-top:12px}
+}
+@media(max-width:355px){.brand{font-size:20px}.clock-date{font-size:10px}.analog-clock{width:41px;height:41px}.dashboard-head h1{font-size:20px}.calendar-home .calendar-day{min-height:40px}}
+.frizz-note{max-height:240px;overflow:auto;scrollbar-width:thin}
+
+/* Passwordless cross-device email code */
+.login-code-form,.login-otp-form{max-width:480px}
+.login-otp-form{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.login-otp-form p{margin:0 0 4px}
+.login-otp-form #loginOtpCode{font-size:23px;font-weight:650;letter-spacing:.25em;text-align:center;padding:11px 9px;font-variant-numeric:tabular-nums}
+.login-otp-form #loginOtpCode::placeholder{font-size:16px;font-weight:400;letter-spacing:normal;color:var(--muted)}
+.login-otp-form button{background:#1769aa}
+.login-code-form button:disabled,.login-otp-form button:disabled{opacity:.6;cursor:not-allowed}
+
+/* ADHDready 3.7 · Operational briefing */
+.ops-access{padding:10px 0}.ops-context{background:#f2ecff;border-radius:12px;padding:13px;margin:0 0 15px;color:#382354}.ops-context p{margin:5px 0 0;font-size:13px}.ops-day{font-size:16px;font-weight:800;color:#6137a0}.ops-section-head{display:flex;align-items:center;justify-content:space-between;margin:10px 0 8px;gap:8px}.ops-section-head h3{margin:0;font-size:16px}.ops-count{font-size:12px;font-weight:750;color:#6137a0;background:#eee3fc;border-radius:20px;padding:5px 10px}.ops-list{display:grid;gap:8px}.ops-card{border:1px solid #e3e7ed;border-left:4px solid #bd8f42;background:#fff;border-radius:10px;padding:10px;overflow-wrap:anywhere;min-width:0}.ops-urgent{border-left-color:#d74150;background:#fff8f8}.ops-confirmed{border-left-color:#168768;background:#f5fcf9}.ops-later{border-left-color:#7292b4;background:#f8fafc}.ops-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}.ops-source{font-size:11px;color:#5a687b;font-weight:650}.ops-tag{font-size:11px;font-weight:750;background:#fff0d6;color:#825211;padding:3px 7px;border-radius:20px}.ops-urgent .ops-tag{background:#ffe5e7;color:#9e2537}.ops-confirmed .ops-tag{background:#def7eb;color:#17664e}.ops-later .ops-tag{background:#e8eff7;color:#435e7b}.ops-title{display:block;font-size:14px;line-height:1.35}.ops-reason{font-size:12px;margin:4px 0 7px}.ops-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ops-actions button{font-size:12px;padding:8px 10px;border-radius:9px;min-height:37px}.ops-empty{font-size:13px;border:1px dashed #dce5f1;color:#56667a;padding:11px;border-radius:10px}.ops-feedback{font-size:12px;color:#17664e;min-height:0;margin:6px 0}.ops-feedback:empty{display:none}.ops-detail{border:1px solid #e1e7f0;border-radius:11px;padding:11px;margin:10px 0;background:#fff;min-width:0}.ops-detail>summary{cursor:pointer;font-weight:750;color:#324561;font-size:13px;overflow-wrap:anywhere}.ops-detail[open]>summary{margin-bottom:10px}.ops-extra-urgent{background:#fff5f5;border-color:#f5cdd1}.ops-extra-urgent>summary{color:#ae2936}.ops-extra-urgent ul{padding-left:20px}.ops-later-detail{background:#f3f7fc}.ops-later-detail summary .muted{display:block;font-size:11px;font-weight:400;margin-left:12px}.ops-next{border:1px solid #dfe9f3;background:#f8fbff;padding:11px;border-radius:11px;margin:14px 0;overflow-wrap:anywhere}.ops-next h3{font-size:13px;margin:0 0 5px;color:#27659a}.ops-next strong{display:block;font-size:13px}.ops-next-shift{border-top:1px solid #dce5f1;padding-top:8px;margin-top:8px}.ops-next-shift span{font-size:11px}.ops-source-bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:10px}.ops-source-bar p{flex:1;min-width:120px;font-size:11px;margin:0}.ops-source-bar button,#opsRestore{font-size:11px;padding:7px 9px}.ops-draft{padding:12px;background:#f3f6ff;border:1px solid #cddbf1;border-radius:11px;margin:10px 0}.ops-draft h3{margin:0 0 6px}.ops-draft label{font-size:12px}.ops-draft input,.ops-draft select{margin-bottom:6px}.ops-checkbox{display:flex;gap:8px;align-items:center}.ops-checkbox input{width:auto;margin:0}.ops-draft .muted{font-size:11px}.primary-dashboard{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}.ops-muse-note{margin-top:14px}.ops-muse-note .frizz-status{font-size:12px}.ops-detail[hidden],.ops-draft[hidden],#opsMain[hidden]{display:none!important}.verified-day.ops-detail{margin:10px 0;padding:11px}.quick-capture .full-width{width:100%;margin-top:8px}.ops-card button:disabled{opacity:.55}.ops-urgent .ops-title{color:#60242d}#opsNow{font-size:12px;margin:0 0 5px}
+@media(max-width:999px){.primary-dashboard{grid-template-columns:minmax(0,1fr)}.primary-dashboard .frizz-panel{grid-row:1}.primary-dashboard .calendar-home{grid-row:2}}
+@media(max-width:400px){.ops-actions button{flex:1 1 125px}.ops-draft .formgrid{grid-template-columns:1fr}.ops-source-bar{align-items:flex-start}}
+
+
+/* ADHDready 3.7.1 · Compact context, actual commitments, and deliberate approval. */
+.ops-today{border:1px solid #d5e5f4;border-left:4px solid #3279b7;background:#f8fbff;border-radius:12px;padding:12px;margin:0 0 12px}.ops-today-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.ops-today-head h3{margin:0;color:#245a87;font-size:15px}.ops-today-head button{font-size:11px;padding:7px 9px}.ops-today>p{margin:3px 0 8px;font-size:12px}.ops-today-list{display:grid;gap:5px}.ops-today-row{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-top:1px solid #e1eaf3;overflow-wrap:anywhere;min-width:0}.ops-time{font-size:11px;font-weight:800;min-width:67px;max-width:92px;flex-shrink:0;line-height:1.35}.ops-event-body{min-width:0;flex:1}.ops-event-body strong{font-size:13px;font-weight:700;display:block;line-height:1.35}.ops-repeat{font-size:11px;color:#996016;display:block;margin-top:3px}.ops-context-notes{padding:10px 12px;background:#f5f1fc;border:1px solid #e7ddf6;border-radius:11px;color:#483265;margin:0 0 12px}.ops-context-notes h3{font-size:13px;margin:0 0 2px}.ops-context-notes p{font-size:11px;margin:0 0 6px}.ops-context-notes ul{padding:0 0 0 17px;margin:0;font-size:13px;overflow-wrap:anywhere}.ops-context-notes li{margin:4px 0}.ops-info-urgent{font-weight:750;color:#9e2537}.duplicate-hint{margin:8px 0;color:#885914;background:#fff2d6;padding:8px 10px;border-radius:9px;font-size:12px;overflow-wrap:anywhere}.ops-actions button{white-space:normal;min-height:37px}.ops-next-shift[hidden],.ops-context-notes[hidden],.duplicate-hint[hidden]{display:none!important}.ops-today-list>p{font-size:12px;margin:5px 0 0}@media(max-width:400px){.ops-actions button{flex:1 1 88px}.ops-time{min-width:65px;max-width:75px}.ops-today{padding:10px}.ops-today-head button{padding:6px 8px}}
+
+
+/* ADHDready 3.7.2 · Frictionless task completion, contextual advice on demand. */
+.ops-context-notes{margin:12px 0}.ops-context-notes summary{cursor:pointer;font-size:13px;font-weight:750;color:#483265}.ops-context-notes[open]>summary{margin-bottom:6px}.ops-context-notes:not([open]){padding:10px 12px}.ops-review-hint{margin:7px 0 5px;padding:8px 9px;border-radius:8px;background:#fff2d6;color:#805015;font-size:12px;line-height:1.4;overflow-wrap:anywhere}.ops-done-button{background:#16775b!important;color:#fff!important}.ops-actions button{min-height:37px}.ops-context-notes[hidden]{display:none!important}@media(max-width:400px){.ops-review-hint{font-size:12px}.ops-section-head{margin-top:8px}.ops-actions button{flex:1 1 88px}}
+
+/* ADHDready 3.7.3 — original brand and space-efficient desktop workspace */
+.app-header{background:#fff;color:var(--ink);border-top:4px solid transparent;border-image:linear-gradient(90deg,#ff9f1c 0%,#ff9f1c 24%,#1769aa 24%,#1769aa 51%,#8b45c6 51%,#8b45c6 76%,#00a878 76%,#00a878 100%) 1;border-bottom:1px solid #dce4ef;box-shadow:0 3px 14px #203d5c0b;padding:9px 16px;gap:12px}
+.brand-lockup{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;background:transparent;color:var(--ink);padding:4px 0;border-radius:8px;white-space:nowrap;min-width:0;flex-shrink:0}
+.brand-wordmark{display:block;font-weight:900;font-size:28px;letter-spacing:-.055em;line-height:1.04}.brand-wordmark .ready{color:#783bb2}
+.brand-symbol{position:relative;width:45px;height:45px;border-radius:13px;background:#172f50;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:9px;gap:4px;flex:none;box-shadow:0 3px 7px #172f5020}
+.brand-symbol i{display:block;height:5px;border-radius:4px;background:#ffb13b;width:27px}.brand-symbol i:nth-child(2){width:21px;background:#a995f5}.brand-symbol i:nth-child(3){width:13px;background:#58d4b0}
+.brand-symbol b{position:absolute;width:9px;height:16px;bottom:7px;right:9px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(44deg);border-radius:1px}
+.app-header .clock-digital{font-size:21px;color:#17263d;font-variant-numeric:tabular-nums;line-height:1.12}
+.app-header .clock-date{color:#556781;font-size:12px}.app-header .analog-clock{width:53px;height:53px;filter:none}
+.app-header .account-indicator{color:#425672;background:#edf2f8;border:1px solid #dbe5f1;margin-top:3px;padding:2px 8px;line-height:1.3}
+.app-header .account-indicator:hover{background:#e2ebf6}.app-header .account-dot.ok{background:#008960}.app-header .account-dot.warn{background:#b97810}
+.header-workspace{display:none}
+@media(min-width:1000px){
+  .app-header{display:grid;grid-template-columns:minmax(210px,1fr) minmax(390px,1.9fr) auto;align-items:center;padding:9px max(22px,calc((100vw - 1870px)/2));column-gap:24px}
+  .app-header .clock-wrap{justify-self:end;gap:10px}
+  .header-workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch;gap:12px}
+  .header-next,.header-day{display:flex;align-items:center;min-width:0;gap:10px;padding:9px 12px;border-radius:11px;text-align:left;background:#edf5fc;border:1px solid #d9e9f7;color:#235d92;justify-content:flex-start}
+  .header-next:hover:not(:disabled){background:#e1effc;border-color:#accbe7}.header-next:disabled{cursor:default;opacity:.75}
+  .header-widget-icon{display:grid;place-items:center;background:#dbeafd;width:34px;height:34px;border-radius:10px;font-size:24px;font-weight:600;line-height:1;flex:none;color:#1769aa}
+  .header-widget-body{display:flex;flex-direction:column;min-width:0;gap:2px}
+  .header-widget-label{font-size:11px;line-height:1.15;font-weight:650;color:#526781}
+  .header-widget-body strong{font-size:17px;font-weight:850;line-height:1.22;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .header-widget-meta{font-size:11px;font-weight:550;line-height:1.25;color:#516982;overflow-wrap:anywhere}
+  .header-arrow{font-size:23px;margin-left:auto;line-height:1;flex:none}
+  .header-day{background:#f3eefb;border-color:#e9def7;color:#67419b;gap:9px}.header-day .header-widget-label{color:#6e5c88}.header-day .header-widget-body strong{font-size:15px}
+  .header-day-dot{width:10px;height:10px;border-radius:50%;background:#8852c5;flex:none;box-shadow:0 0 0 4px #e6daf6}
+  .header-day[data-state="recovery"]{background:#e8f6ee;border-color:#d1eadb;color:#246548}.header-day[data-state="recovery"] .header-day-dot{background:#008960;box-shadow:0 0 0 4px #cfecda}.header-day[data-state="recovery"] .header-widget-label{color:#426d58}
+  .header-day[data-state="unknown"]{background:#f3f5f8;border-color:#e0e6ee;color:#526781}.header-day[data-state="unknown"] .header-day-dot{background:#8797aa;box-shadow:0 0 0 4px #e3e8ee}
+  main{max-width:1920px;margin:12px auto;padding:0 clamp(16px,1.5vw,25px) 32px;grid-template-columns:190px minmax(0,1fr);gap:16px}
+  .primary-dashboard{gap:14px;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}
+  .dashboard-head{padding:12px 15px;margin-bottom:12px}
+}
+@media(min-width:1280px){
+  .dashboard-head{display:grid;grid-template-columns:minmax(145px,1fr) minmax(300px,2.1fr) minmax(160px,auto);align-items:center;gap:10px 14px}
+  .dashboard-head-main{display:contents}
+  .dashboard-head-main>div{grid-column:1;grid-row:1;min-width:0}
+  .dashboard-head h1{font-size:23px;line-height:1.15}
+  .dashboard-head .recovery-button{grid-column:3;grid-row:1;max-width:270px;padding:9px 11px;font-size:13px}
+  .dashboard-stats{grid-column:2;grid-row:1;margin:0;gap:7px}
+  .dashboard-stats .stat{padding:7px 9px;gap:6px;min-height:46px}
+  .dashboard-stats b{font-size:20px}
+  .dashboard-head .recovery-notice{grid-column:1/-1;grid-row:2;margin:0}
+}
+@media(max-width:999px){.brand-wordmark{font-size:23px}.brand-symbol{width:37px;height:37px;border-radius:11px;padding:7px;gap:3px}.brand-symbol i{width:23px;height:4px}.brand-symbol i:nth-child(2){width:17px}.brand-symbol i:nth-child(3){width:10px}.brand-symbol b{width:7px;height:13px;right:7px;bottom:6px}.app-header .clock-digital{font-size:17px}.app-header .analog-clock{width:45px;height:45px}.app-header .clock-wrap{gap:7px}.app-header .clock-date{font-size:11px}}
+@media(max-width:400px){.app-header{padding:8px 11px;gap:7px}.brand-lockup{gap:6px}.brand-wordmark{font-size:20px}.brand-symbol{width:33px;height:33px;border-radius:9px;padding:6px}.brand-symbol i{width:20px}.brand-symbol i:nth-child(2){width:15px}.brand-symbol i:nth-child(3){width:9px}.brand-symbol b{right:6px;bottom:5px;height:11px;width:6px;border-width:0 2px 2px 0}.app-header .analog-clock{width:38px;height:38px}.app-header .clock-wrap{gap:5px}.app-header .clock-digital{font-size:16px}.app-header .clock-date{font-size:10px}}
+@media(max-width:340px){.app-header{padding:7px 9px;gap:5px}.brand-wordmark{font-size:18px}.brand-symbol{width:30px;height:30px}.brand-lockup{gap:5px}.app-header .analog-clock{width:34px;height:34px}.app-header .clock-digital{font-size:15px}}
+/* Frizz memory: compact controls in settings; keep the daily dashboard uncluttered. */
+.memory-panel{border-top:4px solid #8b45c6}.memory-panel h2{color:#57318c}.memory-panel h3{margin:14px 0 7px}.memory-status{padding:9px 11px;background:#f2ecff;color:#58348e;border-radius:10px;font-size:13px;font-weight:650;margin:8px 0}
+.memory-preference,.memory-history-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);min-width:0}.memory-preference>div,.memory-history-row>div{min-width:0}.memory-preference strong,.memory-history-row strong{display:block;font-size:14px}.memory-preference small,.memory-history-row small{display:block;font-size:12px}.memory-select{width:auto;min-width:116px;max-width:45%;font-size:13px}.memory-learned{color:#6941a5!important;font-weight:650}.memory-history-row button{font-size:12px;padding:7px 10px;flex-shrink:0}.memory-panel .actions{flex-wrap:wrap}.memory-danger{background:#fff0f1!important;color:#a52d3a!important}.memory-details{margin-top:12px}.memory-details summary{cursor:pointer;font-weight:750;color:#57318c}.memory-panel button:disabled,.memory-panel select:disabled{opacity:.55;cursor:not-allowed}.memory-brief-button{font-size:12px;background:#eee3fc;color:#6941a5;white-space:nowrap;padding:7px 10px}
+@media(max-width:400px){.memory-preference{gap:7px}.memory-select{min-width:105px;font-size:12px}.memory-preference small{font-size:11px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="app-header">
+  <button type="button" class="brand-lockup" id="brandHome" aria-label="ADHDready, torna a Oggi">
+    <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+    <span class="brand-wordmark">ADHD<span class="ready">ready</span></span>
+  </button>
+  <div class="header-workspace" aria-label="Riepilogo operativo">
+    <button type="button" id="headerNextButton" class="header-next">
+      <span class="header-widget-icon" aria-hidden="true">◷</span>
+      <span class="header-widget-body"><span class="header-widget-label">Prossimo impegno con orario</span><strong id="headerNextCountdown">Accedi per l’agenda</strong><span id="headerNextWhen" class="header-widget-meta">Apri impostazioni account</span></span>
+      <span class="header-arrow" aria-hidden="true">›</span>
+    </button>
+    <div class="header-day" id="headerDay">
+      <span class="header-day-dot" aria-hidden="true"></span>
+      <span class="header-widget-body"><span class="header-widget-label">Giornata</span><strong id="headerDayType">Da sincronizzare</strong></span>
+    </div>
+  </div>
+  <div class="clock-wrap"><svg class="analog-clock" viewBox="0 0 100 100" role="img" aria-label="Orologio analogico"><circle class="clock-face" cx="50" cy="50" r="46"/><g id="clockTicks"></g><line id="hourHand" class="clock-hand clock-hour" x1="50" y1="50" x2="50" y2="27"/><line id="minuteHand" class="clock-hand clock-minute" x1="50" y1="50" x2="50" y2="17"/><line id="secondHand" class="clock-hand clock-second" x1="50" y1="50" x2="50" y2="12"/><circle class="clock-center" cx="50" cy="50" r="3.5"/></svg><div><div id="clockDigital" class="clock-digital">--:--:--</div><div id="today" class="clock-date"></div><button type="button" id="accountIndicator" class="account-indicator" aria-label="Apri impostazioni account"><span id="accountDot" class="account-dot"></span><span id="accountIndicatorText">Accedi</span></button></div></div></header>
+<main>
+<nav aria-label="Navigazione">
+<button class="active" data-tab="home">⌂ Oggi</button>
+<button data-tab="tasks">☑ Attività</button>
+<button data-tab="agenda">▦ Agenda e turni</button>
+<button data-tab="mail">✉ Email</button>
+<button data-tab="tools">⚕ Strumenti PS</button>
+<button data-tab="settings">⚙ Impostazioni</button>
+</nav>
+<div class="content">
+
+<section id="home" class="section active">
+  <div class="hero dashboard-head">
+    <div class="dashboard-head-main">
+      <div><h1 id="greeting">Buongiorno.</h1><p id="briefingSubtitle"></p></div>
+      <button type="button" id="recoveryToggle" class="secondary recovery-button">☾ Oggi recupero</button>
+    </div>
+    <div id="recoveryBanner" class="notice recovery-notice" style="display:none">Modalità recupero attiva: in evidenza solo urgenze, scadenze di oggi o arretrate e impegni.</div>
+    <div class="stats dashboard-stats">
+      <div class="stat"><b id="openCount">0</b><span>Attività aperte</span></div>
+      <div class="stat"><b id="priorityCount">0</b><span>Priorità alte</span></div>
+      <div class="stat"><b id="shiftCount">0</b><span>Prossimi turni</span></div>
+    </div>
+  </div>
+  <div class="mobile-home-jumps" aria-label="Vai a una sezione"><button type="button" id="jumpCalendar" class="secondary">▦ Calendario</button><button type="button" id="jumpBriefing" class="secondary">✦ Briefing</button></div>
+
+  <div class="primary-dashboard">
+    <section class="panel calendar-home primary-panel" id="homeCalendarPanel" aria-label="Calendario mensile">
+      <div class="primary-panel-heading">
+        <div class="panel-heading-label"><span class="panel-icon calendar-icon" aria-hidden="true">▦</span><h2>Calendario</h2></div>
+        <button class="secondary" type="button" onclick="showTab('agenda')">Apri agenda</button>
+      </div>
+      <div class="calendar-sync muted" id="homeFamilywallStatus" role="status">Accedi per sincronizzare FamilyWall.</div>
+      <div id="homeCalendar"></div>
+      <div class="calendar-day-detail">
+        <div class="row between"><h3 id="homeDayHeading">Impegni di oggi</h3><span class="pill" id="homeDayCount">0</span></div>
+        <p id="homeDuplicateHint" class="duplicate-hint" role="status" hidden></p>
+        <div id="todayEvents" class="stack"></div>
+        <button class="secondary full-width" type="button" id="dailyBriefAgendaButton">Vai all'agenda di oggi</button>
+      </div>
+    </section>
+
+    <section class="panel frizz-panel primary-panel" id="homeBriefPanel" aria-label="Briefing giornaliero">
+      <div class="primary-panel-heading">
+        <div class="panel-heading-label"><span class="panel-icon frizz-icon" aria-hidden="true">✦</span><div><h2 id="frizzBriefTitle">Frizz · Il tuo briefing</h2><span class="muted" id="dailyBriefDate"></span></div></div>
+        <button type="button" class="secondary frizz-refresh" id="frizzRefresh" title="Aggiorna calendario, email e briefing">↻ Aggiorna</button>
+      </div>
+      <div id="opsAccess" class="muted ops-access" role="status">Accedi per il briefing operativo.</div>
+      <div id="opsMain" hidden>
+        <div class="ops-context"><span id="opsDayType" class="ops-day"></span><p id="opsContext"></p></div>
+        <div class="ops-today" id="opsToday">
+          <div class="ops-today-head"><h3>Oggi in agenda</h3><button type="button" class="secondary" id="opsOpenToday">Vedi agenda</button></div>
+          <p id="opsTodayCount" class="muted"></p><div id="opsTodayList" class="ops-today-list"></div>
+        </div>
+        <div class="ops-section-head"><h3>Le tue priorità</h3><span class="ops-count" id="opsPriorityCount"></span></div>
+        <div id="opsPriorities" class="ops-list"></div>
+        <p id="opsFeedback" class="ops-feedback" role="status" aria-live="polite"></p>
+        <details id="opsMore" class="ops-detail ops-extra-urgent" open hidden><summary id="opsMoreTitle">Altre urgenze</summary><div id="opsUrgencies" class="ops-list"></div></details>
+        <form id="opsDraftForm" class="ops-draft" hidden>
+          <h3 id="opsDraftHeading">Conferma la proposta</h3><label for="opsDraftSource">Fonte</label><input id="opsDraftSource" readonly>
+          <label for="opsDraftTitle">Titolo dell'attività</label><input id="opsDraftTitle" maxlength="160" required>
+          <div class="formgrid"><div><label for="opsDraftDue">Scadenza (da verificare)</label><input id="opsDraftDue" type="date"></div><div><label for="opsDraftPriority">Priorità</label><select id="opsDraftPriority"><option value="normal">Normale</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></div></div>
+          <label class="ops-checkbox"><input type="checkbox" id="opsDraftFocus"> Inserisci tra le 3 di oggi</label>
+          <p class="muted">Salva soltanto un titolo autorizzato, senza dettagli riservati. Nessun dato viene modificato prima della conferma.</p>
+          <div class="ops-actions"><button type="submit" id="opsDraftSubmit">Crea attività</button><button type="button" class="secondary" id="opsDraftCancel">Annulla</button></div>
+        </form>
+        <details id="opsContextNotes" class="ops-context-notes" hidden><summary id="opsContextHeading">Da tenere a mente</summary><p class="muted">Indicazioni di Frizz, non attività da completare.</p><ul id="opsContextList"></ul></details>
+        <div class="ops-next"><h3 id="opsNextHeading">Prossimo impegno</h3><p id="opsNow" class="muted" hidden></p><strong id="opsNext"></strong><div class="ops-next-shift" id="opsNextShiftBox"><span class="muted">Prossimo turno</span><strong id="opsShift"></strong></div></div>
+        <details id="opsConflictWrap" class="ops-detail ops-extra-urgent" hidden><summary id="opsConflictTitle"></summary><ul id="opsConflicts"></ul><p class="muted">Solo intervalli con orari noti; controlla il calendario.</p></details>
+        <details id="opsLaterDetails" class="ops-detail ops-later-detail" hidden><summary>Può aspettare <span id="opsLaterCount" class="muted"></span></summary><div id="opsLater" class="ops-list"></div><p class="muted">Non sono state cambiate scadenze o attività.</p></details>
+        <div class="ops-source-bar"><p id="opsSources" class="muted"></p><button class="memory-brief-button" type="button" id="memoryBriefButton" hidden><span aria-hidden="true">✦</span> <span id="memoryBriefStatus">Memoria</span></button></div>
+        <p id="opsHidden" class="muted"></p><button id="opsRestore" class="secondary" type="button" hidden>Ripristina suggerimenti nascosti</button>
+      </div>
+      <details class="ops-detail ops-muse-note"><summary>Nota e scadenze di Frizz (Muse)</summary>
+      <div class="frizz-status" id="frizzBriefStatus" role="status" aria-live="polite">Accedi per vedere il briefing.</div>
+      <div id="frizzSummary" hidden>
+        <span class="pill frizz-day-type" id="frizzDayType" hidden></span>
+        <p id="frizzNote" class="frizz-note" hidden></p>
+      </div>
+      <div id="frizzRecoveryNotice" class="notice" hidden><span>Le indicazioni di Frizz sono temporaneamente nascoste durante il recupero.</span><button type="button" class="secondary" id="frizzReveal">Mostra comunque</button></div>
+      <div id="frizzBriefList" class="frizz-content"></div>
+      </details>
+      <details class="verified-day ops-detail"><summary>Dettaglio delle fonti</summary>
+        <h3>Situazione in tempo reale</h3>
+        <div class="verified-line"><span class="briefing-dot"></span><div><strong id="dailyBriefAgenda">Impegni di oggi</strong><p id="dailyBriefAgendaDetail" class="muted"></p></div></div>
+        <div class="verified-line"><span class="briefing-dot tasks"></span><div><strong id="dailyBriefTasks">Priorità e scadenze</strong><p id="dailyBriefTasksDetail" class="muted"></p></div></div>
+        <div class="verified-line"><span class="briefing-dot shift"></span><div><strong>Prossimo turno</strong><p id="dailyBriefShift" class="muted"></p></div></div>
+      </details>
+    </section>
+  </div>
+
+  <div class="secondary-dashboard">
+    <div class="panel mail-overview">
+      <div class="primary-panel-heading"><div class="panel-heading-label"><span class="panel-icon mail-icon" aria-hidden="true">✉</span><h2>Comunicazioni di lavoro</h2></div><button type="button" class="secondary" onclick="showTab('mail')">Email</button></div>
+      <strong id="dailyBriefMailTitle"></strong><p class="muted" id="dailyBriefMailStatus" role="status" aria-live="polite">Accedi per leggere Gmail.</p>
+      <div id="dailyBriefMailList" class="briefing-mail-preview"></div>
+    </div>
+    <div class="panel quick-capture">
+      <div class="panel-heading-label"><span class="panel-icon task-icon" aria-hidden="true">＋</span><h2>Cattura rapida</h2></div>
+      <form id="quickTaskForm"><input id="quickTaskTitle" placeholder="Aggiungi al volo un’attività…" required maxlength="140"><button>Aggiungi</button></form>
+      <div class="secondary-panel-divider"></div>
+      <details class="ops-detail"><summary>Priorità confermate manualmente</summary><div id="topTasks" class="stack"></div><button class="secondary full-width" type="button" onclick="showTab('tasks')">Gestisci attività</button></details>
+    </div>
+    <div class="panel">
+      <details class="ops-detail"><summary>Tutte le scadenze e le attività arretrate</summary><div id="dueTasks" class="stack"></div><button class="secondary full-width" type="button" onclick="showTab('tasks')">Attività</button></details>
+    </div>
+    <div class="panel next-shift-panel"><h2>Prossimo turno</h2><div id="nextShift" class="stack"></div><div class="secondary-panel-divider"></div><h2>Accesso rapido</h2><div class="quick"><a href="https://dversari.github.io/Emergenze/" target="_blank" rel="noopener noreferrer">⚕ Emergenze<small>Strumenti emergenza-urgenza</small></a><a href="https://mediately.co/it" target="_blank" rel="noopener noreferrer">▣ Mediately<small>Farmaci e strumenti clinici</small></a><a href="https://www.msdmanuals.com/it/professionale/multimedia/clinical-calculator/velocit%C3%A0-di-infusione-per-la-correzione-delliponatriemia" target="_blank" rel="noopener noreferrer">∑ MSD<small>Calcolo infusione iponatriemia</small></a><a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">▦ Google Calendar<small>Apri il calendario</small></a></div></div>
+  </div>
+</section>
+<section id="tasks" class="section">
+<div class="panel"><h2>Nuova attività</h2><form id="taskForm"><input id="taskTitle" placeholder="Cosa devi fare?" required maxlength="140"><div class="formgrid"><div><label for="taskDate">Scadenza</label><input id="taskDate" type="date"></div><div><label for="taskPriority">Priorità</label><select id="taskPriority"><option value="normal">Normale</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></div></div><button>Aggiungi attività</button></form></div>
+<div class="panel"><div class="row between"><h2>Tutte le attività</h2><span class="muted" id="taskTotal"></span></div><p class="muted">Usa “Metti tra le 3 di oggi” per scegliere le priorità. Il limite è di tre attività al giorno.</p><div id="allTasks" class="stack"></div></div>
+</section>
+<section id="agenda" class="section">
+<div class="panel familywall-bar"><div><h2>FamilyWall</h2><div id="familywallStatus" class="familywall-status" role="status">Accedi per collegare il calendario.</div></div><div class="actions"><button type="button" id="familywallRefresh" class="secondary">↻ Aggiorna</button><button type="button" id="familywallSettings" class="ghost">Impostazioni</button></div></div>
+<div class="panel"><h2 id="eventFormHeading">Aggiungi impegno o turno</h2><form id="eventForm"><input id="eventTitle" placeholder="Es. Turno diurno in PS" required maxlength="140"><div class="formgrid"><div><label for="eventDate">Data</label><input id="eventDate" type="date" required></div><div><label for="eventTime">Ora</label><input id="eventTime" type="time"></div></div><div class="formgrid"><div><label for="eventEndTime">Fine turno (per recupero automatico)</label><input id="eventEndTime" type="time"></div><div><label for="eventType">Tipo</label><select id="eventType"><option>Turno</option><option>Lavoro</option><option>Personale</option><option>Scadenza</option></select></div><div><label for="eventNote">Nota (facoltativa)</label><input id="eventNote" placeholder="Luogo o dettaglio"></div></div><div class="actions"><button id="eventSubmitButton">Aggiungi in agenda</button><button type="button" class="secondary" id="cancelEventEdit" hidden>Annulla modifica</button></div></form></div>
+<div class="panel"><div class="row between"><h2>Agenda personale</h2><a class="btn secondary" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">Apri Google Calendar ↗</a></div><div class="notice">Gli eventi manuali restano salvati in ADHDready. Gli eventi FamilyWall, quando il collegamento è attivo, appaiono nello stesso calendario in sola lettura. Il CSV continua a gestire solo gli eventi manuali.</div><div class="actions"><button type="button" class="secondary" id="importCsvButton">Importa CSV</button><button type="button" class="secondary" id="exportCsvButton">Esporta agenda CSV</button><input id="csvPicker" type="file" accept=".csv,text/csv,text/plain" hidden></div><p class="muted" id="csvStatus" aria-live="polite">Il CSV contiene gli eventi dell'agenda, non le attività.</p><div class="panel" style="margin-top:14px"><div class="row between"><h2>Calendario mensile</h2><span class="muted">Seleziona un giorno</span></div><div id="agendaCalendar"></div><div class="day-events"><div class="row between"><h2 id="selectedDayHeading">Impegni del giorno</h2><span class="muted" id="selectedDayCount"></span></div><p id="agendaDuplicateHint" class="duplicate-hint" role="status" hidden></p><div id="selectedDayEvents" class="stack"></div></div></div></div>
+</section>
+
+<section id="mail" class="section">
+<div class="panel gmail-panel">
+  <div class="row between"><h2>Comunicazioni importanti</h2><span class="pill gmail-status-pill" id="gmailBadge">Accesso richiesto</span></div>
+  <p class="muted">Casella dedicata · etichetta ADHDready · sola lettura</p>
+  <p class="gmail-status" id="gmailMailStatus" role="status" aria-live="polite">Accedi per leggere Gmail.</p>
+  <div class="gmail-actions">
+    <button type="button" id="gmailRefresh" class="secondary">↻ Aggiorna email</button>
+    <button type="button" id="gmailConnect" class="secondary">Collega Gmail</button>
+  </div>
+  <div class="gmail-toolbar"><label for="gmailFilter">Mostra</label>
+    <select id="gmailFilter"><option value="all">Tutte</option><option value="unread">Non lette</option><option value="action">Possibili azioni</option><option value="urgent">Possibili urgenze</option><option value="info">Informative</option><option value="managed">Promemoria già creato</option></select>
+    <span class="muted" id="gmailResultCount"></span>
+  </div>
+  <p class="muted" id="gmailActionHelp">Le possibili azioni sono evidenziate tramite parole chiave dell'oggetto e dell'anteprima: verifica sempre il messaggio originale.</p>
+  <div id="gmailMessageList" class="stack"></div>
+  <p class="muted" id="gmailLimitInfo" hidden>Visualizzati fino a 20 messaggi. Altri messaggi possono essere presenti in Gmail.</p>
+</div>
+<div class="panel" id="mailReminderPanel">
+  <h2>Crea un promemoria</h2>
+  <p class="muted">Inserisci una descrizione sintetica autorizzata e, se necessario, una scadenza. Nessun promemoria viene creato automaticamente.</p>
+  <form id="mailForm"><input id="mailTitle" placeholder="Oggetto sintetico / promemoria" required maxlength="140"><div class="formgrid"><div><label for="mailDue">Scadenza</label><input id="mailDue" type="date"></div><div><label for="mailPriority">Priorità</label><select id="mailPriority"><option value="normal">Normale</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></div></div><button>Aggiungi ai promemoria</button></form><div class="actions"><a class="btn secondary" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Apri Gmail ↗</a><a class="btn secondary" href="https://webmail.sanita.toscana.it/" target="_blank" rel="noopener noreferrer">Apri Zimbra ↗</a></div>
+  <div class="notice" style="margin-top:12px">Usa solo comunicazioni che la policy aziendale autorizza a trasferire. Non importare dati di pazienti, informazioni sanitarie identificabili o comunicazioni riservate. Le email lette non vengono salvate in ADHDready; i promemoria che confermi vengono salvati come attività.</div>
+</div>
+</section>
+<section id="tools" class="section">
+<div class="panel"><h2>Strumenti professionali</h2><p class="muted">Collegamenti esterni: i calcoli e le decisioni cliniche restano da verificare sulle fonti originali e secondo i protocolli applicabili.</p><div class="quick">
+<a href="https://dversari.github.io/Emergenze/" target="_blank" rel="noopener noreferrer">⚕ Emergenze<small>dversari.github.io/Emergenze</small></a>
+<a href="https://mediately.co/it" target="_blank" rel="noopener noreferrer">▣ Mediately<small>mediately.co</small></a>
+<a href="https://www.msdmanuals.com/it/professionale/multimedia/clinical-calculator/velocit%C3%A0-di-infusione-per-la-correzione-delliponatriemia" target="_blank" rel="noopener noreferrer">∑ MSD – Iponatriemia<small>Calcolatore velocità di infusione</small></a>
+</div></div>
+</section>
+<section id="settings" class="section">
+<div class="panel" id="authPanel">
+  <div class="row between"><h2>Account e sincronizzazione</h2><span class="pill" id="cloudStatus">Non collegato</span></div>
+  <p class="muted" id="authMessage" role="status" aria-live="polite">Accedi con un codice temporaneo ricevuto via email.</p>
+  <div class="notice" style="margin-bottom:10px">Per mantenere l’accesso, usa Safari normale. La navigazione privata può cancellare la sessione quando chiudi tutte le schede private: è una protezione di Safari e non può essere disattivata da MED ASSIST.</div>
+  <form id="loginForm" class="login-code-form"><label for="loginEmail">La tua email ADHDready</label><input id="loginEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nome@esempio.it" required><button type="submit" id="loginButton">Invia codice</button></form>
+  <form id="loginOtpForm" class="login-otp-form" autocomplete="off">
+    <label for="loginOtpCode">Codice ricevuto</label>
+    <p class="muted">Puoi leggere il codice dall'email sul telefono e inserirlo qui. Non aprire il Magic Link se vuoi accedere da questo dispositivo.</p>
+    <input id="loginOtpCode" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code" placeholder="8 cifre" aria-label="Codice temporaneo a otto cifre" required>
+    <button type="submit" id="loginOtpButton">Accedi</button>
+  </form>
+  <div class="actions" id="logoutActions" hidden><button type="button" class="secondary" id="logoutButton">Esci dall’account</button></div>
+  <p class="muted">Il link di accesso è personale. Non inserire dati clinici o informazioni aziendali riservate. In assenza di connessione, i dati restano disponibili localmente.</p>
+</div>
+
+<section class="panel memory-panel" id="memoryPanel" aria-label="Memoria di Frizz">
+  <h2>Memoria di Frizz</h2>
+  <p id="memoryAccess" class="muted">Accedi per consultare le tue preferenze.</p>
+  <p id="memoryStatus" class="memory-status" role="status" aria-live="polite">In attesa di accesso.</p>
+  <div id="memoryControls" hidden>
+    <p class="muted">Frizz tiene conto delle tue scelte per ordinare le proposte non urgenti. I rinvii non sono rifiuti. Non vengono memorizzati titoli, testi delle email o dettagli degli impegni.</p>
+    <p id="memoryCount" class="muted"></p>
+    <h3>Preferenze per categoria</h3>
+    <div id="memoryPreferences"></div>
+    <details class="memory-details">
+      <summary>Decisioni registrate</summary>
+      <p class="muted">Le tendenze considerano le scelte distinte degli ultimi 90 giorni nel tipo di giornata attuale. Puoi dimenticare una scelta senza cancellare l’attività.</p>
+      <div id="memoryHistory"></div>
+      <button type="button" id="memoryMore" class="secondary" hidden>Mostra altre</button>
+    </details>
+    <div class="actions"><button type="button" id="memoryRetry" class="secondary">Aggiorna / Riprova</button><button type="button" id="memoryReset" class="secondary memory-danger">Cancella tutta la memoria</button></div>
+    <p class="muted">Le decisioni non sincronizzate restano locali; se chiudi la pagina, non saranno recuperate nel cloud automaticamente.</p>
+  </div>
+</section>
+<div class="panel"><h2>Impostazioni e stato integrazioni</h2><div class="item"><div class="body"><strong>FamilyWall</strong><span class="muted">Sincronizzazione in sola lettura tramite Supabase e iCal.</span><div id="familywallSettingsStatus" class="familywall-status" role="status">In attesa del collegamento.</div><label for="nightEndSetting">Fine reale del turno «Notte» se registrato fino alle 23:59</label><input id="nightEndSetting" type="time" value="08:00"><span class="muted">Valido solo per «Notte» con fine alle 23:59. Non modifica FamilyWall. Impostazione di questo dispositivo.</span><div class="actions"><button type="button" class="secondary" id="familywallRefreshSettings">Aggiorna FamilyWall</button></div></div><span class="pill">Sola lettura</span></div><div class="item"><div class="body"><strong>Google Calendar</strong><span class="muted">Gestione manuale tramite importazione ed esportazione CSV</span></div><span class="pill">CSV attivo</span></div><div class="item"><div class="body"><strong>Gmail</strong><span class="muted">Lettura della sola etichetta ADHDready. La connessione è indipendente dal login ADHDready.</span><div id="gmailSettingsStatus" class="gmail-status" role="status" aria-live="polite">Accedi per leggere Gmail.</div><div class="actions"><button type="button" id="gmailSettingsConnect" class="secondary">Collega Gmail</button><button type="button" id="gmailSettingsRefresh" class="secondary">Aggiorna email</button></div><p class="muted">Se il progetto Google è ancora in modalità di test, può essere necessario ricollegare Gmail dopo 7 giorni.</p></div><span id="gmailSettingsBadge" class="pill gmail-status-pill">Accesso richiesto</span></div><div class="item"><div class="body"><strong>Zimbra aziendale</strong><span class="muted">Nessun accesso diretto. Solo flussi autorizzati.</span></div><span class="pill">Protetto</span></div><div class="item"><div class="body"><strong>Salvataggio e sincronizzazione</strong><span class="muted">Locale e cloud dopo accesso Supabase.</span></div><span class="pill">Configurabile</span></div><div class="notice" style="margin-top:12px">Non usare MED ASSIST per dati clinici o informazioni aziendali riservate. La sincronizzazione cloud richiede l’accesso personale; conserva anche un backup periodico.</div><div class="actions"><button class="secondary" onclick="exportData()">Esporta backup JSON</button><button class="secondary" onclick="importPicker.click()">Importa backup</button><input id="importPicker" type="file" accept="application/json" hidden></div></div>
+</section>
+<footer>ADHDready · v3.8.0 test · Accesso con codice · Frizz operativo · FamilyWall e Gmail in sola lettura · Non utilizzare per dati clinici o riservati</footer>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const SUPABASE_URL='https://mgtcndqvatavewalnmea.supabase.co';
+const SUPABASE_KEY='sb_publishable_1chs-IP1VN2ElG3G2sWHOg_TJYGz72k';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+const LOGIN_COOLDOWN_KEY='medassist_login_cooldown_until';
+let loginCooldownTimer=null,otpCooldownTimer=null,loginCoolUntil=0,otpCoolUntil=0;
+let loginRequestBusy=false,loginVerifyBusy=false;
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let tasks=JSON.parse(localStorage.getItem('medassist_tasks')||'[]');
+let events=JSON.parse(localStorage.getItem('medassist_events')||'[]').map(e=>({...e,time:normalizeClock(e.time),endTime:normalizeClock(e.endTime)}));
+let currentUser=null, cloudBusy=false;
+let opsOwner=null,opsReady=false,opsChoices={},opsDraft=null,opsLastKey='',opsLastCandidates=[];
+let frizzMemory=memoryNew(null);
+let frizzUser=null,frizzGeneration=0,frizzPending=null,frizzController=null;
+let frizzRecord=null,frizzDay='',frizzStatus='Accedi per vedere il briefing.',frizzPhase='signed-out';
+let frizzRevealed=false,frizzLastFetch=0;
+// Gmail data is intentionally held only in this page's memory.
+const gmailFreshness=15*60*1000;
+let gmailUser=null,gmailGeneration=0,gmailRows=[],gmailSyncAt=0,gmailMore=false;
+let gmailPhase='signed-out',gmailStatusText='Accedi per leggere Gmail.',gmailPending=null;
+let gmailController=null,gmailConnectBusy=false,gmailDraftPrefilled=false,gmailFilter='all';
+let familywallBatches=new Map(), familywallPending=new Map(), familywallGeneration=0, familywallSessionUser=null, familywallSyncAt=0;
+let familywallBlocked=false;
+const familywallFunctionURL=SUPABASE_URL+'/functions/v1/familywall-calendar';
+const familywallFreshness=15*60*1000;
+let nightEndPreference=localStorage.getItem('adhdready_night_end')??'08:00';
+$('nightEndSetting').value=nightEndPreference;
+$('nightEndSetting').addEventListener('change',()=>{nightEndPreference=$('nightEndSetting').value;localStorage.setItem('adhdready_night_end',nightEndPreference);render()});
+function familywallStatus(message,error=false){for(const id of ['familywallStatus','familywallSettingsStatus','homeFamilywallStatus']){$(id).textContent=message;$(id).classList.toggle('error',error)}for(const id of ['familywallRefresh','familywallRefreshSettings'])$(id).disabled=familywallPending.size>0;}
+function resetFamilywall(userId){if(familywallSessionUser===userId)return;familywallSessionUser=userId;familywallGeneration++;familywallBatches.clear();familywallPending.clear();familywallSyncAt=0;familywallBlocked=false;familywallStatus(userId?'In attesa di sincronizzazione.':'Accedi per collegare il calendario.');render()}
+function monthKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function familywallWindow(d){const y=d.getFullYear(),m=d.getMonth();return {start:isoFromDate(new Date(y,m,1-7)),end:isoFromDate(new Date(y,m+1,7))}}
+function familywallEvents(){const unique=new Map();for(const batch of familywallBatches.values())for(const ev of batch.events)unique.set(ev.id,ev);return [...unique.values()]}
+function familyTitleKey(value){return String(value||'').normalize('NFC').trim().toLowerCase().replace(/\s+/g,' ')}
+function combinedCalendarEvents(){const synced=familywallEvents();const keys=new Set(synced.map(e=>[familyTitleKey(e.title),e.date,e.time||''].join('|')));return [...synced,...events.filter(e=>!keys.has([familyTitleKey(e.title),e.date,e.time||''].join('|')))]}
+function eventOccursOn(e,date){return e.date<=date&&(e.lastDate||e.date)>=date}
+function familywallType(title){const t=familyTitleKey(title);if(/^(?:rep\s+)?(?:notte|mattina|pomeriggio|turno(?:\s|$)|guardia(?:\s|$)|notturn[oa](?:\s|$)|diurno(?:\s|$))(?=$|\s|[^\p{L}])/u.test(t))return 'Turno';return 'Personale'}
+function familywallEvent(raw){if(!raw||typeof raw.id!=='string'||typeof raw.title!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(raw.date))return null;const clock=normalizeClock;return {id:'familywall:'+raw.id,title:raw.title.slice(0,250),date:raw.date,lastDate:/^\d{4}-\d{2}-\d{2}$/.test(raw.lastDate||'')?raw.lastDate:raw.date,time:clock(raw.time),endTime:clock(raw.endTime),endDate:raw.endDate||'',endTimestamp:Number.isFinite(raw.endTimestamp)?raw.endTimestamp:null,type:familywallType(raw.title),note:'',source:'familywall'}};
+async function refreshFamilywall(force=false){if(!currentUser){familywallStatus('Accedi per collegare il calendario.');return}if(force)familywallBlocked=false;if(familywallBlocked)return;const generation=familywallGeneration,userId=currentUser.id;const now=new Date();const wanted=new Map([[monthKey(now),now],[monthKey(new Date(now.getFullYear(),now.getMonth()+1,1)),new Date(now.getFullYear(),now.getMonth()+1,1)],[monthKey(calendarMonth),calendarMonth]]);for(const key of familywallBatches.keys())if(!wanted.has(key))familywallBatches.delete(key);const jobs=[];for(const [key,d] of wanted){const previous=familywallBatches.get(key);if(familywallPending.has(key)||(!force&&previous&&Date.now()-previous.at<familywallFreshness))continue;const job=(async()=>{try{const {data}=await sb.auth.getSession();if(!data.session||generation!==familywallGeneration||currentUser?.id!==userId)return;const {start,end}=familywallWindow(d);let controller=new AbortController();let timeout=setTimeout(()=>controller.abort(),25000);let response;try{response=await fetch(familywallFunctionURL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+data.session.access_token},body:JSON.stringify({start,end}),signal:controller.signal})}finally{clearTimeout(timeout)}if(generation!==familywallGeneration||currentUser?.id!==userId)return;if(response.status===404||response.status===503){familywallBlocked=true;throw new Error('Da configurare in Supabase.')}if(response.status===401||response.status===403){familywallBlocked=true;throw new Error('Accesso FamilyWall non autorizzato per questo account.')}if(!response.ok)throw new Error('Calendario temporaneamente non disponibile.');const result=await response.json();if(!Array.isArray(result.events)||result.events.length>5000)throw new Error('Risposta calendario non valida.');if(generation!==familywallGeneration||currentUser?.id!==userId)return;familywallBatches.set(key,{events:result.events.map(familywallEvent).filter(Boolean),at:Date.now()});familywallSyncAt=Date.now();return null}catch(err){return err?.message||'Sincronizzazione non riuscita.'}finally{if(generation===familywallGeneration)familywallPending.delete(key)}})();familywallPending.set(key,job);jobs.push(job)}if(!jobs.length)return;familywallStatus('Sincronizzazione FamilyWall…');const results=await Promise.all(jobs);if(generation!==familywallGeneration||currentUser?.id!==userId)return;const failed=results.find(Boolean);if(failed)familywallStatus(failed+(familywallSyncAt?' Ultimi dati ricevuti ancora visibili.':''),true);else familywallStatus('Sola lettura · ultimo aggiornamento '+new Date(familywallSyncAt).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}));render()}
+$('familywallRefresh').addEventListener('click',()=>refreshFamilywall(true));$('familywallRefreshSettings').addEventListener('click',()=>refreshFamilywall(true));$('familywallSettings').addEventListener('click',()=>{showTab('settings');window.scrollTo({top:0,behavior:'smooth'})});
+setInterval(()=>{if(!document.hidden)refreshFamilywall()},familywallFreshness);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFamilywall()});
+const RECOVERY_STATE_KEY='adhdready_recovery_state_v1';
+let recoveryState=(()=>{try{const saved=JSON.parse(localStorage.getItem(RECOVERY_STATE_KEY)||'null');if(saved)return saved;if(localStorage.getItem('medassist_recovery_mode')==='true')return {manualUntil:Date.now()+24*60*60*1000};return {}}catch{return {}}})();
+localStorage.removeItem('medassist_recovery_mode');
+let recoveryMode=false;
+function saveRecoveryState(){localStorage.setItem(RECOVERY_STATE_KEY,JSON.stringify(recoveryState))}
+function shiftEndDateTime(ev){if(ev.source==='familywall'){if(!ev.date||!ev.time||!ev.endTime)return null;const title=familyTitleKey(ev.title);if(/^rep\b/.test(title))return null;if(/^notte(?:$|\s|[^\p{L}])/u.test(title)&&ev.endTime==='23:59'&&ev.endDate===ev.date){if(!nightEndPreference)return null;const end=new Date(ev.date+'T'+nightEndPreference+':00');end.setDate(end.getDate()+1);return end}if(ev.endDate===ev.date&&ev.endTime>ev.time)return null;return Number.isFinite(ev.endTimestamp)?new Date(ev.endTimestamp):null}if(!ev.date||!ev.endTime)return null;const title=(ev.title||'').toLowerCase();const start=ev.time||'';const endDate=new Date(ev.date+'T'+ev.endTime+':00');if((start&&ev.endTime<=start)||(!start&&/notte|notturn/.test(title)))endDate.setDate(endDate.getDate()+1);return endDate}
+function isNightShift(ev){const title=(ev.title||'').toLowerCase();return /notte|notturn|notturna|notturno/.test(title)||(!!ev.time&&!!ev.endTime&&ev.endTime<=ev.time)}
+function evaluateRecoveryState(){const now=Date.now();let changed=false;const manualUntil=Number(recoveryState.manualUntil||0);if(manualUntil&&manualUntil<=now){recoveryState.manualUntil=0;changed=true}
+  let activeAuto=null;
+  for(const ev of combinedCalendarEvents()){if(ev.type!=='Turno'||!ev.endTime||!isNightShift(ev))continue;const end=shiftEndDateTime(ev);if(!end)continue;const endMs=end.getTime(),until=endMs+24*60*60*1000;if(now>=endMs&&now<until&&recoveryState.dismissedAutoEventId!==ev.id){activeAuto={id:ev.id,until};break}}
+  const oldId=recoveryState.autoEventId||null,oldUntil=Number(recoveryState.autoUntil||0);
+  if(activeAuto){recoveryState.autoEventId=activeAuto.id;recoveryState.autoUntil=activeAuto.until}else{recoveryState.autoEventId=null;recoveryState.autoUntil=0}
+  if(oldId!==(recoveryState.autoEventId||null)||oldUntil!==Number(recoveryState.autoUntil||0))changed=true;
+  if(changed)saveRecoveryState();
+  recoveryMode=Number(recoveryState.manualUntil||0)>now||Number(recoveryState.autoUntil||0)>now;
+  return recoveryMode;
+}
+function recoveryRemaining(){const until=Math.max(Number(recoveryState.manualUntil||0),Number(recoveryState.autoUntil||0));return Math.max(0,until-Date.now())}
+function formatRemaining(ms){const total=Math.max(0,Math.floor(ms/1000));const h=Math.floor(total/3600);const m=Math.floor((total%3600)/60);const sec=total%60;return h+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s'}
+
+let calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);let selectedCalendarDate=todayISO();let editingEventId=null;
+function localSave(){localStorage.setItem('medassist_tasks',JSON.stringify(tasks));localStorage.setItem('medassist_events',JSON.stringify(events));render()}
+function showMessage(msg,status){$('authMessage').textContent=msg;if(status)$('cloudStatus').textContent=status;updateAccountIndicator(status)}
+function updateAccountIndicator(status){const dot=$('accountDot'),label=$('accountIndicatorText');const good=currentUser&&status==='Cloud attivo';dot.className='account-dot'+(good?' ok':currentUser?' warn':'');label.textContent=!currentUser?'Accedi':good?'Cloud attivo':status==='Connessione…'?'Connessione…':'Account';$('accountIndicator').title=currentUser?(status||'Account e sincronizzazione'):'Accedi per sincronizzare';}
+$('accountIndicator').addEventListener('click',()=>{showTab('settings');window.scrollTo({top:0,behavior:'smooth'})});
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='agenda'){renderCalendars();refreshFamilywall()}if(id==='mail'||id==='settings'||id==='home')refreshGmail();if(id==='mail')renderGmail();if(id==='settings'){memoryRender();memorySync()}if(id==='home'){refreshFrizz();refreshFamilywall();renderOps()}}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('recoveryToggle').addEventListener('click',()=>{evaluateRecoveryState();if(recoveryMode){recoveryState.manualUntil=0;if(recoveryState.autoEventId)recoveryState.dismissedAutoEventId=recoveryState.autoEventId;recoveryState.autoUntil=0;recoveryState.autoEventId=null}else{recoveryState.manualUntil=Date.now()+24*60*60*1000;recoveryState.dismissedAutoEventId=null}saveRecoveryState();evaluateRecoveryState();render()});
+function dateLabel(d){if(!d)return 'Senza scadenza';return new Date(d+'T12:00:00').toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})}
+function taskNode(t){let el=document.createElement('div');el.className='item task-item '+(t.done?' done':'')+' priority-'+(t.priority||'normal');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.addEventListener('change',()=>{t.done=cb.checked;if(t.done)t.focusDate='';persistTask(t)});let body=document.createElement('div');body.className='body';let strong=document.createElement('strong');strong.textContent=t.title;let meta=document.createElement('div');meta.className='muted';meta.textContent=dateLabel(t.date)+(t.focusDate===todayISO()?' · Tra le 3 di oggi':'');if(t.date&&t.date<todayISO()&&!t.done){meta.className='muted task-overdue';meta.textContent='SCADUTA · '+dateLabel(t.date)}body.append(strong,meta);let pill=document.createElement('span');pill.className='pill '+(t.priority==='urgent'?'urgent':t.priority==='high'?'high':'');pill.textContent=t.priority==='urgent'?'Urgente':t.priority==='high'?'Alta':'Normale';let del=document.createElement('button');del.className='ghost';del.textContent='✕';del.title='Elimina';del.addEventListener('click',()=>deleteTask(t));let actions=document.createElement('div');actions.className='task-actions';let focus=document.createElement('button');focus.className='secondary';if(t.focusDate===todayISO()){focus.textContent='Togli dalle 3 di oggi';focus.addEventListener('click',()=>{t.focusDate='';persistTask(t)})}else{focus.textContent='☆ Metti tra le 3 di oggi';const count=tasks.filter(x=>!x.done&&x.focusDate===todayISO()&&x.id!==t.id).length;focus.disabled=count>=3||t.done;focus.title=focus.disabled?'Hai già scelto tre priorità per oggi':'';focus.addEventListener('click',()=>{const countNow=tasks.filter(x=>!x.done&&x.focusDate===todayISO()&&x.id!==t.id).length;if(countNow>=3){alert('Hai già scelto le tre priorità di oggi. Togli prima un’attività.');return}t.focusDate=todayISO();persistTask(t)})}actions.append(focus);if(t.date&&t.date<=todayISO()&&!t.done){let defer=document.createElement('button');defer.className='secondary';defer.textContent='Rimanda a domani';defer.addEventListener('click',()=>{const d=new Date();d.setDate(d.getDate()+1);t.date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;t.focusDate='';persistTask(t)});actions.append(defer)}body.append(actions);el.append(cb,body,pill,del);return el}
+function eventNode(e){let el=document.createElement('div');el.className='item event-item type-'+String(e.type||'Personale').toLowerCase();let body=document.createElement('div');body.className='body';let strong=document.createElement('strong');strong.textContent=e.title;let meta=document.createElement('div');meta.className='muted';meta.textContent=(e.time?(e.endTime?e.time+'–'+e.endTime+(e.endDate&&e.endDate!==e.date?' (+1 o più giorni)':''):e.time)+' · ':(e.source==='familywall'?'Tutto il giorno · ':''))+e.type+(e.note?' · '+e.note:'');body.append(strong,meta);if(e.source==='familywall'){const source=document.createElement('span');source.className='pill family-event-source';source.textContent='FamilyWall · lettura';el.append(body,source);return el}let actions=document.createElement('div');actions.className='event-actions';let edit=document.createElement('button');edit.className='secondary';edit.textContent='Modifica';edit.addEventListener('click',()=>editEvent(e));let del=document.createElement('button');del.className='ghost';del.textContent='Elimina';del.addEventListener('click',()=>deleteEvent(e));actions.append(edit,del);el.append(body,actions);return el}
+function fill(id,items,nodeFn,empty){let box=$(id);box.replaceChildren();if(!items.length){let e=document.createElement('div');e.className='empty';e.textContent=empty;box.append(e)}else items.forEach(x=>box.append(nodeFn(x)))}
+function dateFromISO(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function isoFromDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function renderCalendarWidget(targetId,compact=false){const host=$(targetId);if(!host)return;const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();const monthName=calendarMonth.toLocaleDateString('it-IT',{month:'long',year:'numeric'});const first=new Date(y,m,1);const offset=(first.getDay()+6)%7;const daysInMonth=new Date(y,m+1,0).getDate();const total=Math.ceil((offset+daysInMonth)/7)*7;const week=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];let html=`<div class="calendar-head"><div class="row"><button type="button" class="secondary" data-month-delta="-1" aria-label="Mese precedente">‹</button><div class="calendar-month">${monthName}</div><button type="button" class="secondary" data-month-delta="1" aria-label="Mese successivo">›</button></div><button type="button" class="secondary" data-calendar-today>Oggi</button></div><div class="calendar-grid">`;html+=week.map(w=>`<div class="calendar-weekday">${w}</div>`).join('');for(let i=0;i<total;i++){const dayNum=i-offset+1;const d=new Date(y,m,dayNum);const iso=isoFromDate(d);const inMonth=d.getMonth()===m;const dayEvents=combinedCalendarEvents().filter(e=>eventOccursOn(e,iso));const dots=[...new Set(dayEvents.map(e=>e.type||'Personale'))].slice(0,4).map(t=>`<i class="calendar-dot" style="background:${eventColor(t)}"></i>`).join('');let cls='calendar-day'+(!inMonth?' outside':'')+(iso===todayISO()?' today':'')+(iso===selectedCalendarDate?' selected':'');html+=`<button type="button" class="${cls}" data-calendar-date="${iso}" aria-label="${d.toLocaleDateString('it-IT')}, ${dayEvents.length} impegni"><span>${d.getDate()}</span><span class="calendar-dots">${dots}</span></button>`}html+='</div>';if(!compact)html+='<div class="calendar-legend"><span class="legend-item"><i class="calendar-dot" style="background:#8b45c6"></i>Turno</span><span class="legend-item"><i class="calendar-dot" style="background:#ff9f1c"></i>Lavoro</span><span class="legend-item"><i class="calendar-dot" style="background:#00a878"></i>Personale</span><span class="legend-item"><i class="calendar-dot" style="background:#f04452"></i>Scadenza</span></div>';host.innerHTML=html}
+function eventColor(type){return ({Turno:'#8b45c6',Lavoro:'#ff9f1c',Personale:'#00a878',Scadenza:'#f04452'})[type]||'#1769aa'}
+function renderCalendars(){renderCalendarWidget('homeCalendar',false);renderCalendarWidget('agendaCalendar',false);const dayEvents=combinedCalendarEvents().filter(e=>eventOccursOn(e,selectedCalendarDate)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));const heading=$('selectedDayHeading');if(heading)heading.textContent='Impegni del '+dateFromISO(selectedCalendarDate).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const count=$('selectedDayCount');if(count)count.textContent=dayEvents.length+' impegni';fill('selectedDayEvents',dayEvents,eventNode,'Nessun impegno per questo giorno.');
+  $('homeDayHeading').textContent=selectedCalendarDate===todayISO()?'Impegni di oggi':dateFromISO(selectedCalendarDate).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  $('homeDayCount').textContent=dayEvents.length+' '+(dayEvents.length===1?'impegno':'impegni');
+  fill('todayEvents',dayEvents,eventNode,'Nessun impegno per questo giorno.');showDuplicateHint(dayEvents);}
+document.addEventListener('click',e=>{const day=e.target.closest('[data-calendar-date]');if(day){selectedCalendarDate=day.dataset.calendarDate;const d=dateFromISO(selectedCalendarDate);calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);renderCalendars();refreshFamilywall();return}const delta=e.target.closest('[data-month-delta]');if(delta){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+Number(delta.dataset.monthDelta),1);renderCalendars();refreshFamilywall();return}if(e.target.closest('[data-calendar-today]')){selectedCalendarDate=todayISO();const d=new Date();calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);renderCalendars();refreshFamilywall()}});
+function editEvent(ev){editingEventId=ev.id;$('eventTitle').value=ev.title;$('eventDate').value=ev.date;$('eventTime').value=ev.time||'';$('eventEndTime').value=ev.endTime||'';$('eventType').value=ev.type||'Personale';$('eventNote').value=ev.note||'';$('eventFormHeading').textContent='Modifica impegno';$('eventSubmitButton').textContent='Salva modifiche';$('cancelEventEdit').hidden=false;showTab('agenda');$('eventTitle').focus();window.scrollTo({top:0,behavior:'smooth'})}
+function resetEventForm(){editingEventId=null;$('eventForm').reset();$('eventFormHeading').textContent='Aggiungi impegno o turno';$('eventSubmitButton').textContent='Aggiungi in agenda';$('cancelEventEdit').hidden=true}
+$('cancelEventEdit').addEventListener('click',resetEventForm);
+function tickClock(){const d=new Date(),h=d.getHours(),m=d.getMinutes(),sec=d.getSeconds();$('clockDigital').textContent=[h,m,sec].map(v=>String(v).padStart(2,'0')).join(':');$('today').textContent=d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});const hand=(id,degrees,length)=>{const a=degrees*Math.PI/180,el=$(id);el.setAttribute('x1','50');el.setAttribute('y1','50');el.setAttribute('x2',String(50+Math.sin(a)*length));el.setAttribute('y2',String(50-Math.cos(a)*length))};hand('hourHand',(h%12)*30+m*.5+sec/120,23);hand('minuteHand',m*6+sec*.1,33);hand('secondHand',sec*6,38)}
+const tickGroup=$('clockTicks');for(let i=0;i<12;i++){const a=i*Math.PI/6;const x1=50+Math.sin(a)*37,y1=50-Math.cos(a)*37,x2=50+Math.sin(a)*41,y2=50-Math.cos(a)*41;tickGroup.insertAdjacentHTML('beforeend',`<line class="clock-tick" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`)}tickClock();setInterval(()=>{tickClock();const was=recoveryMode;evaluateRecoveryState();if(was!==recoveryMode)render();if(recoveryMode){$('recoveryToggle').textContent='✓ Recupero attivo · '+formatRemaining(recoveryRemaining())+' · Disattiva';$('recoveryBanner').textContent='Modalità recupero attiva · '+formatRemaining(recoveryRemaining())+' rimanenti. In evidenza solo urgenze, scadenze di oggi o arretrate e impegni fissi. Le altre attività sono temporaneamente nascoste.'}},1000);
+function render(){evaluateRecoveryState();let open=tasks.filter(t=>!t.done),priority=open.filter(t=>t.priority!=='normal');$('openCount').textContent=open.length;$('priorityCount').textContent=priority.length;let upcoming=combinedCalendarEvents().filter(e=>e.type==='Turno'&&e.date>=todayISO()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));$('shiftCount').textContent=upcoming.length;fill('nextShift',upcoming.slice(0,1),eventNode,'Nessun turno futuro inserito.');let sorted=[...open].sort((a,b)=>({urgent:0,high:1,normal:2}[a.priority]-{urgent:0,high:1,normal:2}[b.priority])||(a.date||'9999').localeCompare(b.date||'9999'));let selected=sorted.filter(t=>t.focusDate===todayISO());const visibleSelected=recoveryMode?selected.filter(t=>t.priority==='urgent'||(t.date&&t.date<=todayISO())):selected;fill('topTasks',visibleSelected,taskNode,recoveryMode?'Nessuna priorità urgente: puoi recuperare.':'Non hai ancora scelto le tue tre priorità. Vai in Attività e seleziona fino a tre.');let due=sorted.filter(t=>t.date&&t.date<=todayISO()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));let visibleDue=recoveryMode?due.filter(t=>t.priority==='urgent'||(t.date&&t.date<=todayISO())):due;fill('dueTasks',visibleDue.slice(0,7),taskNode,recoveryMode?'Nessuna urgenza o scadenza di oggi o arretrata: puoi concentrarti sul recupero.':'Nessuna attività scaduta o in scadenza oggi.');let todays=combinedCalendarEvents().filter(e=>eventOccursOn(e,todayISO())).sort((a,b)=>(a.time||'').localeCompare(b.time||''));const recoveryTasks=recoveryMode?sorted.filter(t=>t.priority==='urgent'||(t.date&&t.date<=todayISO())):sorted.concat(tasks.filter(t=>t.done));fill('allTasks',recoveryTasks,taskNode,recoveryMode?'Nessuna urgenza o scadenza di oggi o arretrata: le altre attività sono temporaneamente nascoste.':'Nessuna attività.');$('taskTotal').textContent=tasks.length+' totali · '+selected.length+'/3 priorità oggi';renderCalendars();$('recoveryToggle').textContent=recoveryMode?'✓ Recupero attivo · '+formatRemaining(recoveryRemaining())+' · Disattiva':'☾ Oggi recupero';$('recoveryBanner').style.display=recoveryMode?'block':'none';$('briefingSubtitle').textContent=recoveryMode?'Giornata alleggerita: prima le urgenze, il resto può aspettare.':'';$('greeting').textContent=recoveryMode?'Oggi si recupera.' :greetingForTime();renderDailyBriefing();renderFrizz()}
+function normalizeClock(value){const m=String(value??'').trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?$/);if(!m||Number(m[1])>23||Number(m[2])>59||(m[3]&&Number(m[3])>59))return '';return m[1].padStart(2,'0')+':'+m[2]}
+function normalizeCreatedAt(value){return typeof value==='string'&&Number.isFinite(Date.parse(value))?value:''}
+function normalizeTask(t){return {id:t.id||crypto.randomUUID(),title:t.title,date:t.date||t.due_date||'',priority:['normal','high','urgent'].includes(t.priority)?t.priority:'normal',done:!!(t.done??t.completed),focusDate:t.focusDate||t.focus_date||'',createdAt:normalizeCreatedAt(t.createdAt||t.created_at)}}
+function normalizeEvent(e){let note=String(e.note||'');let endTime=normalizeClock(e.endTime);const marker=note.match(/(?:^|\n)\[\[ADHDREADY_END:(\d{2}:\d{2}(?::\d{2})?)\]\]/);if(!endTime&&marker)endTime=normalizeClock(marker[1]);if(marker)note=note.replace(marker[0],'').trim();return {id:e.id||crypto.randomUUID(),title:e.title,date:e.date||'',time:normalizeClock(e.time),endTime,type:e.type||'Personale',note}}
+function storedEventNote(e){const n=String(e.note||'').trim();return (e.endTime?'[[ADHDREADY_END:'+e.endTime+']]'+(n?'\n':''):'')+n}
+async function persistTask(t){t=normalizeTask(t);tasks=tasks.map(x=>x.id===t.id?t:x);localSave();if(currentUser){const {error}=await sb.from('tasks').upsert({id:t.id,user_id:currentUser.id,title:t.title,priority:t.priority,due_date:t.date||null,completed:t.done,focus_date:t.focusDate||null});if(error)showMessage('Modifica salvata sul dispositivo, ma non sincronizzata: '+error.message,'Sincronizzazione da verificare')}}
+async function deleteTask(t){tasks=tasks.filter(x=>x.id!==t.id);localSave();if(currentUser){const {error}=await sb.from('tasks').delete().eq('id',t.id);if(error)showMessage('Eliminazione locale eseguita; cloud da verificare: '+error.message,'Attenzione')}}
+async function persistEvent(e){e=normalizeEvent(e);events=events.map(x=>x.id===e.id?e:x);localSave();if(currentUser){const {error}=await sb.from('events').upsert({id:e.id,user_id:currentUser.id,title:e.title,event_date:e.date,event_time:e.time||null,event_type:e.type,note:storedEventNote(e)||null});if(error)showMessage('Impegno salvato sul dispositivo, ma non sincronizzato: '+error.message,'Sincronizzazione da verificare')}}
+async function deleteEvent(e){events=events.filter(x=>x.id!==e.id);localSave();if(currentUser){const {error}=await sb.from('events').delete().eq('id',e.id);if(error)showMessage('Eliminazione locale eseguita; cloud da verificare: '+error.message,'Attenzione')}}
+$('taskForm').addEventListener('submit',async e=>{e.preventDefault();let t={id:crypto.randomUUID(),createdAt:new Date().toISOString(),title:$('taskTitle').value.trim(),date:$('taskDate').value,priority:$('taskPriority').value,done:false,focusDate:''};tasks.push(t);e.target.reset();localSave();if(currentUser)await persistTask(t)});
+$('quickTaskForm').addEventListener('submit',async e=>{e.preventDefault();const title=$('quickTaskTitle').value.trim();if(!title)return;let t={id:crypto.randomUUID(),createdAt:new Date().toISOString(),title,date:'',priority:'normal',done:false,focusDate:''};tasks.push(t);e.target.reset();localSave();if(currentUser)await persistTask(t)});
+$('eventForm').addEventListener('submit',async e=>{e.preventDefault();let v={id:editingEventId||crypto.randomUUID(),title:$('eventTitle').value.trim(),date:$('eventDate').value,time:$('eventTime').value,endTime:$('eventEndTime').value,type:$('eventType').value,note:$('eventNote').value.trim()};if(editingEventId){events=events.map(x=>x.id===editingEventId?v:x)}else events.push(v);selectedCalendarDate=v.date;const d=dateFromISO(v.date);calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);resetEventForm();localSave();evaluateRecoveryState();if(currentUser)await persistEvent(v)});
+$('mailForm').addEventListener('submit',async e=>{e.preventDefault();let t={id:crypto.randomUUID(),createdAt:new Date().toISOString(),title:'Email: '+$('mailTitle').value.trim(),date:$('mailDue').value,priority:$('mailPriority').value,done:false,focusDate:''};tasks.push(t);e.target.reset();localSave();if(currentUser)await persistTask(t);showTab('tasks')});
+
+function csvCell(value){const v=String(value??'');return '"'+v.replace(/"/g,'""')+'"'}
+function csvDate(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return '';const [y,m,d]=date.split('-');return `${Number(m)}/${Number(d)}/${y}`}
+function csvTime(time){if(!time)return '';const m=String(time).match(/^(\d{1,2}):(\d{2})/);return m?`${String(Number(m[1])).padStart(2,'0')}:${m[2]}`:''}
+function downloadText(filename,text,mime){const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function exportAgendaCSV(){
+  const header=['Subject','Start Date','Start Time','End Date','End Time','All Day Event','Description','Location','Private'];
+  const rows=[header];
+  [...events].sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))).forEach(ev=>{
+    const note=String(ev.note||'');
+    const locationMatch=note.match(/(?:^|\n)Luogo:\s*(.+)$/im);
+    const location=locationMatch?locationMatch[1].trim():'';
+    const description=('Tipo: '+(ev.type||'Personale')+(note.replace(/(?:^|\n)Luogo:\s*.+$/im,'').trim()?'\n'+note.replace(/(?:^|\n)Luogo:\s*.+$/im,'').trim():''));
+    const endDate=ev.endTime&&ev.time&&ev.endTime<=ev.time?(()=>{const d=dateFromISO(ev.date);d.setDate(d.getDate()+1);return csvDate(isoFromDate(d))})():csvDate(ev.date);
+    rows.push([ev.title,csvDate(ev.date),csvTime(ev.time),endDate,csvTime(ev.endTime),ev.time?'False':'True',description,location,'False']);
+  });
+  downloadText('med-assist-agenda.csv','\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+  $('csvStatus').textContent=`Esportati ${events.length} eventi in CSV.`;
+}
+function parseCSV(text){
+  text=text.replace(/^\uFEFF/,'');
+  const first=(text.split(/\r?\n/,1)[0]||'');let commas=0,semis=0,tabs=0,quoted=false;
+  for(let i=0;i<first.length;i++){if(first[i]==='"'){if(quoted&&first[i+1]==='"'){i++;continue}quoted=!quoted}else if(!quoted){if(first[i]===',')commas++;else if(first[i]===';')semis++;else if(first[i]==='\t')tabs++}}
+  const delimiter=tabs>commas&&tabs>semis?'\t':semis>commas?';':',';
+  const rows=[];let row=[],cell='',inQuotes=false;
+  for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(inQuotes&&text[i+1]==='"'){cell+='"';i++}else inQuotes=!inQuotes}else if(c===delimiter&&!inQuotes){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!inQuotes){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);row=[];cell=''}else cell+=c}
+  row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);return rows;
+}
+function headerKey(v){return String(v||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
+function parseCsvDate(value){
+  const v=String(value||'').trim();if(!v)return '';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;
+  let m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+  if(m){let a=Number(m[1]),b=Number(m[2]),y=m[3];let month,day;if(a>12){day=a;month=b}else{month=a;day=b}if(month>=1&&month<=12&&day>=1&&day<=31)return `${y}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`}
+  const d=new Date(v);if(!Number.isNaN(d.getTime()))return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return '';
+}
+function parseCsvTime(value){const v=String(value||'').trim();if(!v)return '';let m=v.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/i);if(!m)return '';let h=Number(m[1]),min=Number(m[2]);if(m[3]){if(h<1||h>12)return '';if(m[3].toUpperCase()==='PM'&&h<12)h+=12;if(m[3].toUpperCase()==='AM'&&h===12)h=0}if(h>23||min>59)return '';return `${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')}`}
+async function importAgendaCSV(file){
+  const rows=parseCSV(await file.text());if(rows.length<2)throw new Error('Il CSV è vuoto o non contiene eventi.');
+  const headers=rows[0].map(headerKey);const find=(...names)=>{for(const n of names){const i=headers.indexOf(headerKey(n));if(i>=0)return i}return -1};
+  const ix={title:find('Subject','Title','Summary','Oggetto'),date:find('Start Date','StartDate','Data inizio','Date'),time:find('Start Time','StartTime','Ora inizio','Time'),endTime:find('End Time','EndTime','Ora fine'),type:find('Type','Tipo'),note:find('Description','Descrizione','Note'),location:find('Location','Luogo'),allDay:find('All Day Event','AllDayEvent')};
+  if(ix.title<0||ix.date<0)throw new Error('Mancano le colonne obbligatorie Subject e Start Date.');
+  const get=(r,i)=>i<0?'':String(r[i]??'').trim();const imported=[];
+  for(const r of rows.slice(1)){
+    const title=get(r,ix.title),date=parseCsvDate(get(r,ix.date));if(!title||!date)continue;
+    let description=get(r,ix.note),type=get(r,ix.type)||'Personale';
+    const typeMatch=description.match(/^Tipo:\s*(Turno|Lavoro|Personale|Scadenza)\s*(?:\r?\n|$)/i);
+    if(typeMatch){type=typeMatch[1][0].toUpperCase()+typeMatch[1].slice(1).toLowerCase();description=description.slice(typeMatch[0].length).trim()}
+    let location=get(r,ix.location);let note=description;if(location)note+=(note?'\n':'')+'Luogo: '+location;
+    imported.push({id:crypto.randomUUID(),title,date,time:parseCsvTime(get(r,ix.time)),endTime:parseCsvTime(get(r,ix.endTime)),type:['Turno','Lavoro','Personale','Scadenza'].includes(type)?type:'Personale',note});
+  }
+  if(!imported.length)throw new Error('Non ho trovato righe con titolo e data validi.');
+  const key=e=>[e.title,e.date,e.time,e.type,e.note].map(v=>String(v||'').trim().toLowerCase()).join('|');
+  const existing=new Set(events.map(key));const unique=[];for(const ev of imported){const k=key(ev);if(!existing.has(k)){existing.add(k);unique.push(ev)}}
+  if(!unique.length){$('csvStatus').textContent='Nessun nuovo evento: quelli del file sono già presenti.';return}
+  events.push(...unique);localSave();
+  if(currentUser){const rowsToSave=unique.map(v=>({id:v.id,user_id:currentUser.id,title:v.title,event_date:v.date,event_time:v.time||null,event_type:v.type,note:storedEventNote(v)||null}));const {error}=await sb.from('events').upsert(rowsToSave);if(error){$('csvStatus').textContent='Importazione locale completata, ma sincronizzazione cloud da verificare: '+error.message;return}}
+  $('csvStatus').textContent=`Importati ${unique.length} nuovi eventi. ${imported.length-unique.length} duplicati ignorati.`;
+}
+$('importCsvButton').addEventListener('click',()=>$('csvPicker').click());
+$('exportCsvButton').addEventListener('click',exportAgendaCSV);
+$('csvPicker').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;$('csvStatus').textContent='Importazione in corso…';try{await importAgendaCSV(file)}catch(err){$('csvStatus').textContent='Importazione non riuscita: '+err.message}e.target.value=''});
+
+function exportData(){let blob=new Blob([JSON.stringify({tasks,events},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='med-assist-backup.json';a.click();URL.revokeObjectURL(a.href)}
+$('importPicker').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(Array.isArray(d.tasks)&&Array.isArray(d.events)){tasks=d.tasks.map(normalizeTask);events=d.events.map(normalizeEvent);localSave();if(currentUser)await migrateLocal();alert('Backup importato.')}else alert('File non valido.')}catch{alert('Impossibile leggere il backup.')}e.target.value=''});
+async function migrateLocal(){if(!currentUser||cloudBusy)return;cloudBusy=true;try{const taskRows=tasks.map(normalizeTask).map(t=>({id:t.id,user_id:currentUser.id,title:t.title,priority:t.priority,due_date:t.date||null,completed:t.done,focus_date:t.focusDate||null}));const eventRows=events.map(normalizeEvent).filter(e=>e.date).map(e=>({id:e.id,user_id:currentUser.id,title:e.title,event_date:e.date,event_time:e.time||null,event_type:e.type,note:storedEventNote(e)||null}));if(taskRows.length){const {error}=await sb.from('tasks').upsert(taskRows);if(error)throw error}if(eventRows.length){const {error}=await sb.from('events').upsert(eventRows);if(error)throw error}const [{data:rt,error:et},{data:re,error:ee}]=await Promise.all([sb.from('tasks').select('*').order('created_at'),sb.from('events').select('*').order('event_date')]);if(et)throw et;if(ee)throw ee;tasks=(rt||[]).map(t=>({id:t.id,title:t.title,date:t.due_date||'',priority:t.priority,done:t.completed,focusDate:t.focus_date||'',createdAt:normalizeCreatedAt(t.created_at)||normalizeCreatedAt(tasks.find(x=>x.id===t.id)?.createdAt)}));events=(re||[]).map(v=>normalizeEvent({id:v.id,title:v.title,date:v.event_date,time:v.event_time||'',type:v.event_type,note:v.note||''}));localSave();showMessage('Accesso attivo. Attività, priorità e agenda sincronizzate.','Cloud attivo')}catch(err){showMessage('Accesso effettuato, ma sincronizzazione non completata: '+(err.message||'errore'),'Da verificare')}finally{cloudBusy=false}}
+async function loadCloud(){if(!currentUser)return;try{const [{data:rt,error:et},{data:re,error:ee}]=await Promise.all([sb.from('tasks').select('*').order('created_at'),sb.from('events').select('*').order('event_date')]);if(et)throw et;if(ee)throw ee;const cloudTasks=(rt||[]).map(t=>({id:t.id,title:t.title,date:t.due_date||'',priority:t.priority,done:t.completed,focusDate:t.focus_date||'',createdAt:normalizeCreatedAt(t.created_at)||normalizeCreatedAt(tasks.find(x=>x.id===t.id)?.createdAt)}));const cloudEvents=(re||[]).map(v=>normalizeEvent({id:v.id,title:v.title,date:v.event_date,time:v.event_time||'',type:v.event_type,note:v.note||''}));const knownT=new Set(cloudTasks.map(x=>x.id)),knownE=new Set(cloudEvents.map(x=>x.id));const pendingT=tasks.filter(x=>!knownT.has(x.id)),pendingE=events.filter(x=>!knownE.has(x.id));tasks=[...cloudTasks,...pendingT];events=[...cloudEvents,...pendingE];evaluateRecoveryState();localSave();if(pendingT.length||pendingE.length){await migrateLocal()}else showMessage('Accesso attivo. Dati aggiornati dal cloud.','Cloud attivo')}catch(err){showMessage('Impossibile leggere i dati cloud: '+(err.message||'errore'),'Errore cloud')}}
+function gmailText(v,max){return typeof v==='string'?v.slice(0,max):''}
+function gmailNode(tag,cls,value,parent){
+  const n=document.createElement(tag);if(cls)n.className=cls;
+  n.textContent=value;if(parent)parent.append(n);return n;
+}
+function gmailDate(value){
+  const ms=Date.parse(value);
+  return Number.isFinite(ms)?new Intl.DateTimeFormat('it-IT',{
+    dateStyle:'short',timeStyle:'short',timeZone:'Europe/Rome'
+  }).format(new Date(ms)):'';
+}
+// These are transparent keyword signals, not an AI interpretation or a confirmed deadline.
+function gmailActionHint(m){
+  const t=(m.subject+' '+m.snippet).toLocaleLowerCase('it-IT');
+  if(/\b(?:conferma(?:re)?|confermate|adesione|rsvp)\b/u.test(t))return 'Possibile conferma richiesta';
+  if(/\b(?:scadenz[ae]|entro il|entro le|entro domani|entro oggi|termine ultimo)\b/u.test(t))return 'Possibile scadenza';
+  if(/\b(?:rispondere|risposta richiesta|riscontro|si richiede|si prega|compilare|inviare|trasmettere|obbligatori[oa])\b/u.test(t))return 'Possibile azione richiesta';
+  if(/\b(?:urgente|urgenti|urgenza)\b/u.test(t))return 'Possibile urgenza';
+  return '';
+}
+function normalizeGmail(raw){
+  if(!raw||typeof raw.id!=='string'||!/^[A-Za-z0-9_-]+$/.test(raw.id))return null;
+  return {id:raw.id,subject:gmailText(raw.subject,300)||'(Senza oggetto)',
+    sender:gmailText(raw.sender,250),snippet:gmailText(raw.snippet,300),
+    received_at:gmailText(raw.received_at,40),unread:raw.unread===true};
+}
+function gmailMessageNode(m){
+  const hint=gmailActionHint(m);
+  const el=document.createElement('article');
+  el.className='item gmail-message'+(m.unread?' unread':'')+(hint?' action':'');
+  const head=document.createElement('div');head.className='gmail-message-head';
+  gmailNode('strong','',m.subject,head);
+  if(m.unread)gmailNode('span','pill','Non letta',head);
+  const category=opsMailClass(m);gmailNode('span','pill '+(category==='urgent'?'urgent':category==='action'?'high':''),({urgent:'Possibile urgenza',action:'Da verificare',info:'Informativa',managed:'Promemoria creato'})[category],head);
+  el.append(head);
+  gmailNode('p','muted',[m.sender,gmailDate(m.received_at)].filter(Boolean).join(' · '),el);
+  if(hint){
+    const tags=document.createElement('div');tags.className='gmail-tags';
+    gmailNode('span','pill high',hint,tags);el.append(tags);
+  }
+  if(m.snippet)gmailNode('p','gmail-preview',m.snippet,el);
+  else gmailNode('p','muted','Anteprima non disponibile: apri Gmail per il messaggio completo.',el);
+  const actions=document.createElement('div');actions.className='task-actions';
+  const create=gmailNode('button','secondary','Prepara promemoria',actions);
+  create.type='button';
+  create.addEventListener('click',()=>{
+    if(!currentUser||currentUser.id!==gmailUser)return;
+    $('mailTitle').value=('Verifica: '+m.subject).slice(0,140);
+    $('mailDue').value='';
+    $('mailPriority').value=hint?'high':'normal';
+    gmailDraftPrefilled=true;
+    $('mailTitle').focus();
+    $('mailReminderPanel').scrollIntoView?.({behavior:'smooth',block:'start'});
+  });
+  el.append(actions);
+  return el;
+}
+function renderGmail(){
+  const connected=gmailUser&&currentUser?.id===gmailUser;
+  const config={
+    'signed-out':['Accesso richiesto','warn'],
+    'idle':['Da verificare','warn'],
+    'loading':['Aggiornamento','warn'],
+    'ready':['Collegato','ok'],
+    'missing-label':['Etichetta mancante','warn'],
+    'reconnect':['Ricollega Gmail','warn'],
+    'auth-error':['Accesso rifiutato','error'],
+    'error':['Da verificare','error']
+  };
+  const badge=connected?(config[gmailPhase]||config.idle):config['signed-out'];
+  for(const id of ['gmailBadge','gmailSettingsBadge']){
+    $(id).textContent=badge[0];$(id).className='pill gmail-status-pill '+badge[1];
+  }
+  const text=connected?gmailStatusText:'Accedi per leggere Gmail.';
+  for(const id of ['gmailMailStatus','gmailSettingsStatus']){
+    $(id).textContent=text;
+    $(id).classList.toggle('error',connected&&['auth-error','error'].includes(gmailPhase));
+  }
+  for(const id of ['gmailRefresh','gmailSettingsRefresh'])
+    $(id).disabled=!connected||!!gmailPending||gmailConnectBusy;
+  for(const id of ['gmailConnect','gmailSettingsConnect']){
+    $(id).disabled=!connected||gmailConnectBusy||!!gmailPending;
+    $(id).textContent=gmailConnectBusy?'Apertura Google…':gmailSyncAt||gmailPhase==='reconnect'?'Ricollega Gmail':'Collega Gmail';
+  }
+  const rows=connected?gmailRows:[];
+  const filtered=rows.filter(m=>gmailFilter==='all'||(gmailFilter==='unread'&&m.unread)||(gmailFilter==='action'&&['urgent','action'].includes(opsMailClass(m)))||(['urgent','info','managed'].includes(gmailFilter)&&opsMailClass(m)===gmailFilter));
+  $('gmailFilter').disabled=!connected;
+  $('gmailResultCount').textContent=rows.length?filtered.length+' di '+rows.length+' messaggi':'';
+  fill('gmailMessageList',filtered,gmailMessageNode,
+    !connected?'Accedi al tuo account per visualizzare le comunicazioni.':
+    gmailPhase==='ready'?(rows.length?'Nessun messaggio corrisponde al filtro.':'Nessun messaggio con etichetta ADHDready.'):
+    gmailPhase==='reconnect'?'Collega nuovamente Gmail dalle impostazioni.':
+    gmailPhase==='missing-label'?'Crea o verifica l’etichetta ADHDready nella casella dedicata.':
+    gmailPhase==='loading'?'Lettura in corso…':'Nessun messaggio da mostrare.');
+  $('gmailLimitInfo').hidden=!connected||!gmailMore;
+  renderDailyBriefing();
+}
+function resetGmail(userId){
+  if(gmailUser===userId)return;
+  gmailGeneration++;
+  gmailController?.abort();gmailController=null;gmailPending=null;
+  gmailUser=userId;gmailRows=[];gmailSyncAt=0;gmailMore=false;gmailConnectBusy=false;
+  gmailPhase=userId?'idle':'signed-out';
+  gmailStatusText=userId?'In attesa di sincronizzazione.':'Accedi per leggere Gmail.';
+  if(gmailDraftPrefilled){$('mailTitle').value='';$('mailDue').value='';$('mailPriority').value='normal';gmailDraftPrefilled=false;}
+  gmailFilter='all';$('gmailFilter').value='all';
+  renderGmail();
+}
+function gmailSetPhase(phase,message){
+  gmailPhase=phase;gmailStatusText=message;renderGmail();
+}
+function gmailRequestHeaders(session){
+  return {'Content-Type':'application/json',apikey:SUPABASE_KEY,
+    Authorization:'Bearer '+session.access_token};
+}
+async function refreshGmail(force=false){
+  if(!currentUser||gmailUser!==currentUser.id||gmailConnectBusy)return;
+  if(gmailPending)return gmailPending;
+  if(!force&&(['reconnect','auth-error','missing-label'].includes(gmailPhase)||
+    (gmailSyncAt&&Date.now()-gmailSyncAt<gmailFreshness)))return;
+  const generation=gmailGeneration,userId=currentUser.id;
+  const stillCurrent=()=>generation===gmailGeneration&&gmailUser===userId&&currentUser?.id===userId;
+  gmailController=new AbortController();
+  const controller=gmailController;
+  const timeout=setTimeout(()=>controller.abort(),45000);
+  gmailPhase='loading';gmailStatusText='Aggiornamento Gmail…'+(gmailSyncAt?' Ultimi dati ricevuti ancora visibili.':'');
+  const job=(async()=>{
+    try{
+      const {data,error}=await sb.auth.getSession();
+      if(!stillCurrent())return;
+      if(error||data.session?.user?.id!==userId||!data.session?.access_token){
+        gmailRows=[];gmailSyncAt=0;gmailMore=false;
+        gmailSetPhase('auth-error','Sessione non valida. Accedi nuovamente ad ADHDready.');return;
+      }
+      const response=await fetch(SUPABASE_URL+'/functions/v1/gmail-messages',{
+        method:'POST',headers:gmailRequestHeaders(data.session),body:'{}',
+        signal:controller.signal,cache:'no-store'
+      });
+      if(!stillCurrent())return;
+      if(response.status===409){
+        gmailRows=[];gmailMore=false;gmailSyncAt=0;
+        gmailSetPhase('reconnect','Autorizzazione Gmail da rinnovare. Premi Ricollega Gmail.');return;
+      }
+      if(response.status===401||response.status===403){
+        gmailRows=[];gmailMore=false;gmailSyncAt=0;
+        gmailSetPhase('auth-error','Accesso a Gmail non autorizzato per questa sessione.');return;
+      }
+      if(!response.ok)throw Error('Lettura Gmail non riuscita (HTTP '+response.status+').');
+      const result=await response.json();
+      if(!stillCurrent())return;
+      if(result.connected!==true||result.label!=='ADHDready'||
+         !Array.isArray(result.messages)||result.messages.length>20||
+         typeof result.label_found!=='boolean')throw Error('Risposta Gmail non valida.');
+      gmailRows=result.label_found?result.messages.map(normalizeGmail).filter(Boolean):[];
+      gmailRows.sort((a,b)=>b.received_at.localeCompare(a.received_at));
+      gmailSyncAt=Date.now();gmailMore=result.label_found&&!!result.has_more;
+      if(!result.label_found){gmailSetPhase('missing-label','Gmail collegato, etichetta ADHDready non trovata.');return;}
+      gmailSetPhase('ready','Sola lettura · ultimo aggiornamento '+new Date(gmailSyncAt).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'}));
+    }catch(error){
+      if(!stillCurrent())return;
+      gmailSetPhase('error',(error?.name==='AbortError'?'Tempo di lettura scaduto.':'Gmail temporaneamente non disponibile.')+
+        (gmailSyncAt?' Ultimi dati ricevuti ancora visibili.':' Riprova con Aggiorna email.'));
+    }finally{
+      clearTimeout(timeout);
+      if(stillCurrent()){gmailPending=null;gmailController=null;renderGmail();}
+    }
+  })();
+  gmailPending=job;renderGmail();return job;
+}
+async function connectGmail(){
+  if(!currentUser||gmailUser!==currentUser.id||gmailConnectBusy||gmailPending)return;
+  const generation=gmailGeneration,userId=currentUser.id;
+  const stillCurrent=()=>generation===gmailGeneration&&currentUser?.id===userId;
+  gmailConnectBusy=true;renderGmail();
+  try{
+    const {data,error}=await sb.auth.getSession();
+    if(!stillCurrent())return;
+    if(error||data.session?.user?.id!==userId||!data.session?.access_token)throw Error('Sessione non valida.');
+    const response=await fetch(SUPABASE_URL+'/functions/v1/gmail-oauth-start',{
+      method:'POST',headers:gmailRequestHeaders(data.session),body:'{}',cache:'no-store',
+      signal:AbortSignal.timeout(20000)
+    });
+    if(!stillCurrent())return;
+    if(!response.ok)throw Error('Avvio Gmail non riuscito.');
+    const result=await response.json();
+    if(!stillCurrent())return;
+    const url=new URL(result.authorization_url);
+    if(url.origin!=='https://accounts.google.com'||url.pathname!=='/o/oauth2/v2/auth')
+      throw Error('Indirizzo non valido.');
+    location.assign(url.href);
+  }catch{
+    if(stillCurrent())gmailSetPhase('error','Impossibile avviare il collegamento. Riprova.');
+  }finally{
+    if(stillCurrent()){gmailConnectBusy=false;renderGmail();}
+  }
+}
+function goBriefAgenda(){
+  selectedCalendarDate=todayISO();const d=dateFromISO(selectedCalendarDate);
+  calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);
+  showTab('agenda');
+}
+function briefMessageNode(m){
+  const box=document.createElement('div');box.className='briefing-message';
+  const hint=gmailActionHint(m);
+  gmailNode('strong','',m.subject,box);
+  if(m.received_at)gmailNode('p','muted','Ricevuta: '+gmailDate(m.received_at),box);
+  if(hint)gmailNode('span','pill high',hint,box);
+  if(m.snippet)gmailNode('p','',m.snippet.slice(0,200)+(m.snippet.length>200?'…':''),box);
+  return box;
+}
+let briefingRenderedDay='';
+function renderDailyBriefing(){
+  const day=todayISO();briefingRenderedDay=day;
+  $('dailyBriefDate').textContent=new Date().toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
+  const all=combinedCalendarEvents();
+  const todays=all.filter(e=>eventOccursOn(e,day)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const calendarNote=!currentUser?' · calendario locale':familywallBlocked||$('familywallStatus').className.includes('error')?' · FamilyWall da verificare':familywallPending.size?' · FamilyWall in aggiornamento':familywallSyncAt?'':' · FamilyWall in attesa';
+  $('dailyBriefAgenda').textContent=todays.length===1?'1 impegno oggi':todays.length+' impegni oggi';
+  const schedule=todays.slice(0,2).map(e=>(e.time?e.time+' · ':'')+e.title).join(' / ');
+  $('dailyBriefAgendaDetail').textContent=(schedule||'Nessun impegno caricato')+
+    (todays.length>2?' · Altri '+(todays.length-2):'')+calendarNote;
+  const open=tasks.filter(t=>!t.done);
+  const allowed=t=>!recoveryMode||t.priority==='urgent'||(t.date&&t.date<=day);
+  const selected=open.filter(t=>t.focusDate===day&&allowed(t));
+  const due=open.filter(t=>t.date&&t.date<=day&&allowed(t));
+  const overdue=due.filter(t=>t.date<day).length;
+  $('dailyBriefTasks').textContent=selected.length+'/3 priorità · '+due.length+' in scadenza o arretrate';
+  $('dailyBriefTasksDetail').textContent=(selected.map(t=>t.title).join(' / ')||
+    (recoveryMode?'Nessuna priorità urgente selezionata':'Nessuna priorità selezionata'))+
+    (overdue?' · '+overdue+' arretrate':'');
+  const next=all.filter(e=>e.type==='Turno'&&e.date>=day)
+    .sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))[0];
+  $('dailyBriefShift').textContent=next?next.title+' · '+dateLabel(next.date)+(next.time?' · '+next.time:''):
+    'Nessun turno futuro caricato'+calendarNote;
+  const active=currentUser&&currentUser.id===gmailUser;
+  const rows=active?gmailRows:[];
+  const signals=rows.filter(m=>gmailActionHint(m));
+  const unread=rows.filter(m=>m.unread);
+  $('dailyBriefMailTitle').textContent=rows.length?
+    (gmailMore?'Ultime '+rows.length:rows.length+' email')+' · '+unread.length+' non lette':'Comunicazioni di lavoro';
+  const summary=signals.length?signals.length+' possibili azioni da verificare.':rows.length?'Nessuna richiesta riconosciuta dalle parole chiave.':'';
+  $('dailyBriefMailStatus').textContent=active?
+    (summary?summary+' ':'')+gmailStatusText:'Accedi per leggere Gmail.';
+  const suggestions=[...signals,...unread.filter(m=>!signals.includes(m))];
+  if(!recoveryMode&&suggestions.length<3)
+    suggestions.push(...rows.filter(m=>!suggestions.includes(m)));
+  const list=$('dailyBriefMailList');list.replaceChildren();
+  for(const m of suggestions.slice(0,recoveryMode?1:3))list.append(briefMessageNode(m));
+  renderOps();
+}
+for(const id of ['gmailRefresh','gmailSettingsRefresh'])$(id).addEventListener('click',()=>refreshGmail(true));
+for(const id of ['gmailConnect','gmailSettingsConnect'])$(id).addEventListener('click',connectGmail);
+$('gmailFilter').addEventListener('change',()=>{gmailFilter=$('gmailFilter').value;renderGmail()});
+$('dailyBriefAgendaButton').addEventListener('click',goBriefAgenda);
+$('mailForm').addEventListener('submit',()=>{gmailDraftPrefilled=false});
+setInterval(()=>{if(!document.hidden)refreshGmail()},gmailFreshness);
+setInterval(()=>{if(!document.hidden){if(briefingRenderedDay!==todayISO())render();else renderOps()}},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshGmail()});
+window.addEventListener('pagehide',()=>{
+  gmailGeneration++;gmailController?.abort();gmailController=null;gmailPending=null;
+  gmailRows=[];gmailSyncAt=0;gmailMore=false;gmailConnectBusy=false;
+  if(gmailDraftPrefilled){$('mailTitle').value='';$('mailDue').value='';gmailDraftPrefilled=false;}
+  gmailPhase=gmailUser?'idle':'signed-out';
+  gmailStatusText=gmailUser?'In attesa di aggiornamento.':'Accedi per leggere Gmail.';
+  renderGmail();
+});
+window.addEventListener('pageshow',event=>{if(event.persisted)refreshGmail(true)});
+// Frizz 2.0: local, explainable recommendations. No new backend, no external AI calls.
+function opsDayOffset(day,offset){const d=dateFromISO(day);d.setDate(d.getDate()+offset);return isoFromDate(d)}
+function opsNorm(text){return String(text||'').normalize('NFC').trim().toLocaleLowerCase('it-IT').replace(/\s+/g,' ')}
+function opsFingerprint(text){ // A local comparison key, NOT a security credential or anonymization.
+  let a=2166136261,b=0x9e3779b9;for(const c of String(text)){a=Math.imul(a^c.codePointAt(0),16777619);b=Math.imul(b^c.codePointAt(0),2246822519)}return (a>>>0).toString(36)+'-'+(b>>>0).toString(36);
+}
+function opsStorageKey(){return 'adhdready_frizz3_choices_'+opsFingerprint(opsOwner||'local')}
+function opsSwitchOwner(user){if(opsOwner===user)return;opsOwner=user;frizzMemory=memoryNew(user);opsReady=false;opsChoices={};opsLastKey='';opsLastCandidates=[];opsClearDraft();$('opsFeedback').textContent='';if(user){try{const raw=JSON.parse(localStorage.getItem(opsStorageKey())||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw))for(const [k,v] of Object.entries(raw).slice(0,1000)){if(v&&['snooze','ignore','accepted'].includes(v.kind)&&typeof v.until==='string'&&v.until>=todayISO())opsChoices[k]=v}}catch{}}memoryRender()}
+function opsSaveChoices(){if(!opsOwner)return;try{const day=todayISO();opsChoices=Object.fromEntries(Object.entries(opsChoices).filter(([,v])=>v.until>=day).slice(-1000));localStorage.setItem(opsStorageKey(),JSON.stringify(opsChoices))}catch{}}
+function opsChoice(c){const v=opsChoices[opsFingerprint(c.key)];return v&&v.until>=todayISO()?v.kind:''}
+function opsMark(c,kind){const day=todayISO(),until=kind==='snooze'?day:opsDayOffset(day,kind==='ignore'?30:365);opsChoices[opsFingerprint(c.key)]={kind,until};opsSaveChoices();memoryMark(c,kind,until)}
+function opsTitleForMail(m){return 'Email: '+('Verifica: '+m.subject).slice(0,140)}
+function opsKnownTitle(title){const key=opsNorm(title);return tasks.some(t=>opsNorm(t.title)===key)}
+function opsMailCandidate(m){const hint=gmailActionHint(m);if(!hint)return null;
+  const urgency=/\b(?:urgente|urgenti|urgenza|entro oggi|entro le|termine ultimo)\b/u.test(opsNorm(m.subject+' '+m.snippet));
+  // Keyword signal only: do not infer a deadline from a meeting date or from a truncated message.
+  return {key:'mail:'+m.id,kind:'mail',title:opsTitleForMail(m),display:m.subject,reason:urgency?'Possibile urgenza · verifica l’email originale':hint+' · verifica l’email originale',source:'Gmail',urgent:urgency,rank:urgency?20:50,priority:urgency?'urgent':'high',date:'',stamp:m.received_at||''};
+}
+function opsMailClass(m){const c=opsMailCandidate(m);if(opsKnownTitle(opsTitleForMail(m))||(c&&opsChoice(c)==='accepted'))return 'managed';if(!c)return 'info';return c.urgent?'urgent':'action'}
+function opsFrizzKind(raw){
+  const original=opsNorm(raw).replace(/^(?:[\s*•\-–]+|\d+[.)]\s*)+/u,'');
+  const text=original.replace(/^(?:priorità|azione|attività|promemoria|importante|urgente)\s*:\s*/u,'').replace(/^oggi\s*:\s*/u,'');
+  const urgency=/\b(?:urgente|urgenti|urgenza|entro oggi|entro le|termine ultimo|scade oggi|scadut[oaie])\b/u.test(original)&&!/\bnon\s+urgente\b/u.test(original);
+  const optional=/\b(?:facoltativ[oaie]|opzional[ei]|se (?:hai|c'è|rimane) tempo|se vuoi|produttività aggiuntiva|non urgente|senza urgenza)\b/u.test(text);
+  // Passive reminders, recovery/rest and statements of context must not fill a priority slot.
+  const context=/^(?:tenere (?:presente|a mente|conto)|ricordar(?:e|si)|ricordati|ricorda|da ricordare|riposo|riposare|rilassarsi|recupero|giornata|oggi|domani|turno|notte|nessun|nessuna|attenzione|nota)\b/u.test(text)||/^recuperare(?:\s*[:–-]|\s+(?:energie|sonno|riposo|forze))\b/u.test(text)||/^recuperare(?:$|\s*[:–-]|\s+(?:il\s+)?(?:sonno|riposo|energie|forze)\b)/u.test(text);
+  if(context)return {kind:'info',urgent:urgency};
+  // Missing/ambiguous verbs are treated as context, never promoted just to reach three.
+  const action=/^(?:preparare|prepara|completare|completa|concludere|terminare|inviare|invia|rispondere|rispondi|confermare|conferma|contattare|contatta|telefonare|chiamare|chiama|scrivere|scrivi|studiare|studia|ripassare|ripassa|rivedere|rivedi|revisionare|controllare|controlla|verificare|verifica|compilare|compila|consegnare|consegna|prenotare|prenota|pagare|paga|acquistare|comprare|ritirare|portare|organizzare|organizza|pianificare|pianifica|aggiornare|aggiorna|sistemare|sistema|recuperare|richiedere|richiedi|leggere|leggi|incontrare|partecipare|fare|fai|caricare|scaricare|prenotarsi|iscriversi|iscrivere|raccogliere|cercare|scegliere|decidere|consultare|salvare|stampare|eseguire|dedicare|iniziare|proseguire|svolgere)\b/u.test(text);
+  return action?{kind:optional&&!urgency?'optional':'action',urgent:urgency}:{kind:'info',urgent:urgency};
+}
+function opsFrizzInfo(day){
+  if(!currentUser||currentUser.id!==frizzUser||frizzDay!==day||!frizzRecord)return [];
+  return frizzRecord.priorities.map(text=>({text,...opsFrizzKind(text)})).filter(item=>item.kind==='info'&&(!recoveryMode||frizzRevealed||item.urgent));
+}
+function opsAgendaGroups(list){const groups=new Map();for(const e of list){const key=JSON.stringify([opsNorm(e.title),e.date||'',normalizeClock(e.time)]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e)}return [...groups.values()];}
+function showDuplicateHint(list){
+  const similar=opsAgendaGroups(list).filter(g=>g.length>1);const text=similar.length?(similar.length===1?'Possibili duplicati: '+similar[0].length+' voci simili per «'+similar[0][0].title+'».':similar.length+' gruppi di impegni simili: verifica prima di eliminare.')+' Le voci originali sono conservate.':'';
+  for(const id of ['homeDuplicateHint','agendaDuplicateHint']){const el=$(id);el.textContent=text;el.hidden=!similar.length;}
+}
+function opsTaskReview(t,day){
+  const text=opsNorm(t.title),relative=text.match(/\b(oggi|domani|dopodomani|ieri)\b/u);
+  if(!relative)return '';
+  const created=normalizeCreatedAt(t.createdAt);
+  if(!created)return t.date&&t.date<day?'Riferimento temporale relativo e attività arretrata: verifica se è ancora attuale.':'';
+  const createdDay=isoFromDate(new Date(created));if(createdDay>=day)return '';
+  const offset={ieri:-1,oggi:0,domani:1,dopodomani:2}[relative[1]],target=opsDayOffset(createdDay,offset);
+  if(target>day)return '';
+  // Match a shift conservatively by type, day and title; the match is advisory only.
+  const shiftWord=/\b(mattin\w*|pomeriggi\w*|nott\w*)\b/u.exec(text);
+  const prepares=/\b(?:preparare|prepararsi|prepara)\b/u.test(text)&&/\bturno\b/u.test(text);
+  if(prepares&&shiftWord&&target===day){const prefix=shiftWord[1].startsWith('mattin')?'mattin':shiftWord[1].startsWith('pomeriggi')?'pomeriggi':'nott';const started=combinedCalendarEvents().some(e=>e.type==='Turno'&&e.date===target&&opsNorm(e.title).includes(prefix)&&(opsEventInterval(e)?.start??Infinity)<=Date.now());if(started)return 'Da rivalutare: il turno a cui sembra riferirsi è già iniziato. Controlla se puoi completare o correggere il promemoria.'}
+  return 'Da rivalutare: nel titolo compare «'+relative[1]+'» e l’attività è stata creata il '+dateLabel(createdDay)+'. Verifica il riferimento temporale.';
+}
+function opsCandidates(day){const tomorrow=opsDayOffset(day,1),out=[];
+  for(const t of tasks){if(t.done||!t.title)continue;const pinned=t.focusDate===day,overdue=!!t.date&&t.date<day,due=!!t.date&&t.date===day;
+    const urgent=t.priority==='urgent'||due||overdue;
+    const reason=overdue?'Scaduta · '+dateLabel(t.date):due?'In scadenza oggi':t.priority==='urgent'?'Contrassegnata come urgente':pinned?'Scelta da te per oggi':t.priority==='high'?'Priorità alta':t.date?'Programmabile · '+dateLabel(t.date):'Senza scadenza';
+    const review=opsTaskReview(t,day);const rank=pinned?0:overdue?10:due?12:t.priority==='urgent'?15:t.priority==='high'&&(!t.date||t.date<=tomorrow)?40:100;
+    out.push({key:'task:'+t.id,kind:'task',taskId:t.id,title:t.title,display:t.title,reason,source:'Attività',urgent,pinned,rank,priority:t.priority,date:t.date||'',review});
+  }
+  if(currentUser?.id===gmailUser){for(const m of gmailRows){const c=opsMailCandidate(m);if(c&&opsMailClass(m)!=='managed')out.push(c)}}
+  if(currentUser?.id===frizzUser&&frizzDay===day&&frizzRecord){for(const title of frizzRecord.priorities){const classification=opsFrizzKind(title),shortTitle=title.slice(0,140);if(classification.kind==='info'||opsKnownTitle(shortTitle))continue;const optional=classification.kind==='optional',urgent=classification.urgent;out.push({key:'frizz:'+opsNorm(title),kind:'frizz',title:shortTitle,display:title,reason:optional?'Proposta facoltativa · non essenziale oggi':urgent?'Possibile urgenza suggerita da Frizz · verifica':'Proposta del briefing · da verificare',source:'Frizz',urgent,rank:optional?100:urgent?25:60,priority:optional?'normal':urgent?'urgent':'high',date:''})}}
+  const ctx=memoryContext();for(const c of out){const weight=memoryWeight(c,ctx);if(weight)c.reason+=' · Memoria: '+(weight<0?'favorita':'meno prioritaria')+' (preferenza o scelte precedenti)'}
+  const used=new Set();return out.sort((a,b)=>memoryOrder(a,b,ctx)||(a.date||'9999').localeCompare(b.date||'9999')||(b.stamp||'').localeCompare(a.stamp||'')||a.key.localeCompare(b.key)).filter(c=>{const key=opsNorm(c.title);if(used.has(key))return false;used.add(key);return true});
+}
+function opsSelection(day){const all=opsCandidates(day);const visible=all.filter(c=>{const choice=opsChoice(c);return choice!=='accepted'&&(c.urgent||c.pinned||!choice)});
+  const eligible=visible.filter(c=>c.rank<100&&(!recoveryMode||c.urgent));const main=eligible.slice(0,3);
+  const overflow=visible.filter(c=>c.urgent&&!main.includes(c));
+  const later=visible.filter(c=>!c.urgent&&!main.includes(c));
+  const hidden=all.filter(c=>!c.urgent&&!c.pinned&&['ignore','snooze'].includes(opsChoice(c))).length;
+  return {main,overflow,later,hidden,all};
+}
+function opsEventInterval(e){const clock=normalizeClock(e.time);if(!e.date||!clock)return null;const start=Date.parse(e.date+'T'+clock+':00');if(!Number.isFinite(start))return null;
+  let end=NaN;if(e.type==='Turno'&&isNightShift(e)){const nightEnd=shiftEndDateTime(e);if(nightEnd)end=nightEnd.getTime()}
+  if(!Number.isFinite(end)&&Number.isFinite(e.endTimestamp))end=e.endTimestamp;
+  if(!Number.isFinite(end)&&normalizeClock(e.endTime)){end=Date.parse((e.endDate||e.date)+'T'+normalizeClock(e.endTime)+':00');if(!e.endDate&&end<=start){const d=new Date(end);d.setDate(d.getDate()+1);end=d.getTime()}}
+  return {event:e,start,end:Number.isFinite(end)&&end>start?end:null};
+}
+function opsCalendar(day){const all=combinedCalendarEvents(),now=Date.now(),dayStart=Date.parse(day+'T00:00:00'),dayEnd=Date.parse(opsDayOffset(day,1)+'T00:00:00');
+  const intervals=all.map(opsEventInterval).filter(Boolean).sort((a,b)=>a.start-b.start);
+  const todayTimed=intervals.filter(x=>x.start<dayEnd&&(x.end??x.start)>=dayStart);
+  const todayEvents=all.filter(e=>eventOccursOn(e,day));for(const x of todayTimed)if(!todayEvents.some(e=>e.id===x.event.id)&&(!x.end||x.end>dayStart))todayEvents.push(x.event);todayEvents.sort((a,b)=>(a.time||'').localeCompare(b.time||''));const shifts=todayEvents.filter(e=>e.type==='Turno');
+  for(const x of todayTimed)if(x.event.type==='Turno'&&!shifts.includes(x.event))shifts.push(x.event);
+  const shift=shifts.find(e=>{const x=opsEventInterval(e);return x&&x.start<=now&&x.end&&x.end>now})||shifts.find(e=>e.date>=day)||null;
+  const type=recoveryMode?'Giornata di recupero':shift?(/notte|notturn/i.test(shift.title)?'Turno notturno':/mattin/i.test(shift.title)?'Turno mattutino':/pomeriggio|pomeridian/i.test(shift.title)?'Turno pomeridiano':'Giornata di turno'):familywallSyncAt?'Oggi nessun turno in agenda':'Turno da verificare';
+  const current=todayTimed.filter(x=>x.start<=now&&x.end&&x.end>now);
+  const next=intervals.find(x=>x.start>=now);const nextShift=intervals.find(x=>x.start>=now&&x.event.type==='Turno');
+  const conflicts=[];const timed=todayTimed.filter(x=>x.end&&x.end>now);
+  for(let i=0;i<timed.length;i++){for(let j=i+1;j<timed.length&&timed[j].start<timed[i].end;j++){if(timed[i].start<timed[j].end&&timed[i].event.id!==timed[j].event.id&&!(timed[i].start===timed[j].start&&timed[i].end===timed[j].end&&opsNorm(timed[i].event.title)===opsNorm(timed[j].event.title)))conflicts.push([timed[i].event,timed[j].event]);if(conflicts.length>=20)break}if(conflicts.length>=20)break}
+  const description=recoveryMode?'Proteggiamo il recupero; restano visibili le scadenze di oggi e le urgenze.':shift?'Organizziamo le priorità tenendo conto del turno.':'Partiamo dagli impegni già fissati e da ciò che richiede davvero attenzione.';
+  const label=x=>x.event.title+' · '+(x.event.date===day?'oggi':dateLabel(x.event.date))+' · '+normalizeClock(x.event.time);
+  const futureUntimed=all.filter(e=>!e.time&&e.date>day).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const useTimed=next&&(!futureUntimed||next.event.date<=futureUntimed.date);const nextEvent=useTimed?next.event:futureUntimed;
+  const untimedLabel=e=>e.title+' · '+(e.date===day?'oggi':dateLabel(e.date))+(e.source==='familywall'?' · Tutto il giorno':' · Orario da definire');
+  const nextOther=useTimed?label(next):futureUntimed?untimedLabel(futureUntimed):'Nessun prossimo impegno programmato nei dati caricati.';
+  const nextShiftUntimed=all.filter(e=>e.type==='Turno'&&!e.time&&e.date>=day).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const useTimedShift=nextShift&&(!nextShiftUntimed||nextShift.event.date<=nextShiftUntimed.date);const shiftEvent=useTimedShift?nextShift.event:nextShiftUntimed;
+  const sameNext=!!nextEvent&&!!shiftEvent&&nextEvent.id===shiftEvent.id;
+  const groups=opsAgendaGroups(todayEvents);const untimed=todayEvents.filter(e=>!e.time).length,allDay=todayEvents.filter(e=>!e.time&&e.source==='familywall').length;
+  return {type,description,nextTimed:next?{date:next.event.date,start:next.start}:null,next:nextOther,current:current.length?current.map(x=>x.event.title).join(' · '):'',nextShift:useTimedShift?label(nextShift):nextShiftUntimed?untimedLabel(nextShiftUntimed):'Nessun prossimo turno caricato.',sameNext,hasUntimed:untimed>0,todayGroups:groups,todayCount:todayEvents.length,untimed,allDay,conflicts};
+}
+function opsNode(tag,cls,text,container){const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;if(container)container.append(n);return n}
+function opsButton(parent,label,fn,secondary=true){const b=opsNode('button',secondary?'secondary':'',label,parent);b.type='button';b.addEventListener('click',fn);return b}
+function opsCurrent(c){return !!currentUser&&opsReady&&currentUser.id===opsOwner&&opsLastCandidates.some(x=>x.key===c.key)}
+function opsClearDraft(){opsDraft=null;for(const id of ['opsDraftTitle','opsDraftDue','opsDraftSource'])$(id).value='';$('opsDraftForm').hidden=true;$('opsDraftPriority').value='high';$('opsDraftFocus').checked=false;$('opsDraftHeading').textContent='Conferma la proposta';$('opsDraftSubmit').textContent='Crea attività';}
+function opsStartDraft(c){if(!opsCurrent(c))return;opsClearDraft();opsDraft={c,owner:opsOwner,mode:'create'};$('opsDraftForm').hidden=false;$('opsDraftTitle').value=c.title.slice(0,160);$('opsDraftSource').value=c.source;$('opsDraftDue').value=c.date||'';$('opsDraftPriority').value=c.priority||'high';$('opsDraftFocus').checked=false;$('opsDraftTitle').focus();$('opsDraftForm').scrollIntoView?.({behavior:'smooth',block:'nearest'});}
+function opsStartTaskReview(c){if(!opsCurrent(c))return;const t=tasks.find(x=>x.id===c.taskId&&!x.done);if(!t)return;opsClearDraft();opsDraft={c,owner:opsOwner,mode:'edit',taskId:t.id};$('opsDraftHeading').textContent='Rivedi attività';$('opsDraftSubmit').textContent='Salva modifiche';$('opsDraftForm').hidden=false;$('opsDraftSource').value='Attività';$('opsDraftTitle').value=t.title;$('opsDraftDue').value=t.date||'';$('opsDraftPriority').value=t.priority;$('opsDraftFocus').checked=t.focusDate===todayISO();$('opsDraftTitle').focus();$('opsDraftForm').scrollIntoView?.({behavior:'smooth',block:'nearest'});}
+function opsFeedback(text){$('opsFeedback').textContent=text;}
+function opsCard(c,compact=false){const el=opsNode('article','ops-card '+(c.urgent?'ops-urgent':c.pinned?'ops-confirmed':c.rank>=100?'ops-later':'ops-important'),'');
+  const head=opsNode('div','ops-card-head','',el);opsNode('span','ops-source',c.source,head);opsNode('span','ops-tag',c.pinned?'Confermata':c.urgent?(c.kind!=='task'?'Da verificare':'Urgente'):c.rank>=100?'Programmabile':'Suggerita',head);
+  opsNode('strong','ops-title',c.display,el);opsNode('p','muted ops-reason',c.reason,el);if(c.review)opsNode('p','ops-review-hint',c.review,el);
+  const actions=opsNode('div','ops-actions','',el);
+  if(c.kind==='task'){
+    const t=tasks.find(t=>t.id===c.taskId&&!t.done);if(t){
+      const complete=opsButton(actions,'✓ Completa',()=>{if(!opsCurrent(c))return;const live=tasks.find(x=>x.id===t.id&&!x.done);if(!live)return;if(opsDraft?.taskId===live.id)opsClearDraft();persistTask({...live,done:true,focusDate:''});opsFeedback('Attività completata.');},false);complete.classList.toggle('ops-done-button',true);
+      if(!c.pinned){const b=opsButton(actions,'☆ Priorità',()=>{if(!opsCurrent(c))return;const count=tasks.filter(x=>!x.done&&x.focusDate===todayISO()).length;if(count>=3){opsFeedback('Hai già tre priorità confermate. Modificale in Attività.');return}const live=tasks.find(x=>x.id===t.id&&!x.done);if(!live)return;persistTask({...live,focusDate:todayISO()});opsFeedback('Priorità confermata.');});b.disabled=tasks.filter(x=>!x.done&&x.focusDate===todayISO()).length>=3;b.title='Conferma tra le tre priorità di oggi';}
+      const review=opsButton(actions,'Rivedi',()=>opsStartTaskReview(c));review.title='Modifica titolo, scadenza o priorità solo dopo conferma';
+    }
+  }else{const approve=opsButton(actions,'✓ Approva…',()=>opsStartDraft(c),false);approve.title='Rivedi titolo e scadenza prima di creare l’attività';}
+  if(!c.urgent&&!c.pinned&&(!compact||c.kind!=='task')){opsButton(actions,'◷ Rimanda',()=>{if(!opsCurrent(c))return;opsMark(c,'snooze');if(opsDraft?.c.key===c.key)opsClearDraft();opsFeedback('Suggerimento rinviato. Le scadenze non sono state modificate.');renderOps()});if(c.kind!=='task')opsButton(actions,'✕ Ignora',()=>{if(!opsCurrent(c))return;opsMark(c,'ignore');if(opsDraft?.c.key===c.key)opsClearDraft();opsFeedback('Suggerimento nascosto per 30 giorni. Verifica lo stato della memoria cloud.');renderOps()});}
+  return el;
+}
+function headerTimeRemaining(start){
+  const minutes=Math.max(0,Math.ceil((start-Date.now())/60000));
+  if(minutes===0)return 'Adesso';
+  if(minutes<60)return 'Tra '+minutes+' min';
+  const days=Math.floor(minutes/1440),hours=Math.floor((minutes%1440)/60),mins=minutes%60;
+  return 'Tra '+(days?days+' g '+hours+' h':hours+' h'+(mins?' '+mins+' min':''));
+}
+function renderHeaderContext(cal){
+  const button=$('headerNextButton'),next=$('headerNextCountdown'),when=$('headerNextWhen'),day=$('headerDay'),label=$('headerDayType');
+  button.dataset.date='';button.disabled=!!currentUser&&!cal;
+  if(!cal){
+    next.textContent=currentUser?'Caricamento…':'Accedi per l’agenda';
+    when.textContent=currentUser?'In attesa dei dati':'Apri impostazioni account';
+    label.textContent='Da sincronizzare';day.dataset.state='unknown';return;
+  }
+  const unknown=cal.type==='Turno da verificare'||(!recoveryMode&&cal.type==='Oggi nessun turno in agenda'&&(!familywallSyncAt||familywallBlocked||$('familywallStatus').className.includes('error')));
+  label.textContent=unknown?'Turno da verificare':cal.type==='Oggi nessun turno in agenda'?'Nessun turno in agenda':cal.type;
+  day.dataset.state=recoveryMode?'recovery':unknown?'unknown':'planned';
+  const checkCalendar=!familywallSyncAt||familywallBlocked||$('familywallStatus').className.includes('error');
+  if(!cal.nextTimed){
+    next.textContent='Nessun orario futuro caricato';
+    when.textContent=checkCalendar?'Calendario da verificare':'Apri agenda';return;
+  }
+  const d=new Date(cal.nextTimed.start),clock=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const date=cal.nextTimed.date;
+  next.textContent=headerTimeRemaining(cal.nextTimed.start);
+  when.textContent=(date===todayISO()?'Oggi':date===opsDayOffset(todayISO(),1)?'Domani':dateLabel(date))+' · '+clock+(checkCalendar?' · Dati da verificare':'');
+  button.dataset.date=date;
+}
+$('brandHome').addEventListener('click',()=>{showTab('home');window.scrollTo({top:0,behavior:'smooth'})});
+$('headerNextButton').addEventListener('click',()=>{
+  if(!currentUser){showTab('settings');window.scrollTo({top:0,behavior:'smooth'});return}
+  if(!opsReady||currentUser.id!==opsOwner)return;
+  selectedCalendarDate=$('headerNextButton').dataset.date||todayISO();
+  const d=dateFromISO(selectedCalendarDate);calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);
+  showTab('agenda');window.scrollTo({top:0,behavior:'smooth'});
+});
+// Frizz 3.8: explainable preference learning, not a language model.
+// This memory stores comparison keys and categories, never subjects, snippets or event titles.
+function memoryNew(owner){return {owner,phase:owner?'loading':'offline',rows:[],pending:new Map(),queue:Promise.resolve(),busy:0,last:0,readQueued:false,limit:false,error:'',visible:15}}
+function memoryCurrent(st){return st===frizzMemory&&!!st.owner&&currentUser?.id===st.owner&&opsOwner===st.owner}
+function memoryCategories(){return {email:'Email e comunicazioni',studio:'Studio e formazione',organizzazione:'Organizzazione',altro:'Altre proposte'}}
+function memoryCategory(c){if(c.kind==='mail')return 'email';const t=opsNorm(c.title);
+  if(/\b(?:studi\w*|ripass\w*|concorso|formazione|lezion\w*|esame|tesi)\b/u.test(t))return 'studio';
+  if(/\b(?:organizz\w*|pianific\w*|turn\w*|prenot\w*|prepar\w*|appuntament\w*)\b/u.test(t))return 'organizzazione';
+  return 'altro';
+}
+function memoryContext(){if(recoveryMode)return 'recupero';const type=opsCalendar(todayISO()).type;
+  return {'Turno mattutino':'mattina','Turno pomeridiano':'pomeriggio','Turno notturno':'notte','Giornata di turno':'turno','Oggi nessun turno in agenda':familywallSyncAt&&!familywallBlocked&&!$('familywallStatus').className.includes('error')?'libero':'incerto'}[type]||'incerto';
+}
+function memoryContextLabel(ctx){return {mattina:'Mattina',pomeriggio:'Pomeriggio',notte:'Notte',recupero:'Recupero',turno:'Turno',libero:'Senza turno in agenda',incerto:'Turno da verificare',tutti:'Tutte le giornate'}[ctx]||'Da verificare'}
+function memoryDecisionLabel(decision){return {accepted:'Approvata',ignore:'Ignorata',snooze:'Rimandata',prefer:'Favorisci',neutral:'Neutra',reduce:'Riduci'}[decision]||''}
+function memoryApplyChoices(st){
+  if(!memoryCurrent(st))return;
+  const day=todayISO(),rows=new Map(st.rows.map(r=>[r.memory_key,r]));
+  for(const [k,r] of st.pending){if(r)rows.set(k,r);else rows.delete(k)}
+  opsChoices={};
+  for(const r of rows.values())if(r.memory_key.startsWith('d:')&&r.expires_on>=day)opsChoices[r.memory_key.slice(2)]={kind:r.decision,until:r.expires_on};
+  opsSaveChoices();
+}
+function memoryRender(){
+  const st=frizzMemory,active=memoryCurrent(st),panel=$('memoryControls');
+  panel.hidden=!active; $('memoryAccess').hidden=active;
+  $('memoryBriefButton').hidden=!active;
+  const status=!active?'Accedi per la memoria di Frizz.':st.busy?'Sincronizzazione…':st.error?'Memoria da verificare · '+st.error:st.phase==='ready'?'Memoria cloud sincronizzata'+(st.limit?' · ultimi 1.000 record':''):'In attesa della prima sincronizzazione.';
+  $('memoryStatus').textContent=status;$('memoryBriefStatus').textContent=active?(st.error?'Memoria da verificare':st.phase==='ready'?'Memoria attiva':st.busy?'Memoria in aggiornamento':'Memoria in attesa'):'';
+  $('memoryRetry').disabled=!!st.busy;$('memoryReset').disabled=!!st.busy||st.phase!=='ready';
+  if(!active){$('memoryPreferences').replaceChildren();$('memoryHistory').replaceChildren();$('memoryCount').textContent='';return}
+  const categories=memoryCategories(),context=memoryContext(),cutoff=opsDayOffset(todayISO(),-90);
+  const recent=st.rows.filter(r=>r.memory_key.startsWith('d:')&&r.recorded_at?.slice(0,10)>=cutoff);
+  $('memoryCount').textContent=recent.length+' decisioni negli ultimi 90 giorni'+(st.pending.size?' · '+st.pending.size+' non sincronizzate':'')+'.';
+  $('memoryPreferences').replaceChildren();
+  for(const [cat,label] of Object.entries(categories)){
+    const row=opsNode('div','memory-preference','',$('memoryPreferences'));
+    const body=opsNode('div','','',row);opsNode('strong','',label,body);
+    const counts=memoryStats(st,cat,context);
+    const all=recent.filter(r=>r.category===cat);
+    const note=all.length?all.filter(r=>r.decision==='accepted').length+' approvate · '+all.filter(r=>r.decision==='ignore').length+' ignorate · '+all.filter(r=>r.decision==='snooze').length+' rimandate':'Nessuna decisione registrata';
+    opsNode('small','muted',note,body);
+    const pref=st.rows.find(r=>r.memory_key==='p:'+cat);
+    const suggested=memoryLearned(counts);
+    if(suggested)opsNode('small','memory-learned','Tendenza '+memoryContextLabel(context).toLowerCase()+': '+(suggested>0?'favorire':'ridurre')+' (almeno 3 scelte)',body);
+    const select=opsNode('select','memory-select','',row);select.setAttribute('aria-label','Preferenza: '+label);
+    for(const [value,name] of [['auto','Automatico'],['prefer','Favorisci'],['neutral','Neutra'],['reduce','Riduci']]){const opt=opsNode('option','',name,select);opt.value=value}
+    select.value=pref?.decision||'auto';select.disabled=!!st.busy||st.phase!=='ready';
+    select.addEventListener('change',()=>{if(!memoryCurrent(st)||st.busy)return;const value=select.value;if(value==='auto')memoryDelete('p:'+cat);else if(['prefer','neutral','reduce'].includes(value))memoryWrite({memory_key:'p:'+cat,category:cat,day_context:'tutti',decision:value,expires_on:null});});
+  }
+  $('memoryHistory').replaceChildren();const history=st.rows.filter(r=>r.memory_key.startsWith('d:'));
+  if(!history.length)opsNode('p','muted','Nessuna decisione cloud registrata.',$('memoryHistory'));
+  for(const r of history.slice(0,st.visible)){
+    const row=opsNode('div','memory-history-row','',$('memoryHistory'));const body=opsNode('div','','',row);
+    opsNode('strong','',categories[r.category]+' · '+memoryDecisionLabel(r.decision),body);
+    const date=new Date(r.recorded_at);opsNode('small','muted',(Number.isFinite(date.getTime())?date.toLocaleDateString('it-IT'):'Data non disponibile')+' · '+memoryContextLabel(r.day_context),body);
+    const b=opsButton(row,'Dimentica',()=>memoryDelete(r.memory_key));b.disabled=!!st.busy||st.phase!=='ready';
+  }
+  $('memoryMore').hidden=history.length<=st.visible;
+}
+function memoryStats(st,cat,ctx){const cutoff=opsDayOffset(todayISO(),-90);const matching=st.rows.filter(r=>r.memory_key.startsWith('d:')&&r.category===cat&&r.day_context===ctx&&r.recorded_at?.slice(0,10)>=cutoff);
+  return {yes:matching.filter(r=>r.decision==='accepted').length,no:matching.filter(r=>r.decision==='ignore').length}
+}
+function memoryLearned({yes,no}){return yes+no>=3?yes-no>=2?1:no-yes>=2?-1:0:0}
+function memoryWeight(c,ctx){
+  if(c.kind==='task'||c.urgent||c.pinned||frizzMemory.phase!=='ready'||frizzMemory.error)return 0;
+  const cat=memoryCategory(c),pref=frizzMemory.rows.find(r=>r.memory_key==='p:'+cat)?.decision;
+  if(pref)return pref==='prefer'?-8:pref==='reduce'?8:0;
+  return -5*memoryLearned(memoryStats(frizzMemory,cat,ctx))||0;
+}
+function memoryOrder(a,b,ctx){
+  // Separate optional items from essential items; never change a task, urgency or confirmed priority.
+  return Number(a.rank>=100)-Number(b.rank>=100)||(a.rank+memoryWeight(a,ctx))-(b.rank+memoryWeight(b,ctx));
+}
+async function memoryReadNow(st){
+  const result=await sb.from('adhdready_frizz_memory').select('memory_key,category,day_context,decision,expires_on,recorded_at').eq('user_id',st.owner).order('recorded_at',{ascending:false}).limit(1000);
+  if(!memoryCurrent(st))return;
+  if(result.error)throw result.error;
+  st.rows=Array.isArray(result.data)?result.data:[];st.limit=st.rows.length>=1000;st.last=Date.now();st.phase='ready';
+  memoryApplyChoices(st);
+}
+function memoryEnqueue(st,fn){
+  if(!memoryCurrent(st))return Promise.resolve();
+  st.busy++;memoryRender();
+  const work=st.queue.catch(()=>{}).then(async()=>{if(!memoryCurrent(st))return;
+    try{await fn();if(memoryCurrent(st))st.error=st.pending.size?'Alcune decisioni sono solo locali. Premi Riprova.':''}
+    catch(error){if(memoryCurrent(st))st.error=['42P01','PGRST205'].includes(error?.code)?'Tabella della memoria non disponibile: esegui lo script SQL in Supabase e riprova.':'Sincronizzazione non riuscita. Le decisioni locali non sono confermate nel cloud.'}
+  }).finally(()=>{if(memoryCurrent(st)){st.busy--;memoryRender();opsLastKey='';renderOps()}});
+  st.queue=work;return work;
+}
+function memorySync(force=false,retry=false){
+  const st=frizzMemory;if(!memoryCurrent(st)||!opsReady||st.readQueued||(!force&&Date.now()-st.last<60000))return Promise.resolve();
+  st.readQueued=true;st.last=Date.now();
+  return memoryEnqueue(st,async()=>{
+    try{
+      // Retry only after explicit user action; no automatic replay of stale offline choices.
+      if(retry)for(const [k,row] of [...st.pending]){
+        if(!memoryCurrent(st))return;
+        if(row){const r=await sb.from('adhdready_frizz_memory').upsert({...row,user_id:st.owner},{onConflict:'user_id,memory_key'});if(r.error)throw r.error}
+        else {const r=await sb.from('adhdready_frizz_memory').delete().eq('user_id',st.owner).eq('memory_key',k);if(r.error)throw r.error}
+        if(st.pending.get(k)===row)st.pending.delete(k);
+      }
+      await memoryReadNow(st);
+    }finally{st.readQueued=false}
+  });
+}
+function memoryWrite(row){
+  const st=frizzMemory;if(!memoryCurrent(st))return Promise.resolve();
+  // Minimal payload: stable local comparison key and categorical preference only.
+  st.pending.set(row.memory_key,row);
+  return memoryEnqueue(st,async()=>{
+    const r=await sb.from('adhdready_frizz_memory').upsert({...row,user_id:st.owner},{onConflict:'user_id,memory_key'});
+    if(!memoryCurrent(st))return;if(r.error)throw r.error;
+    if(st.pending.get(row.memory_key)===row)st.pending.delete(row.memory_key);
+    await memoryReadNow(st);
+  });
+}
+function memoryMark(c,kind,until){return memoryWrite({memory_key:'d:'+opsFingerprint(c.key),category:memoryCategory(c),day_context:memoryContext(),decision:kind,expires_on:until})}
+function memoryDelete(key){
+  const st=frizzMemory;if(!memoryCurrent(st))return Promise.resolve();
+  st.pending.set(key,null);
+  return memoryEnqueue(st,async()=>{
+    const r=await sb.from('adhdready_frizz_memory').delete().eq('user_id',st.owner).eq('memory_key',key);
+    if(!memoryCurrent(st))return;if(r.error)throw r.error;if(st.pending.get(key)===null)st.pending.delete(key);
+    await memoryReadNow(st);
+  });
+}
+function memoryRestore(){
+  const st=frizzMemory;if(!memoryCurrent(st))return;
+  const keys=Object.entries(opsChoices).filter(([,v])=>['ignore','snooze'].includes(v.kind)).map(([k])=>'d:'+k);
+  if(!keys.length)return;
+  for(const k of keys)st.pending.set(k,null);
+  return memoryEnqueue(st,async()=>{
+    for(let i=0;i<keys.length;i+=50){
+      if(!memoryCurrent(st))return;
+      const group=keys.slice(i,i+50);
+      const r=await sb.from('adhdready_frizz_memory').delete().eq('user_id',st.owner).in('memory_key',group);
+      if(!memoryCurrent(st))return;if(r.error)throw r.error;
+      for(const k of group)if(st.pending.get(k)===null)st.pending.delete(k);
+    }
+    await memoryReadNow(st);
+  });
+}
+function memoryResetAll(){
+  const st=frizzMemory;if(!memoryCurrent(st)||st.busy||!window.confirm('Cancellare tutte le decisioni e preferenze di Frizz? Attività, calendario ed email resteranno invariati.'))return;
+  return memoryEnqueue(st,async()=>{
+    const r=await sb.from('adhdready_frizz_memory').delete().eq('user_id',st.owner);
+    if(!memoryCurrent(st))return;if(r.error)throw r.error;
+    st.pending.clear();st.rows=[];opsChoices={};opsSaveChoices();await memoryReadNow(st);
+  });
+}
+
+$('memoryBriefButton').addEventListener('click',()=>{showTab('settings');memoryRender();$('memoryPanel').scrollIntoView?.({behavior:'smooth',block:'start'});});
+$('memoryRetry').addEventListener('click',()=>memorySync(true,true));
+$('memoryReset').addEventListener('click',memoryResetAll);
+$('memoryMore').addEventListener('click',()=>{frizzMemory.visible+=15;memoryRender()});
+setInterval(()=>{if(!document.hidden)memorySync()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)memorySync(true)});
+function renderOps(){const active=!!currentUser&&currentUser.id===opsOwner&&opsReady;
+  $('opsMain').hidden=!active;$('opsAccess').hidden=active;$('opsAccess').textContent=currentUser?'In attesa dei dati dell’account…':'Accedi per il briefing operativo.';
+  if(!active){memoryRender();renderHeaderContext(null);$('opsContextNotes').hidden=true;$('opsTodayCount').textContent='';$('opsNextHeading').textContent='Prossimo impegno';for(const id of ['opsPriorities','opsUrgencies','opsLater','opsConflicts','opsTodayList','opsContextList'])$(id).replaceChildren();$('opsContext').textContent='';$('opsDayType').textContent='';$('opsNext').textContent='';$('opsNow').textContent='';$('opsLaterCount').textContent='';$('opsPriorityCount').textContent='';$('opsMoreTitle').textContent='';$('opsHidden').textContent='';$('opsShift').textContent='';$('opsSources').textContent='';$('opsConflictTitle').textContent='';opsLastKey='';opsLastCandidates=[];return}
+  const day=todayISO(),sel=opsSelection(day),cal=opsCalendar(day),info=opsFrizzInfo(day);opsLastCandidates=sel.all;renderHeaderContext(cal);
+  $('opsDayType').textContent=cal.type;$('opsContext').textContent=cal.description;$('opsNow').textContent=cal.current?'In corso: '+cal.current:'';$('opsNow').hidden=!cal.current;$('opsNext').textContent=cal.next;$('opsNextHeading').textContent=cal.sameNext?'Prossimo impegno · turno':cal.hasUntimed?'Prossimo impegno programmato':'Prossimo impegno';$('opsNextShiftBox').hidden=cal.sameNext;$('opsShift').textContent=cal.sameNext?'':cal.nextShift;$('opsPriorityCount').textContent=sel.main.length+'/3';
+  $('opsTodayCount').textContent=cal.todayCount?(cal.todayCount===1?'1 impegno':cal.todayCount+' impegni')+(cal.allDay?' · '+cal.allDay+' tutto il giorno':'')+(cal.untimed>cal.allDay?' · '+(cal.untimed-cal.allDay)+' senza orario':''):'Nessun impegno per oggi nei dati caricati.';
+  $('opsContextNotes').hidden=!info.length;const urgentInfo=info.filter(x=>x.urgent).length;$('opsContextHeading').textContent='Da tenere a mente'+(info.length?' ('+info.length+')':'')+(urgentInfo?' · '+urgentInfo+' da verificare':'');if(urgentInfo)$('opsContextNotes').open=true;
+  const possible=sel.overflow.length;$('opsMoreTitle').textContent=possible?'Altre urgenze da verificare ('+possible+')':'Altre urgenze';$('opsMore').hidden=!possible;
+  $('opsLaterCount').textContent=sel.later.length?sel.later.length+' attività o suggerimenti da programmare':'Niente da programmare nei dati disponibili';$('opsLaterDetails').hidden=!sel.later.length;
+  $('opsHidden').textContent=sel.hidden?sel.hidden+' suggerimenti nascosti. Verifica lo stato della memoria.':'';$('opsRestore').hidden=!sel.hidden;
+  $('opsConflictWrap').hidden=!cal.conflicts.length;$('opsConflictTitle').textContent=cal.conflicts.length===1?'1 possibile sovrapposizione':cal.conflicts.length+' possibili sovrapposizioni'+(cal.conflicts.length===20?' o più':'');
+  const readySources=[familywallSyncAt&&!familywallBlocked&&!$('familywallStatus').className.includes('error')?'FamilyWall':'calendario da verificare',gmailPhase==='ready'?'Gmail':gmailPhase==='error'&&gmailSyncAt?'Gmail: dati precedenti':'Gmail da verificare',frizzPhase==='ready'?'Frizz':'nota Frizz non disponibile'];
+  $('opsSources').textContent='Fonti: attività · '+readySources.join(' · ')+(gmailMore?' · email limitate alle ultime 20':'');
+  const key=JSON.stringify([sel.main,sel.overflow,sel.later,cal.conflicts,cal.todayGroups,info,sel.hidden,recoveryMode,tasks.filter(t=>!t.done&&t.focusDate===day).length]);if(key===opsLastKey)return;opsLastKey=key;
+  const todayList=$('opsTodayList');todayList.replaceChildren();for(const group of cal.todayGroups.slice(0,4)){const e=group[0];const row=opsNode('div','ops-today-row','',todayList);const displayClock=normalizeClock(e.time);const time=displayClock?(e.date===day?displayClock:'Dal '+dateLabel(e.date)+' · '+displayClock):e.source==='familywall'?'Tutto il giorno':'Orario da definire';const timeEl=opsNode('span','ops-time',time,row);timeEl.style.color=eventColor(e.type);const body=opsNode('div','ops-event-body','',row);opsNode('strong','',e.title,body);if(group.length>1)opsNode('span','ops-repeat',group.length+' voci simili · conserva e verifica',body);}
+  if(cal.todayGroups.length>4)opsNode('p','muted','Altri '+(cal.todayGroups.length-4)+' gruppi di impegni: apri l’agenda.',todayList);
+  $('opsContextList').replaceChildren();for(const item of info)opsNode('li',item.urgent?'ops-info-urgent':'',item.text,$('opsContextList'));
+  const list=$('opsPriorities');list.replaceChildren();if(!sel.main.length)opsNode('p','ops-empty',recoveryMode?'Nessuna urgenza rilevata nei dati disponibili.':'Nessuna priorità essenziale rilevata nei dati disponibili.',list);else for(const c of sel.main)list.append(opsCard(c));
+  $('opsUrgencies').replaceChildren();for(const c of sel.overflow)$('opsUrgencies').append(opsCard(c,true));
+  $('opsLater').replaceChildren();for(const c of sel.later.slice(0,12))$('opsLater').append(opsCard(c,true));if(sel.later.length>12)opsNode('p','muted','Altre '+(sel.later.length-12)+' voci: consulta Attività o Email.',$('opsLater'));
+  $('opsConflicts').replaceChildren();for(const pair of cal.conflicts)opsNode('li','',pair.map(e=>e.title+' ('+e.time+')').join(' / '),$('opsConflicts'));
+}
+$('opsOpenToday').addEventListener('click',goBriefAgenda);
+$('opsDraftCancel').addEventListener('click',()=>opsClearDraft());
+$('opsDraftForm').addEventListener('submit',async e=>{e.preventDefault();const d=opsDraft;if(!d||d.owner!==currentUser?.id||!opsCurrent(d.c)){opsClearDraft();opsFeedback('Suggerimento non più disponibile.');return}
+  const title=$('opsDraftTitle').value.trim().slice(0,160);if(!title)return;const date=$('opsDraftDue').value||'',focus=$('opsDraftFocus').checked,priority=$('opsDraftPriority').value;
+  const existing=d.mode==='edit'?tasks.find(x=>x.id===d.taskId&&!x.done):null;if(d.mode==='edit'&&!existing){opsClearDraft();opsFeedback('Attività non più disponibile.');return}
+  if((!existing||opsNorm(existing.title)!==opsNorm(title))&&tasks.some(x=>x.id!==existing?.id&&opsNorm(x.title)===opsNorm(title))){opsFeedback('Esiste già un’attività con questo titolo.');return}
+  if(focus&&tasks.filter(x=>x.id!==existing?.id&&!x.done&&x.focusDate===todayISO()).length>=3){opsFeedback('Hai già tre priorità. Togli la spunta o modifica le priorità esistenti.');return}
+  if(existing){const updated={...existing,title,date,priority,focusDate:focus?todayISO():existing.focusDate===todayISO()?'':existing.focusDate};opsClearDraft();await persistTask(updated);opsFeedback('Attività modificata. Controlla lo stato di sincronizzazione.');renderGmail();return}
+  const task={id:crypto.randomUUID(),createdAt:new Date().toISOString(),title,date,priority,done:false,focusDate:focus?todayISO():''};opsMark(d.c,'accepted');opsClearDraft();tasks.push(task);localSave();opsFeedback('Attività aggiunta. Controlla lo stato di sincronizzazione.');await persistTask(task);renderGmail();});
+$('opsRestore').addEventListener('click',()=>{if(!opsOwner)return;memoryRestore();for(const [k,v] of Object.entries(opsChoices))if(v.kind==='ignore'||v.kind==='snooze')delete opsChoices[k];opsSaveChoices();opsFeedback('Suggerimenti ripristinati.');renderOps()});
+
+window.addEventListener('pagehide',()=>{opsClearDraft();$('opsFeedback').textContent=''});
+
+renderGmail();
+
+function greetingForTime(){const h=new Date().getHours();return h<12?'Buongiorno.':h<18?'Buon pomeriggio.':'Buonasera.'}
+function frizzText(v,max){
+  if(typeof v!=='string')return '';
+  const t=v.trim();
+  return t.length>max?t.slice(0,max-1)+'…':t;
+}
+function frizzItems(value,limit){
+  if(!Array.isArray(value))return [];
+  return value.map(v=>frizzText(v,500)).filter(Boolean).slice(0,limit);
+}
+function frizzNode(tag,cls,text,parent){
+  const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;
+  if(parent)parent.append(n);return n;
+}
+function frizzGroup(title,items,kind,container){
+  if(!items.length)return;
+  const section=document.createElement('div');
+  frizzNode('h3','',title,section);
+  const list=document.createElement('ol');list.className='frizz-list '+kind;
+  items.forEach((text,i)=>{
+    const row=document.createElement('li');
+    frizzNode('span','frizz-number',kind==='deadlines'?'!':String(i+1),row);
+    frizzNode('span','frizz-text',text,row);list.append(row);
+  });
+  section.append(list);container.append(section);
+}
+function renderFrizz(){
+  const active=!!currentUser&&currentUser.id===frizzUser;
+  const record=active&&frizzDay===todayISO()?frizzRecord:null;
+  if(!recoveryMode)frizzRevealed=false;
+  $('frizzRefresh').disabled=!active||!!frizzPending;
+  $('frizzRefresh').textContent=frizzPending?'Aggiornamento…':'↻ Aggiorna';
+  $('frizzBriefStatus').textContent=active?frizzStatus:'Accedi per vedere il briefing.';
+  $('frizzBriefStatus').classList.toggle('error',active&&frizzPhase==='error');
+  const hide=!!record&&recoveryMode&&!frizzRevealed;
+  $('frizzRecoveryNotice').hidden=!record||!recoveryMode;
+  $('frizzReveal').textContent=frizzRevealed?'Nascondi suggerimenti':'Mostra comunque';
+  $('frizzReveal').setAttribute('aria-expanded',String(!!record&&!hide&&recoveryMode));
+  const content=$('frizzBriefList');content.replaceChildren();
+  $('frizzSummary').hidden=!record||hide;
+  $('frizzDayType').textContent=record&&!hide?record.day_type:'';
+  $('frizzDayType').hidden=!record||hide||!record.day_type;
+  $('frizzNote').textContent=record&&!hide?record.note:'';
+  $('frizzNote').hidden=!record||hide||!record.note;
+  renderOps();
+  if(!record||hide)return;
+  frizzGroup('Proposte originali di Frizz',record.priorities,'priorities',content);
+  frizzGroup('Scadenze da verificare',record.deadlines,'deadlines',content);
+  if(record.deadlineCount>record.deadlines.length)
+    frizzNode('p','muted','Altre '+(record.deadlineCount-record.deadlines.length)+' scadenze non visualizzate nel briefing.',content);
+}
+function resetFrizz(userId){
+  if(frizzUser===userId)return;
+  frizzGeneration++;frizzController?.abort();frizzController=null;frizzPending=null;
+  frizzUser=userId;frizzRecord=null;frizzDay='';frizzLastFetch=0;frizzRevealed=false;
+  frizzPhase=userId?'idle':'signed-out';
+  frizzStatus=userId?'In attesa del briefing di oggi.':'Accedi per vedere il briefing.';
+  renderFrizz();
+}
+async function refreshFrizz(force=false){
+  if(!currentUser||currentUser.id!==frizzUser)return;
+  const day=todayISO(),userId=currentUser.id;
+  if(frizzDay!==day){
+    frizzGeneration++;frizzController?.abort();frizzController=null;frizzPending=null;
+    frizzRecord=null;frizzDay=day;frizzLastFetch=0;frizzRevealed=false;
+  }
+  if(frizzPending)return frizzPending;
+  if(!force&&frizzLastFetch&&Date.now()-frizzLastFetch<60000)return;
+  const generation=frizzGeneration;
+  const sameUser=()=>generation===frizzGeneration&&currentUser?.id===userId&&frizzUser===userId;
+  const sameRequest=()=>sameUser()&&todayISO()===day;
+  const controller=new AbortController();frizzController=controller;
+  const timer=setTimeout(()=>controller.abort(),15000);
+  frizzPhase='loading';frizzStatus=frizzRecord?'Aggiornamento del briefing…':'Lettura del briefing di oggi…';
+  const job=(async()=>{
+    try{
+      const {data,error}=await sb.auth.getSession();
+      if(!sameRequest())return;
+      if(error||data.session?.user?.id!==userId){frizzRecord=null;frizzPhase='error';frizzStatus='Sessione non valida.';return;}
+      // Use only known fields. The table's RLS must enforce access on the server.
+      let query=sb.from('briefings').select('date,day_type,note,priorities,deadlines').eq('date',day).maybeSingle();
+      if(typeof query.abortSignal==='function')query=query.abortSignal(controller.signal);
+      const result=await query;
+      if(!sameRequest())return;
+      if(result.error)throw Error('Briefing non disponibile');
+      if(!result.data){
+        frizzRecord=null;frizzPhase='empty';frizzStatus='Frizz non ha ancora preparato il briefing di oggi.';return;
+      }
+      const b=result.data;
+      if(b.date!==day)throw Error('Data del briefing non valida');
+      frizzRecord={
+        day_type:frizzText(b.day_type,120),note:frizzText(b.note,4000),
+        priorities:frizzItems(b.priorities,3),deadlines:frizzItems(b.deadlines,50),
+        deadlineCount:Array.isArray(b.deadlines)?b.deadlines.filter(x=>typeof x==='string'&&x.trim()).length:0
+      };
+      frizzPhase='ready';
+      frizzStatus='Briefing del giorno · letto alle '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'});
+    }catch{
+      if(!sameRequest())return;
+      frizzRecord=null;frizzPhase='error';frizzStatus='Briefing di Frizz non disponibile. Riprova con Aggiorna.';
+    }finally{
+      clearTimeout(timer);
+      if(sameUser()){
+        frizzLastFetch=Date.now();frizzPending=null;frizzController=null;
+        if(!sameRequest()){frizzRecord=null;frizzDay='';frizzLastFetch=0;frizzStatus='In attesa del briefing del nuovo giorno.';}
+        renderFrizz();
+      }
+    }
+  })();
+  frizzPending=job;renderFrizz();return job;
+}
+$('frizzRefresh').addEventListener('click',()=>{refreshFamilywall(true);refreshGmail(true);return refreshFrizz(true)});
+$('frizzReveal').addEventListener('click',()=>{if(recoveryMode){frizzRevealed=!frizzRevealed;renderFrizz()}});
+$('jumpCalendar').addEventListener('click',()=>$('homeCalendarPanel').scrollIntoView?.({behavior:'smooth',block:'start'}));
+$('jumpBriefing').addEventListener('click',()=>$('homeBriefPanel').scrollIntoView?.({behavior:'smooth',block:'start'}));
+setInterval(()=>{if(!document.hidden)refreshFrizz()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFrizz()});
+window.addEventListener('pagehide',()=>{
+  frizzGeneration++;frizzController?.abort();frizzController=null;frizzPending=null;
+  frizzRecord=null;frizzDay='';frizzLastFetch=0;frizzRevealed=false;
+  frizzPhase=frizzUser?'idle':'signed-out';frizzStatus=frizzUser?'In attesa di aggiornamento.':'Accedi per vedere il briefing.';
+  renderFrizz();
+});
+window.addEventListener('pageshow',event=>{if(event.persisted)refreshFrizz(true)});
+renderFrizz();
+
+function countdownLabel(ms){
+  const seconds=Math.ceil(Math.max(0,ms)/1000);
+  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+}
+function updateLoginControls(){
+  const send=$('loginButton'),verify=$('loginOtpButton');
+  const sendLeft=Math.max(0,loginCoolUntil-Date.now());
+  const verifyLeft=Math.max(0,otpCoolUntil-Date.now());
+  send.disabled=!!currentUser||loginRequestBusy||loginVerifyBusy||sendLeft>0;
+  verify.disabled=!!currentUser||loginRequestBusy||loginVerifyBusy||verifyLeft>0;
+  send.textContent=loginRequestBusy?'Invio in corso…':sendLeft>0?'Riprova tra '+countdownLabel(sendLeft):'Invia codice';
+  verify.textContent=loginVerifyBusy?'Verifica in corso…':verifyLeft>0?'Riprova tra '+countdownLabel(verifyLeft):'Accedi';
+  $('loginEmail').readOnly=loginRequestBusy||loginVerifyBusy;
+  $('loginOtpCode').readOnly=loginVerifyBusy;
+}
+function applyLoginCooldown(until){
+  clearInterval(loginCooldownTimer);
+  loginCoolUntil=until;
+  const update=()=>{
+    if(loginCoolUntil<=Date.now()){
+      loginCoolUntil=0;clearInterval(loginCooldownTimer);loginCooldownTimer=null;
+      localStorage.removeItem(LOGIN_COOLDOWN_KEY);
+    }
+    updateLoginControls();
+  };
+  update();
+  if(loginCoolUntil>Date.now())loginCooldownTimer=setInterval(update,1000);
+}
+function startLoginCooldown(milliseconds){
+  const until=Date.now()+milliseconds;
+  localStorage.setItem(LOGIN_COOLDOWN_KEY,String(until));
+  applyLoginCooldown(until);
+}
+function startOtpCooldown(milliseconds){
+  clearInterval(otpCooldownTimer);
+  otpCoolUntil=Date.now()+milliseconds;
+  const update=()=>{
+    if(otpCoolUntil<=Date.now()){otpCoolUntil=0;clearInterval(otpCooldownTimer);otpCooldownTimer=null;}
+    updateLoginControls();
+  };
+  update();otpCooldownTimer=setInterval(update,1000);
+}
+function loginRateLimited(error){
+  return error?.status===429||/rate.?limit|too many|429/i.test(String(error?.message||''));
+}
+function loginEmailValue(){
+  const input=$('loginEmail');
+  if(!input.value.trim()||!input.checkValidity()){
+    input.reportValidity();input.focus();return '';
+  }
+  return input.value.trim().toLowerCase();
+}
+const savedCooldown=Number(localStorage.getItem(LOGIN_COOLDOWN_KEY)||0);
+if(Number.isFinite(savedCooldown)&&savedCooldown>Date.now())applyLoginCooldown(savedCooldown);
+else{localStorage.removeItem(LOGIN_COOLDOWN_KEY);updateLoginControls();}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(currentUser||loginRequestBusy||loginVerifyBusy||loginCoolUntil>Date.now())return;
+  const email=loginEmailValue();if(!email)return;
+  loginRequestBusy=true;updateLoginControls();
+  try{
+    const {error}=await sb.auth.signInWithOtp({
+      email,
+      options:{shouldCreateUser:false,emailRedirectTo:'https://martinolongomeu.github.io/med-assist/'}
+    });
+    if(error)throw error;
+    startLoginCooldown(60000);
+    if(!currentUser){
+      showMessage('Codice richiesto. Apri la tua email anche su un altro dispositivo, controlla lo spam e inserisci qui le otto cifre.','Codice richiesto');
+      $('loginOtpCode').focus();
+    }
+  }catch(error){
+    if(loginRateLimited(error)){
+      startLoginCooldown(60*60*1000);
+      if(!currentUser)showMessage('Il servizio ha limitato temporaneamente gli invii. Se hai già un codice valido, inseriscilo qui; altrimenti attendi circa un’ora.','Limite email raggiunto');
+    }else{
+      startLoginCooldown(60000);
+      if(!currentUser)showMessage('Invio non riuscito. Verifica l’indirizzo dell’account e riprova dopo un minuto.','Errore di accesso');
+    }
+  }finally{loginRequestBusy=false;updateLoginControls();}
+});
+$('loginOtpForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(currentUser||loginRequestBusy||loginVerifyBusy||otpCoolUntil>Date.now())return;
+  const email=loginEmailValue();if(!email)return;
+  const field=$('loginOtpCode'),token=field.value.trim();
+  if(!/^\d{8}$/.test(token)){
+    showMessage('Inserisci le otto cifre del codice ricevuto.','Codice non valido');field.focus();return;
+  }
+  loginVerifyBusy=true;updateLoginControls();
+  // Never save or log the OTP. It is sent only to Supabase Auth.
+  try{
+    const {data,error}=await sb.auth.verifyOtp({email,token,type:'email'});
+    if(error)throw error;
+    if(!data?.session)throw Error('Sessione non disponibile');
+    field.value='';
+    // Supabase's SIGNED_IN event refreshes the existing dashboard session.
+    if(!currentUser)showMessage('Codice confermato. Caricamento dei dati…','Connessione…');
+  }catch(error){
+    field.value='';
+    if(!currentUser){
+      if(loginRateLimited(error)){
+        startOtpCooldown(60000);
+        showMessage('Troppi tentativi. Attendi prima di riprovare.','Verifica temporaneamente limitata');
+      }else{
+        showMessage('Codice non valido o scaduto. Verifica l’email e usa il codice più recente.','Accesso non riuscito');
+        field.focus();
+      }
+    }
+  }finally{loginVerifyBusy=false;updateLoginControls();}
+});
+// Also discard any typed but unsubmitted code when leaving the page.
+window.addEventListener('pagehide',()=>$('loginOtpCode').value='');
+
+$('logoutButton').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error){showMessage('Uscita non riuscita. Riprova.','Da verificare');return}currentUser=null;opsSwitchOwner(null);resetFrizz(null);resetGmail(null);resetFamilywall(null);$('logoutActions').hidden=true;$('loginForm').hidden=false;$('loginOtpForm').hidden=false;$('loginOtpCode').value='';updateLoginControls();showMessage('Sei uscito. I dati locali restano su questo dispositivo.','Non collegato')});
+async function onSession(session){currentUser=session?.user||null;opsSwitchOwner(currentUser?.id||null);resetFrizz(currentUser?.id||null);resetGmail(currentUser?.id||null);resetFamilywall(currentUser?.id||null);$('loginForm').hidden=!!currentUser;$('loginOtpForm').hidden=!!currentUser;$('logoutActions').hidden=!currentUser;updateLoginControls();if(currentUser){$('loginOtpCode').value='';$('loginEmail').value=currentUser.email||'';showMessage('Account: '+(currentUser.email||'autenticato')+'. Caricamento dati…','Connessione…');refreshFrizz();const owner=currentUser.id;await loadCloud();if(currentUser?.id!==owner)return;opsReady=true;renderOps();memorySync(true);refreshFamilywall();refreshGmail()}else showMessage('Accedi con un codice temporaneo ricevuto via email.','Non collegato')}
+sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>onSession(session),0)});
+(async()=>{const {data}=await sb.auth.getSession();await onSession(data.session)})();
+let h=new Date().getHours();$('greeting').textContent=h<12?'Buongiorno.':h<18?'Buon pomeriggio.':'Buonasera.';$('today').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});$('eventDate').value=todayISO();evaluateRecoveryState();render();
+</script>
+
+</body></html>
